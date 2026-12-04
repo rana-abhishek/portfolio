@@ -44,10 +44,8 @@ export function initClarity(): void {
     return;
   }
 
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
-  if (!clarityId) {
-    return;
-  }
+  const clarityId =
+    process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "znqi2mqctw";
 
   Clarity.init(clarityId);
   clarityReady = true;
