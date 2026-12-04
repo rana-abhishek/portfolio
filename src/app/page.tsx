@@ -1,7 +1,9 @@
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { PortfolioShell } from "@/components/PortfolioShell";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function HomePage() {
+  const siteUrl = getSiteUrl();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
@@ -9,7 +11,7 @@ export default function HomePage() {
       "@type": "Person",
       name: PORTFOLIO_DATA.identity.name,
       jobTitle: PORTFOLIO_DATA.identity.title,
-      url: PORTFOLIO_DATA.identity.website,
+      url: siteUrl,
       sameAs: [
         PORTFOLIO_DATA.identity.github,
         PORTFOLIO_DATA.identity.linkedin,

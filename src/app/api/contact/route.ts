@@ -42,11 +42,49 @@ export async function POST(request: NextRequest) {
   }
 
   const topicLabel = TOPIC_LABELS[topic] || TOPIC_LABELS.project;
-  const webhookUrl = process.env.CONTACT_WEBHOOK_URL;
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || PORTFOLIO_DATA.identity.email;
+  const fromEmail =
+    process.env.CONTACT_FROM_EMAIL?.trim() || "Portfolio Contact <onboarding@resend.dev>";
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
+  const submittedAt = new Date().toISOString();
+
+  let delivered = false;
+
+  if (resendApiKey) {
+    try {
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${resendApiKey}`,
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          ...(email ? { reply_to: email } : {}),
+          subject: `[${topicLabel}] ${name} — Portfolio Inquiry`,
+          text: [
+            `New portfolio inquiry (${topicLabel})`,
+            `Name: ${name}`,
+            `Email: ${email || "not provided"}`,
+            `Submitted: ${submittedAt}`,
+            "",
+            message,
+          ].join("\n"),
+        }),
+      });
+      if (resendRes.ok) {
+        delivered = true;
+      }
+    } catch {
+      // Non-fatal: fall back to webhook or mailto link
+    }
+  }
 
   if (webhookUrl) {
     try {
-      await fetch(webhookUrl, {
+      const webhookRes = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -54,9 +92,12 @@ export async function POST(request: NextRequest) {
           email: email || "not provided",
           topic: topicLabel,
           message,
-          submittedAt: new Date().toISOString(),
+          submittedAt,
         }),
       });
+      if (webhookRes.ok) {
+        delivered = true;
+      }
     } catch {
       // Non-fatal: still confirm receipt and provide direct mailto fallback
     }
@@ -70,8 +111,11 @@ export async function POST(request: NextRequest) {
 
   return Response.json({
     ok: true,
+    delivered,
     topic: topicLabel,
     mailtoUrl,
-    confirmation: `Thanks, ${name}! Your note has been prepared for Abhishek.`,
+    confirmation: delivered
+      ? `Thanks, ${name}! Your note has been sent to Abhishek's email.`
+      : `Thanks, ${name}! Your note has been prepared for Abhishek.`,
   });
 }

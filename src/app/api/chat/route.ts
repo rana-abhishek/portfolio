@@ -6,24 +6,82 @@ function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function tryLiveOpenAiText(prompt: string): Promise<string | null> {
-  const apiKey = process.env.OPENAI_API_KEY;
+function buildPortfolioPromptContext(prompt: string, mode?: string) {
+  const context = JSON.stringify({
+    identity: PORTFOLIO_DATA.identity,
+    experience: PORTFOLIO_DATA.experience,
+    projects: PORTFOLIO_DATA.projects.map((p) => ({
+      title: p.title,
+      category: p.category,
+      tagline: p.tagline,
+      impact: p.impact,
+      stack: p.stack,
+    })),
+    skills: PORTFOLIO_DATA.skillGroups,
+  });
+
+  const modeInstruction =
+    mode === "jd-fit"
+      ? "The visitor pasted a job description or role query. Evaluate Abhishek's fit concisely, citing concrete matching projects, metrics, and any gaps honestly."
+      : "Answer concisely, accurately, and strictly grounded in the provided JSON portfolio context. Highlight concrete frontend & AI UX engineering depth.";
+
+  const systemPrompt = `You are Abhishek Rana's interactive portfolio AI Copilot. ${modeInstruction}`;
+  const userMessage = `Portfolio Context:\n${context}\n\nVisitor Question:\n${prompt}`;
+  return { systemPrompt, userMessage };
+}
+
+async function tryLiveGeminiText(prompt: string, mode?: string): Promise<string | null> {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
 
-  try {
-    const context = JSON.stringify({
-      identity: PORTFOLIO_DATA.identity,
-      experience: PORTFOLIO_DATA.experience,
-      projects: PORTFOLIO_DATA.projects.map((p) => ({
-        title: p.title,
-        category: p.category,
-        tagline: p.tagline,
-        impact: p.impact,
-        stack: p.stack,
-      })),
-      skills: PORTFOLIO_DATA.skillGroups,
-    });
+  const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const { systemPrompt, userMessage } = buildPortfolioPromptContext(prompt, mode);
 
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }],
+          },
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: userMessage }],
+            },
+          ],
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 500,
+          },
+        }),
+      }
+    );
+
+    if (!res.ok) return null;
+    const data = await res.json();
+    const parts: Array<{ text?: string }> | undefined =
+      data?.candidates?.[0]?.content?.parts;
+    const text = parts?.map((p) => p.text ?? "").join("").trim();
+    return text || null;
+  } catch {
+    return null;
+  }
+}
+
+async function tryLiveOpenAiText(prompt: string, mode?: string): Promise<string | null> {
+  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  if (!apiKey) return null;
+
+  const { systemPrompt, userMessage } = buildPortfolioPromptContext(prompt, mode);
+
+  try {
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -37,12 +95,11 @@ async function tryLiveOpenAiText(prompt: string): Promise<string | null> {
         messages: [
           {
             role: "system",
-            content:
-              "You are Abhishek Rana's interactive portfolio AI Copilot. Answer concisely, accurately, and strictly grounded in the provided JSON portfolio context. Highlight concrete frontend & AI UX engineering depth.",
+            content: systemPrompt,
           },
           {
             role: "user",
-            content: `Portfolio Context:\n${context}\n\nVisitor Question:\n${prompt}`,
+            content: userMessage,
           },
         ],
       }),
@@ -69,12 +126,18 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Prompt is required" }, { status: 400 });
   }
 
-  // Generate grounded cards/tools/citations locally, and upgrade narrative if OPENAI_API_KEY is set
+  // Generate grounded cards/tools/citations locally, and upgrade narrative if GEMINI_API_KEY or OPENAI_API_KEY is set
   const payload: AiStreamPayload = buildLocalAiResponse(prompt, body.mode);
-  const liveAnswer = await tryLiveOpenAiText(prompt);
-  if (liveAnswer) {
-    payload.answer = liveAnswer;
-    payload.mode = "openai";
+  const liveGemini = await tryLiveGeminiText(prompt, body.mode);
+  if (liveGemini) {
+    payload.answer = liveGemini;
+    payload.mode = "gemini";
+  } else {
+    const liveOpenAi = await tryLiveOpenAiText(prompt, body.mode);
+    if (liveOpenAi) {
+      payload.answer = liveOpenAi;
+      payload.mode = "openai";
+    }
   }
 
   const encoder = new TextEncoder();

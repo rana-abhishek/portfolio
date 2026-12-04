@@ -42,6 +42,7 @@ export function PortfolioShell() {
   const [contactResult, setContactResult] = useState<{
     confirmation: string;
     mailtoUrl: string;
+    delivered?: boolean;
   } | null>(null);
   const [scrollPct, setScrollPct] = useState(0);
 
@@ -157,6 +158,7 @@ export function PortfolioShell() {
         setContactResult({
           confirmation: data.confirmation,
           mailtoUrl: data.mailtoUrl,
+          delivered: Boolean(data.delivered),
         });
       }
     } catch {
@@ -947,15 +949,19 @@ export function PortfolioShell() {
                         ✓ {contactResult.confirmation}
                       </div>
                       <p className="text-xs text-[var(--rv-muted)]">
-                        To deliver it straight from your inbox right now, click below—or send a quick WhatsApp message.
+                        {contactResult.delivered
+                          ? "Delivered directly to Abhishek's inbox. You can also open your email app or send a quick WhatsApp message."
+                          : "To deliver it straight from your inbox right now, click below—or send a quick WhatsApp message."}
                       </p>
                       <div className="flex flex-wrap gap-2.5">
-                        <a
-                          href={contactResult.mailtoUrl}
-                          className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-white hover:opacity-90 transition"
-                        >
-                          Open in Email App ↗
-                        </a>
+                        {!contactResult.delivered && (
+                          <a
+                            href={contactResult.mailtoUrl}
+                            className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-white hover:opacity-90 transition"
+                          >
+                            Open in Email App ↗
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
