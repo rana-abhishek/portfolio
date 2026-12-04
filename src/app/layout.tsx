@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { AnalyticsProvider } from "@/components/AnalyticsProvider";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -100,7 +101,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="paper"
       className={`${playfair.variable} ${dmSans.variable} ${dmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <AnalyticsProvider />
+      </body>
     </html>
   );
 }

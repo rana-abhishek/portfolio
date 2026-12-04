@@ -64,7 +64,10 @@ async function tryLiveGeminiText(prompt: string, mode?: string): Promise<string 
       }
     );
 
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error("[chat] Gemini API error:", res.status);
+      return null;
+    }
     const data = await res.json();
     const parts: Array<{ text?: string }> | undefined =
       data?.candidates?.[0]?.content?.parts;
@@ -105,7 +108,10 @@ async function tryLiveOpenAiText(prompt: string, mode?: string): Promise<string 
       }),
     });
 
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error("[chat] OpenAI API error:", res.status);
+      return null;
+    }
     const data = await res.json();
     return data?.choices?.[0]?.message?.content ?? null;
   } catch {

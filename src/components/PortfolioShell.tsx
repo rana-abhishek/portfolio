@@ -5,6 +5,7 @@ import { PORTFOLIO_DATA, type AudienceLens } from "@/data/portfolio";
 import { NeuralCanvas } from "@/components/NeuralCanvas";
 import { AiCopilot, type AiCopilotHandle } from "@/components/AiCopilot";
 import { AiUxLab } from "@/components/AiUxLab";
+import { trackEvent } from "@/lib/analytics";
 
 const RAIL_NAV = [
   { num: "00", label: "Overview", id: "overview" },
@@ -160,6 +161,10 @@ export function PortfolioShell() {
           mailtoUrl: data.mailtoUrl,
           delivered: Boolean(data.delivered),
         });
+        trackEvent("contact_submitted", {
+          topic: contactTopic,
+          delivered: Boolean(data.delivered),
+        });
       }
     } catch {
       setContactError("Could not reach the server. You can email me directly below.");
@@ -200,14 +205,21 @@ export function PortfolioShell() {
           <div className="rv-no-print flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => setTheme(theme === "paper" ? "dark" : "paper")}
+              onClick={() => {
+                const next = theme === "paper" ? "dark" : "paper";
+                setTheme(next);
+                trackEvent("theme_toggled", { theme: next });
+              }}
               className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition cursor-pointer"
             >
               {theme === "paper" ? "◐ Dark" : "☀ Paper"}
             </button>
             <button
               type="button"
-              onClick={() => setCmdOpen(true)}
+              onClick={() => {
+                setCmdOpen(true);
+                trackEvent("command_palette_opened", { source: "header" });
+              }}
               className="inline-flex items-center gap-2 border border-[var(--rv-accent)]/40 bg-[var(--rv-wash)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-accent)] hover:opacity-90 transition cursor-pointer"
             >
               <span>✦ Ask AI</span>
@@ -364,7 +376,10 @@ export function PortfolioShell() {
                         <button
                           key={key}
                           type="button"
-                          onClick={() => setLens(key)}
+                          onClick={() => {
+                            setLens(key);
+                            trackEvent("lens_switched", { lens: key });
+                          }}
                           className={`px-2.5 py-1 font-mono text-[11px] transition cursor-pointer ${
                             lens === key
                               ? "bg-[var(--rv-accent)] text-white"
@@ -576,7 +591,10 @@ export function PortfolioShell() {
                   <button
                     key={area.id}
                     type="button"
-                    onClick={() => setActiveResultArea(area.id)}
+                    onClick={() => {
+                      setActiveResultArea(area.id);
+                      trackEvent("result_area_selected", { areaId: area.id });
+                    }}
                     className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition cursor-pointer ${
                       activeResultArea === area.id
                         ? "border-[var(--rv-accent)] bg-[var(--rv-wash)] text-[var(--rv-accent)]"
@@ -638,7 +656,10 @@ export function PortfolioShell() {
                     <button
                       key={cat}
                       type="button"
-                      onClick={() => setCategoryFilter(cat)}
+                      onClick={() => {
+                        setCategoryFilter(cat);
+                        trackEvent("project_category_filtered", { category: cat });
+                      }}
                       className={`rounded-full px-3 py-1 text-xs font-medium border transition cursor-pointer ${
                         categoryFilter === cat
                           ? "border-[var(--rv-accent)] bg-[var(--rv-wash)] text-[var(--rv-accent)]"
@@ -738,9 +759,16 @@ export function PortfolioShell() {
                         <div className="flex items-center gap-3 text-xs font-medium">
                           <button
                             type="button"
-                            onClick={() =>
-                              setExpandedProject(isOpen ? null : project.id)
-                            }
+                            onClick={() => {
+                              const next = isOpen ? null : project.id;
+                              setExpandedProject(next);
+                              if (next) {
+                                trackEvent("project_architecture_expanded", {
+                                  projectId: project.id,
+                                  category: project.category,
+                                });
+                              }
+                            }}
                             className="text-[var(--rv-muted)] hover:text-[var(--rv-ink)] cursor-pointer"
                           >
                             {isOpen ? "Hide architecture" : "Architecture"}
@@ -868,6 +896,7 @@ export function PortfolioShell() {
                         href="https://wa.me/918130186161?text=Hi%20Abhishek%2C%20saw%20your%20portfolio%20and%20would%20love%20to%20connect!"
                         target="_blank"
                         rel="noreferrer"
+                        onClick={() => trackEvent("contact_channel_clicked", { channel: "whatsapp" })}
                         className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-emerald)] hover:border-[var(--rv-emerald)] transition shrink-0"
                       >
                         WhatsApp ↗

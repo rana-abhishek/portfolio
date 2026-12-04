@@ -4,6 +4,7 @@ import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 import type { GenerativeCard } from "@/lib/ai-engine";
 import { MarkdownText } from "@/components/MarkdownText";
 import { GenerativeCards } from "@/components/GenerativeCards";
+import { trackEvent } from "@/lib/analytics";
 
 interface ToolTrace {
   name: string;
@@ -76,6 +77,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
     if (!trimmed || isStreaming) return;
 
     const activeMode = overrideMode || mode;
+    trackEvent("copilot_prompt_submitted", { mode: activeMode });
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
       role: "user",
@@ -210,6 +212,12 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
                   : m
               )
             );
+            trackEvent("copilot_response_completed", {
+              mode: activeMode,
+              engine: String(data.mode || "unknown"),
+              totalMs,
+              ...(ttftMs !== undefined ? { ttftMs } : {}),
+            });
           }
         }
       }

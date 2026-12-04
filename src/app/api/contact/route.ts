@@ -76,6 +76,8 @@ export async function POST(request: NextRequest) {
       });
       if (resendRes.ok) {
         delivered = true;
+      } else {
+        console.error("[contact] Resend API error:", resendRes.status);
       }
     } catch {
       // Non-fatal: fall back to webhook or mailto link

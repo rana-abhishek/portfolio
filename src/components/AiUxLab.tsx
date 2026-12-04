@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { trackEvent } from "@/lib/analytics";
 
 const BENCHMARK_SAMPLE = `Streaming LLM responses at 120+ tokens/sec requires decoupling network ingestion from React reconciliation. By coalescing SSE chunks inside a mutable ring buffer and flushing on requestAnimationFrame cadence, completed markdown AST blocks stay memoized while only the trailing paragraph updates—preserving locked 60fps scrolling and sub-16ms frame budgets.`;
 
@@ -87,6 +88,10 @@ export function AiUxLab() {
 
   const runBenchmark = (modeToRun = strategy) => {
     stopBenchmark();
+    trackEvent("ai_lab_benchmark_started", {
+      strategy: modeToRun,
+      tokensPerSec,
+    });
     setStreamedText("");
     setCommits(0);
     setAvgFrameMs(modeToRun === "raf" ? 4.2 : 28.5);
@@ -158,7 +163,10 @@ export function AiUxLab() {
           <button
             key={tab.id}
             type="button"
-            onClick={() => setActiveTab(tab.id as typeof activeTab)}
+            onClick={() => {
+              setActiveTab(tab.id as typeof activeTab);
+              trackEvent("ai_lab_tab_selected", { tab: tab.id });
+            }}
             className={`rounded-lg px-4 py-2 text-xs font-medium border transition cursor-pointer ${
               activeTab === tab.id
                 ? "border-[var(--rv-accent)] bg-[var(--rv-wash)] text-[var(--rv-accent)]"
