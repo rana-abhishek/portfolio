@@ -1,16 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
 import Script from "next/script";
-import { initPostHog, isAnalyticsEnabled } from "@/lib/analytics";
+import { isAnalyticsEnabled } from "@/lib/analytics";
 
 export function AnalyticsProvider() {
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
   const enabled = isAnalyticsEnabled();
-
-  useEffect(() => {
-    initPostHog();
-  }, []);
 
   if (!enabled || !clarityId) {
     return null;

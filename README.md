@@ -23,7 +23,7 @@ An editorial, interactive portfolio and technical review built with **Next.js 16
   - Canonical URL resolution across local dev, Vercel branch/preview deploys, and production (`src/lib/site-url.ts`).
   - Dynamic `robots.txt` (`src/app/robots.ts`) that automatically sets `Disallow: /` on non-production deployments so `develop` / previews are never indexed.
   - Dynamic OpenGraph image (`src/app/opengraph-image.tsx`), `sitemap.xml` (`src/app/sitemap.ts`), and `ProfilePage` JSON-LD (`src/app/page.tsx`).
-  - Production-only **PostHog** product analytics and **Microsoft Clarity** session replays/heatmaps (`src/components/AnalyticsProvider.tsx`, `src/lib/analytics.ts`).
+  - Environment-configured **PostHog** product analytics and production-only **Microsoft Clarity** session replays/heatmaps (`instrumentation-client.ts`, `src/components/AnalyticsProvider.tsx`).
 
 ---
 
@@ -48,7 +48,7 @@ An editorial, interactive portfolio and technical review built with **Next.js 16
 │   ├── components/
 │   │   ├── AiCopilot.tsx         # Streaming chat UI, tool traces, citations & JD analyzer
 │   │   ├── AiUxLab.tsx           # Interactive 60fps streaming benchmark & RAG/GenUI labs
-│   │   ├── AnalyticsProvider.tsx # Initializes PostHog & loads Microsoft Clarity
+│   │   ├── AnalyticsProvider.tsx # Loads Microsoft Clarity
 │   │   ├── GenerativeCards.tsx   # Renders project, timeline, skills, role_fit & architecture cards
 │   │   ├── MarkdownText.tsx      # Inline markdown & citation badge renderer
 │   │   ├── NeuralCanvas.tsx      # Reduced-motion-aware interactive hero canvas
@@ -57,7 +57,7 @@ An editorial, interactive portfolio and technical review built with **Next.js 16
 │   │   └── portfolio.ts          # Grounded portfolio copy, case studies, metrics & RAG chunks
 │   └── lib/
 │       ├── ai-engine.ts          # Deterministic grounded RAG, JD scoring & Generative UI builder
-│       ├── analytics.ts          # PostHog initialization & typed trackEvent() helper
+│       ├── analytics.ts          # Typed PostHog trackEvent() helper
 │       └── site-url.ts           # Resolves canonical URL across local, preview & production
 ├── .editorconfig                 # UTF-8, LF line endings & 2-space formatting
 ├── .env.example                  # Environment variable template
@@ -121,8 +121,8 @@ See [`.env.example`](.env.example) for the complete template:
 | `CONTACT_FROM_EMAIL` | Server | Sender address (defaults to `Portfolio Contact <onboarding@resend.dev>`). |
 | `CONTACT_WEBHOOK_URL` | Server | Optional webhook endpoint (Slack / Discord / Zapier / Formspree) for contact notes. |
 | `NEXT_PUBLIC_SITE_URL` | Build / Public | Optional override for `getSiteUrl()`; otherwise auto-resolved from Vercel system vars. |
-| `NEXT_PUBLIC_POSTHOG_KEY` | Client / Public | PostHog project key for funnel and interaction events. |
-| `NEXT_PUBLIC_POSTHOG_HOST` | Client / Public | Optional PostHog ingest host (defaults to `https://us.i.posthog.com`). |
+| `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` | Client / Public | PostHog project token for product analytics and interaction events. |
+| `NEXT_PUBLIC_POSTHOG_HOST` | Client / Public | PostHog ingestion host. |
 | `NEXT_PUBLIC_CLARITY_ID` | Client / Public | Microsoft Clarity project ID for heatmaps and session recordings. |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | Client / Public | Set `"true"` to test analytics outside Production (defaults to Production-only). |
 
@@ -166,7 +166,7 @@ This repository uses a **two-environment Git workflow** (`develop` → `main`) p
   - `VERCEL_ORG_ID`
   - `VERCEL_PROJECT_ID`
 - **Vercel → Project → Settings → Environment Variables:**
-  - Add runtime keys (`GEMINI_API_KEY`, `RESEND_API_KEY`, and optionally `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_CLARITY_ID`) scoped to **Production** and/or **Preview**.
+  - Add runtime keys (`GEMINI_API_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`, `NEXT_PUBLIC_POSTHOG_HOST`, and optionally `NEXT_PUBLIC_CLARITY_ID`) scoped to **Production** and/or **Preview**.
   - *(Note: Vercel does not automatically read secrets stored only in GitHub Environments.)*
 
 ---

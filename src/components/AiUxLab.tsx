@@ -340,7 +340,12 @@ export function AiUxLab() {
                 {selectedTool === "hitl_deploy_gate" && (
                   <button
                     type="button"
-                    onClick={() => setApprovedAction(true)}
+                    onClick={() => {
+                      setApprovedAction(true);
+                      trackEvent("ai_lab_tool_execution_approved", {
+                        tool: selectedTool,
+                      });
+                    }}
                     disabled={approvedAction}
                     className="mt-4 rounded-lg bg-[var(--rv-emerald)] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
                   >

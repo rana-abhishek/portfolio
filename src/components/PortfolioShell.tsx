@@ -73,7 +73,8 @@ export function PortfolioShell() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCmdOpen((prev) => !prev);
+        setCmdOpen(true);
+        trackEvent("command_palette_opened", { source: "keyboard_shortcut" });
       } else if (e.key === "Escape") {
         setCmdOpen(false);
       }
@@ -322,6 +323,7 @@ export function PortfolioShell() {
                       navigator.clipboard?.writeText(PORTFOLIO_DATA.identity.email);
                       setCopiedEmail(true);
                       setTimeout(() => setCopiedEmail(false), 2000);
+                      trackEvent("email_copied", { source: "profile_rail" });
                     }}
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
                   >
@@ -343,7 +345,10 @@ export function PortfolioShell() {
 
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => {
+                    trackEvent("portfolio_printed", { source: "profile_rail" });
+                    window.print();
+                  }}
                   className="w-full text-center py-1.5 text-[13px] text-[var(--rv-muted)] hover:text-[var(--rv-accent)] underline underline-offset-4 transition cursor-pointer"
                 >
                   Print / Save CV ↓
@@ -864,6 +869,7 @@ export function PortfolioShell() {
                         <div className="rv-kicker">Email</div>
                         <a
                           href={`mailto:${PORTFOLIO_DATA.identity.email}?subject=${encodeURIComponent("Let's connect — Portfolio")}`}
+                          onClick={() => trackEvent("contact_channel_clicked", { channel: "email" })}
                           className="text-sm font-medium text-[var(--rv-ink)] hover:text-[var(--rv-accent)] underline underline-offset-4"
                         >
                           {PORTFOLIO_DATA.identity.email}
@@ -875,6 +881,7 @@ export function PortfolioShell() {
                           navigator.clipboard?.writeText(PORTFOLIO_DATA.identity.email);
                           setCopiedEmail(true);
                           setTimeout(() => setCopiedEmail(false), 2000);
+                          trackEvent("email_copied", { source: "contact_section" });
                         }}
                         className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer shrink-0"
                       >
@@ -887,6 +894,7 @@ export function PortfolioShell() {
                         <div className="rv-kicker">Phone / WhatsApp</div>
                         <a
                           href="tel:+918130186161"
+                          onClick={() => trackEvent("contact_channel_clicked", { channel: "phone" })}
                           className="text-sm font-medium text-[var(--rv-ink)] hover:text-[var(--rv-accent)]"
                         >
                           {PORTFOLIO_DATA.identity.phone}
@@ -915,6 +923,7 @@ export function PortfolioShell() {
                           href={PORTFOLIO_DATA.identity.linkedin}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={() => trackEvent("contact_channel_clicked", { channel: "linkedin" })}
                           className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
                         >
                           LinkedIn ↗
@@ -923,6 +932,7 @@ export function PortfolioShell() {
                           href={PORTFOLIO_DATA.identity.github}
                           target="_blank"
                           rel="noreferrer"
+                          onClick={() => trackEvent("contact_channel_clicked", { channel: "github" })}
                           className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
                         >
                           GitHub ↗
@@ -1128,7 +1138,10 @@ export function PortfolioShell() {
             </a>
             <button
               type="button"
-              onClick={() => setCmdOpen(true)}
+              onClick={() => {
+                setCmdOpen(true);
+                trackEvent("command_palette_opened", { source: "utility_bar" });
+              }}
               className="text-[var(--rv-accent)] hover:underline cursor-pointer"
             >
               ⌘K Ask AI

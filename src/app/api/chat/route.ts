@@ -1,6 +1,13 @@
 import { NextRequest } from "next/server";
 import { buildLocalAiResponse, type AiStreamPayload } from "@/lib/ai-engine";
+import {
+  captureAiGeneration,
+  captureAiToolSpan,
+  flushAiObservability,
+  type AiTraceContext,
+} from "@/lib/posthog-ai";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { flushPostHogLogs, logPostHogInfo } from "@/lib/posthog-logs";
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -30,12 +37,21 @@ function buildPortfolioPromptContext(prompt: string, mode?: string) {
   return { systemPrompt, userMessage };
 }
 
-async function tryLiveGeminiText(prompt: string, mode?: string): Promise<string | null> {
+async function tryLiveGeminiText(
+  prompt: string,
+  mode: string | undefined,
+  trace: AiTraceContext
+): Promise<string | null> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) return null;
 
   const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
   const { systemPrompt, userMessage } = buildPortfolioPromptContext(prompt, mode);
+  const messages = [
+    { role: "system", content: systemPrompt },
+    { role: "user", content: userMessage },
+  ] as const;
+  const startedAt = Date.now();
 
   try {
     const res = await fetch(
@@ -65,24 +81,73 @@ async function tryLiveGeminiText(prompt: string, mode?: string): Promise<string 
     );
 
     if (!res.ok) {
+      captureAiGeneration({
+        ...trace,
+        provider: "gemini",
+        model,
+        messages,
+        latencyMs: Date.now() - startedAt,
+        httpStatus: res.status,
+        isError: true,
+        temperature: 0.4,
+        maxTokens: 500,
+      });
       console.error("[chat] Gemini API error:", res.status);
       return null;
     }
-    const data = await res.json();
-    const parts: Array<{ text?: string }> | undefined =
-      data?.candidates?.[0]?.content?.parts;
-    const text = parts?.map((p) => p.text ?? "").join("").trim();
-    return text || null;
+
+    const data = (await res.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number };
+    };
+    const parts = data.candidates?.[0]?.content?.parts;
+    const text = parts?.map((part) => part.text ?? "").join("").trim() || null;
+
+    captureAiGeneration({
+      ...trace,
+      provider: "gemini",
+      model,
+      messages,
+      completion: text,
+      latencyMs: Date.now() - startedAt,
+      httpStatus: res.status,
+      inputTokens: data.usageMetadata?.promptTokenCount,
+      outputTokens: data.usageMetadata?.candidatesTokenCount,
+      temperature: 0.4,
+      maxTokens: 500,
+    });
+
+    return text;
   } catch {
+    captureAiGeneration({
+      ...trace,
+      provider: "gemini",
+      model,
+      messages,
+      latencyMs: Date.now() - startedAt,
+      isError: true,
+      temperature: 0.4,
+      maxTokens: 500,
+    });
     return null;
   }
 }
 
-async function tryLiveOpenAiText(prompt: string, mode?: string): Promise<string | null> {
+async function tryLiveOpenAiText(
+  prompt: string,
+  mode: string | undefined,
+  trace: AiTraceContext
+): Promise<string | null> {
   const apiKey = process.env.OPENAI_API_KEY?.trim();
   if (!apiKey) return null;
 
+  const model = process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
   const { systemPrompt, userMessage } = buildPortfolioPromptContext(prompt, mode);
+  const messages = [
+    { role: "system", content: systemPrompt },
+    { role: "user", content: userMessage },
+  ] as const;
+  const startedAt = Date.now();
 
   try {
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -92,35 +157,84 @@ async function tryLiveOpenAiText(prompt: string, mode?: string): Promise<string 
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-4o-mini",
+        model,
         temperature: 0.4,
         max_tokens: 450,
-        messages: [
-          {
-            role: "system",
-            content: systemPrompt,
-          },
-          {
-            role: "user",
-            content: userMessage,
-          },
-        ],
+        messages,
       }),
     });
 
     if (!res.ok) {
+      captureAiGeneration({
+        ...trace,
+        provider: "openai",
+        model,
+        messages,
+        latencyMs: Date.now() - startedAt,
+        httpStatus: res.status,
+        isError: true,
+        temperature: 0.4,
+        maxTokens: 450,
+      });
       console.error("[chat] OpenAI API error:", res.status);
       return null;
     }
-    const data = await res.json();
-    return data?.choices?.[0]?.message?.content ?? null;
+
+    const data = (await res.json()) as {
+      choices?: Array<{ message?: { content?: string } }>;
+      usage?: { prompt_tokens?: number; completion_tokens?: number };
+    };
+    const text = data.choices?.[0]?.message?.content ?? null;
+
+    captureAiGeneration({
+      ...trace,
+      provider: "openai",
+      model,
+      messages,
+      completion: text,
+      latencyMs: Date.now() - startedAt,
+      httpStatus: res.status,
+      inputTokens: data.usage?.prompt_tokens,
+      outputTokens: data.usage?.completion_tokens,
+      temperature: 0.4,
+      maxTokens: 450,
+    });
+
+    return text;
   } catch {
+    captureAiGeneration({
+      ...trace,
+      provider: "openai",
+      model,
+      messages,
+      latencyMs: Date.now() - startedAt,
+      isError: true,
+      temperature: 0.4,
+      maxTokens: 450,
+    });
     return null;
   }
 }
 
+const AI_SESSION_ID_PATTERN = /^[A-Za-z0-9_~.@()!'|:-]{1,128}$/;
+const POSTHOG_DISTINCT_ID_PATTERN = /^[A-Za-z0-9_-]{1,128}$/;
+
+function getAiSessionId(value: unknown): string {
+  if (typeof value === "string" && AI_SESSION_ID_PATTERN.test(value)) {
+    return value;
+  }
+
+  return crypto.randomUUID();
+}
+
+function getAnonymousDistinctId(value: unknown): string | undefined {
+  return typeof value === "string" && POSTHOG_DISTINCT_ID_PATTERN.test(value)
+    ? value
+    : undefined;
+}
+
 export async function POST(request: NextRequest) {
-  let body: { prompt?: string; mode?: string } = {};
+  let body: { prompt?: string; mode?: string; sessionId?: string; distinctId?: string } = {};
   try {
     body = await request.json();
   } catch {
@@ -132,19 +246,40 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Prompt is required" }, { status: 400 });
   }
 
+  const trace: AiTraceContext = {
+    sessionId: getAiSessionId(body.sessionId),
+    traceId: crypto.randomUUID(),
+    distinctId: getAnonymousDistinctId(body.distinctId),
+  };
+
   // Generate grounded cards/tools/citations locally, and upgrade narrative if GEMINI_API_KEY or OPENAI_API_KEY is set
   const payload: AiStreamPayload = buildLocalAiResponse(prompt, body.mode);
-  const liveGemini = await tryLiveGeminiText(prompt, body.mode);
+  const liveGemini = await tryLiveGeminiText(prompt, body.mode, trace);
   if (liveGemini) {
     payload.answer = liveGemini;
     payload.mode = "gemini";
   } else {
-    const liveOpenAi = await tryLiveOpenAiText(prompt, body.mode);
+    const liveOpenAi = await tryLiveOpenAiText(prompt, body.mode, trace);
     if (liveOpenAi) {
       payload.answer = liveOpenAi;
       payload.mode = "openai";
     }
   }
+
+  if (payload.mode !== "local-rag") {
+    for (const tool of payload.toolsUsed) {
+      captureAiToolSpan({ ...trace, tool });
+    }
+  }
+
+  logPostHogInfo("chat_response_prepared", {
+    response_mode: payload.mode,
+    tool_count: payload.toolsUsed.length,
+    citation_count: payload.citations.length,
+    card_count: payload.cards.length,
+  });
+
+  await Promise.all([flushAiObservability(), flushPostHogLogs()]);
 
   const encoder = new TextEncoder();
 

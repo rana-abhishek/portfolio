@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
+import posthog from "posthog-js";
 import type { GenerativeCard } from "@/lib/ai-engine";
 import { MarkdownText } from "@/components/MarkdownText";
 import { GenerativeCards } from "@/components/GenerativeCards";
@@ -65,6 +66,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const conversationIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -77,6 +79,10 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
     if (!trimmed || isStreaming) return;
 
     const activeMode = overrideMode || mode;
+    if (!conversationIdRef.current) {
+      conversationIdRef.current = crypto.randomUUID();
+    }
+
     trackEvent("copilot_prompt_submitted", { mode: activeMode });
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -111,7 +117,12 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: trimmed, mode: activeMode }),
+        body: JSON.stringify({
+          prompt: trimmed,
+          mode: activeMode,
+          sessionId: conversationIdRef.current,
+          distinctId: posthog.get_distinct_id(),
+        }),
         signal: controller.signal,
       });
 

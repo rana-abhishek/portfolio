@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { flushPostHogLogs, logPostHogInfo } from "@/lib/posthog-logs";
 
 interface ContactBody {
   name?: string;
@@ -104,6 +105,14 @@ export async function POST(request: NextRequest) {
       // Non-fatal: still confirm receipt and provide direct mailto fallback
     }
   }
+
+  logPostHogInfo("contact_request_completed", {
+    topic,
+    delivered,
+    resend_configured: Boolean(resendApiKey),
+    webhook_configured: Boolean(webhookUrl),
+  });
+  await flushPostHogLogs();
 
   const subject = encodeURIComponent(`[${topicLabel}] ${name} — Portfolio Inquiry`);
   const mailBody = encodeURIComponent(
