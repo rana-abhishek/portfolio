@@ -1,6 +1,8 @@
+import Clarity from "@microsoft/clarity";
 import posthog from "posthog-js";
 
 let posthogReady = false;
+let clarityReady = false;
 
 export function isAnalyticsEnabled(): boolean {
   if (process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true") {
@@ -37,13 +39,41 @@ export function initPostHog(): void {
   posthogReady = true;
 }
 
+export function initClarity(): void {
+  if (clarityReady || typeof window === "undefined" || !isAnalyticsEnabled()) {
+    return;
+  }
+
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+  if (!clarityId) {
+    return;
+  }
+
+  Clarity.init(clarityId);
+  clarityReady = true;
+}
+
 export function trackEvent(
   event: string,
   properties?: Record<string, string | number | boolean>
 ): void {
-  if (!posthogReady || typeof window === "undefined") {
+  if (typeof window === "undefined") {
     return;
   }
 
-  posthog.capture(event, properties);
+  if (posthogReady) {
+    posthog.capture(event, properties);
+  }
+
+  if (clarityReady) {
+    Clarity.event(event);
+    if (properties) {
+      for (const [key, value] of Object.entries(properties)) {
+        Clarity.setTag(key, String(value));
+      }
+    }
+    if (event === "contact_submitted" || event === "copilot_prompt_submitted") {
+      Clarity.upgrade(event);
+    }
+  }
 }
