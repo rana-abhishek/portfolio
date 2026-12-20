@@ -450,7 +450,14 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
             }}
             className="flex gap-2"
           >
+            <label htmlFor="copilot-prompt" className="sr-only">
+              {mode === "jd-fit"
+                ? "Paste job description or required skills"
+                : "Ask the AI Portfolio Copilot"}
+            </label>
             <input
+              id="copilot-prompt"
+              name="prompt"
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
