@@ -236,7 +236,7 @@ export function PortfolioShell() {
         {/* Mobile Quick Section Strip */}
         <nav
           aria-label="Mobile section index"
-          className="lg:hidden rv-no-scrollbar flex gap-2 overflow-x-auto border-b border-[var(--rv-rule)] py-3 text-xs"
+          className="lg:hidden rv-no-scrollbar flex gap-2 overflow-x-auto border-b border-[var(--rv-rule)] px-1 py-3 text-xs"
         >
           {RAIL_NAV.map((item) => (
             <a
@@ -257,7 +257,7 @@ export function PortfolioShell() {
         <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
           {/* Sticky Left Editorial Rail */}
           <aside className="rv-no-print hidden lg:block border-r border-[var(--rv-rule)] py-7 pr-6">
-            <div className="sticky top-7 flex max-h-[calc(100svh-var(--rv-utility-height)-2.5rem)] flex-col overflow-y-auto pr-1">
+            <div className="sticky top-7 flex max-h-[calc(100svh-var(--rv-utility-height)-2.5rem)] flex-col overflow-y-auto px-1">
               <div className="rv-kicker">Professional Profile</div>
               <a
                 href="#overview"
@@ -1031,7 +1031,7 @@ export function PortfolioShell() {
                             value={contactName}
                             onChange={(e) => setContactName(e.target.value)}
                             placeholder="Your name"
-                            className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
+                            className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
                           />
                         </div>
                         <div>
@@ -1046,7 +1046,7 @@ export function PortfolioShell() {
                             value={contactEmail}
                             onChange={(e) => setContactEmail(e.target.value)}
                             placeholder="Your email (optional)"
-                            className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
+                            className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
                           />
                         </div>
                       </div>
@@ -1063,7 +1063,7 @@ export function PortfolioShell() {
                           value={contactMessage}
                           onChange={(e) => setContactMessage(e.target.value)}
                           placeholder={topicDrafts[contactTopic].draft}
-                          className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
+                          className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
                         />
                       </div>
 
@@ -1196,7 +1196,7 @@ export function PortfolioShell() {
                   setCmdQuery("");
                 }
               }}
-              className="border-b border-[var(--rv-rule)] p-3 flex items-center gap-2"
+              className="rounded-t-[11px] border-b border-[var(--rv-rule)] p-3 flex items-center gap-2 focus-within:border-[var(--rv-accent)] focus-within:ring-2 focus-within:ring-inset focus-within:ring-[var(--rv-accent)]/35"
             >
               <span className="font-mono text-xs text-[var(--rv-accent)] px-2">
                 AI ⌘K
@@ -1212,7 +1212,7 @@ export function PortfolioShell() {
                 value={cmdQuery}
                 onChange={(e) => setCmdQuery(e.target.value)}
                 placeholder="Ask AI anything or jump to a section..."
-                className="flex-1 bg-transparent text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:outline-none"
+                className="flex-1 bg-transparent text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus-visible:outline-hidden"
               />
               <button
                 type="button"
