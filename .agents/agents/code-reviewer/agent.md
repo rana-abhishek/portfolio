@@ -1,8 +1,8 @@
 ---
 name: code-reviewer
 description: Read-only reviewer that audits git diffs for security, accessibility, SEO, grounded portfolio data consistency, analytics privacy, performance, and AGENTS.md compliance before human approval.
+mainAgent: true
 subagent: true
-mainAgent: false
 model: pro
 commandExecutionPolicy: sandbox
 tools:
