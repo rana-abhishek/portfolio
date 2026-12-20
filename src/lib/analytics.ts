@@ -22,7 +22,9 @@ export function initPostHog(): void {
     return;
   }
 
-  const key = process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim();
+  const key =
+    process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim();
   if (!key) {
     return;
   }
@@ -35,6 +37,7 @@ export function initPostHog(): void {
     person_profiles: "identified_only",
     capture_pageview: true,
     capture_pageleave: true,
+    capture_exceptions: true,
   });
   posthogReady = true;
 }
@@ -49,6 +52,14 @@ export function initClarity(): void {
 
   Clarity.init(clarityId);
   clarityReady = true;
+}
+
+export function captureException(error: Error & { digest?: string }): void {
+  if (typeof window === "undefined" || !posthogReady) {
+    return;
+  }
+
+  posthog.captureException(error);
 }
 
 export function trackEvent(
