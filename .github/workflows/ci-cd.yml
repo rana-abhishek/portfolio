@@ -4,15 +4,13 @@ on:
   push:
     branches:
       - main
-      - develop
   pull_request:
     branches:
       - main
-      - develop
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   ci:
@@ -46,15 +44,17 @@ jobs:
         run: npm run build
 
   deploy:
-    name: Deploy (${{ github.ref == 'refs/heads/main' && 'production' || 'development' }})
+    name: Deploy (${{ github.event_name == 'push' && 'production' || 'preview' }})
     needs: ci
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: read
       deployments: write
     environment:
-      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
+      name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
       url: ${{ steps.vercel_deploy.outputs.url }}
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -91,9 +91,15 @@ jobs:
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            ENV_NAME="production"
             DEPLOY_URL=$(vercel deploy --yes --prod --token="$VERCEL_TOKEN")
           else
+            ENV_NAME="preview"
             DEPLOY_URL=$(vercel deploy --yes --token="$VERCEL_TOKEN")
           fi
           echo "url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Vercel Deploy ($ENV_NAME)"
+            echo "$DEPLOY_URL"
+          } >> "$GITHUB_STEP_SUMMARY"
