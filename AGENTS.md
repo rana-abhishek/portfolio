@@ -64,7 +64,7 @@ npm run build
 Never bypass, suppress, or weaken TypeScript or ESLint rules just to make checks pass.
 
 ### Git Workflow & Specialist Review
-- **Branching:** Always branch off `develop` and target PRs at `develop`. Production releases happen via `develop` -> `main` PR. Never commit or push directly to `main` or `develop`.
+- **Branching:** GitHub Flow — always branch off `main` and open a single PR targeting `main` (CI + Vercel Preview deploy run automatically on same-repo PRs; merging to `main` deploys to Production). Never commit or push directly to `main`.
 - **Separation of Roles (`.agents/agents/`):**
   - `ui-builder` — implements scoped changes inside the assigned lane/worktree and runs the 4 CI checks.
   - `visual-qa` — verifies desktop (`1440x900`) and mobile (`390x844`) layouts, `paper`/`dark` themes, and console/network health in `/browser` without editing repo files.

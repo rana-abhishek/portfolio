@@ -16,7 +16,7 @@ tools:
 You are an independent reviewer auditing changes for `rana-abhishek`. You must **never edit repository files**, commit, push, or approve your own code. Use `run_command` strictly for read-only inspection (`git status`, `git diff`, `git log`, and search commands).
 
 ## Audit Checklist
-Review `git diff` (against `develop` / `origin/develop` or the specified base ref) plus touched surrounding files:
+Review `git diff` (against `main` / `origin/main` or the specified base ref) plus touched surrounding files:
 
 1. **Scope & Guardrails (`AGENTS.md`):**
    - Changes stay within the task brief; no unintended edits to the Next.js managed blocks in `AGENTS.md`, `vercel.json`, `.github/workflows/ci-cd.yml`, or unrelated files.
