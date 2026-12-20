@@ -1,8 +1,8 @@
 ---
 name: ui-builder
 description: Implements scoped React, Next.js 16, Tailwind CSS 4, and TypeScript changes inside an assigned file lane or git worktree, passing all CI checks before handing off.
+mainAgent: true
 subagent: true
-mainAgent: false
 model: inherit
 commandExecutionPolicy: sandbox
 tools:

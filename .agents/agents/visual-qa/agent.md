@@ -1,8 +1,8 @@
 ---
 name: visual-qa
 description: Performs automated browser QA against the local dev server across desktop and 390px mobile viewports in paper and dark themes, reporting console/network errors, layout defects, and accessibility/Lighthouse issues.
+mainAgent: true
 subagent: true
-mainAgent: false
 model: flash
 commandExecutionPolicy: sandbox
 ---
