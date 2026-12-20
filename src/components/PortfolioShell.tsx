@@ -236,7 +236,7 @@ export function PortfolioShell() {
         {/* Mobile Quick Section Strip */}
         <nav
           aria-label="Mobile section index"
-          className="lg:hidden flex gap-2 overflow-x-auto border-b border-[var(--rv-rule)] py-3 text-xs"
+          className="lg:hidden rv-no-scrollbar flex gap-2 overflow-x-auto border-b border-[var(--rv-rule)] py-3 text-xs"
         >
           {RAIL_NAV.map((item) => (
             <a
@@ -256,16 +256,16 @@ export function PortfolioShell() {
         {/* Two-Column Editorial Review Layout */}
         <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
           {/* Sticky Left Editorial Rail */}
-          <aside className="rv-no-print hidden lg:block border-r border-[var(--rv-rule)] py-9 pr-7">
-            <div className="sticky top-7 flex max-h-[calc(100vh-56px)] flex-col overflow-y-auto pr-1">
+          <aside className="rv-no-print hidden lg:block border-r border-[var(--rv-rule)] py-7 pr-6">
+            <div className="sticky top-7 flex max-h-[calc(100svh-var(--rv-utility-height)-2.5rem)] flex-col overflow-y-auto pr-1">
               <div className="rv-kicker">Professional Profile</div>
               <a
                 href="#overview"
-                className="rv-serif mt-3 block text-4xl leading-[1.08] text-[var(--rv-ink)]"
+                className="rv-serif mt-2.5 block text-4xl leading-[1.08] text-[var(--rv-ink)]"
               >
                 {PORTFOLIO_DATA.identity.name}.
               </a>
-              <div className="mt-3 text-sm leading-relaxed text-[var(--rv-muted)]">
+              <div className="mt-2.5 text-sm leading-relaxed text-[var(--rv-muted)]">
                 <div>{PORTFOLIO_DATA.identity.title}</div>
                 <div>{PORTFOLIO_DATA.identity.yearsExperience}+ Years Experience</div>
                 <div>{PORTFOLIO_DATA.identity.location}</div>
@@ -273,7 +273,7 @@ export function PortfolioShell() {
 
               <nav
                 aria-label="Section index"
-                className="my-7 flex flex-col gap-3 border-y border-[var(--rv-rule)] py-6 text-[13px]"
+                className="my-5 flex flex-col gap-2.5 border-y border-[var(--rv-rule)] py-4 text-[13px]"
               >
                 {RAIL_NAV.map((item) => {
                   const isActive = activeSection === item.id;
@@ -301,13 +301,13 @@ export function PortfolioShell() {
                 })}
               </nav>
 
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <a
                     href={PORTFOLIO_DATA.identity.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
+                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
                   >
                     GitHub
                   </a>
@@ -315,7 +315,7 @@ export function PortfolioShell() {
                     href={PORTFOLIO_DATA.identity.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
+                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
                   >
                     LinkedIn
                   </a>
@@ -327,7 +327,7 @@ export function PortfolioShell() {
                       setTimeout(() => setCopiedEmail(false), 2000);
                       trackEvent("email_copied", { source: "profile_rail" });
                     }}
-                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
+                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
                   >
                     {copiedEmail ? "Copied ✓" : "Email"}
                   </button>
@@ -370,7 +370,7 @@ export function PortfolioShell() {
               <div className="relative">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="inline-flex items-center gap-2 border border-[var(--rv-emerald)]/35 bg-[var(--rv-emerald-soft)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-emerald)]">
-                    <span className="h-2 w-2 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
                     {PORTFOLIO_DATA.identity.availability}
                   </div>
 
@@ -387,7 +387,7 @@ export function PortfolioShell() {
                             setLens(key);
                             trackEvent("lens_switched", { lens: key });
                           }}
-                          className={`px-2.5 py-1 font-mono text-[11px] transition cursor-pointer ${
+                          className={`min-h-[44px] sm:min-h-0 px-2.5 py-2 sm:py-1 font-mono text-[11px] transition cursor-pointer ${
                             lens === key
                               ? "bg-[var(--rv-accent)] text-white"
                               : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
@@ -401,7 +401,7 @@ export function PortfolioShell() {
                 </div>
 
                 <div className="mt-7 max-w-3xl">
-                  <div className="rv-kicker text-[var(--rv-accent)]">
+                  <div className="rv-kicker text-[var(--rv-accent)] text-balance">
                     00 • {activeLens.badge}
                   </div>
                   <h1 className="rv-serif mt-3 text-[clamp(40px,5vw,64px)] leading-[1.12] text-[var(--rv-ink)]">
@@ -1018,31 +1018,54 @@ export function PortfolioShell() {
                   ) : (
                     <form onSubmit={handleContactSubmit} className="space-y-3">
                       <div className="grid gap-3 sm:grid-cols-2">
-                        <input
-                          type="text"
-                          required
-                          value={contactName}
-                          onChange={(e) => setContactName(e.target.value)}
-                          placeholder="Your name"
-                          className="border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
-                        />
-                        <input
-                          type="email"
-                          value={contactEmail}
-                          onChange={(e) => setContactEmail(e.target.value)}
-                          placeholder="Your email (optional)"
-                          className="border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
-                        />
+                        <div>
+                          <label htmlFor="contact-name" className="sr-only">
+                            Your name
+                          </label>
+                          <input
+                            id="contact-name"
+                            name="name"
+                            type="text"
+                            autoComplete="name"
+                            required
+                            value={contactName}
+                            onChange={(e) => setContactName(e.target.value)}
+                            placeholder="Your name"
+                            className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
+                          />
+                        </div>
+                        <div>
+                          <label htmlFor="contact-email" className="sr-only">
+                            Your email (optional)
+                          </label>
+                          <input
+                            id="contact-email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                            value={contactEmail}
+                            onChange={(e) => setContactEmail(e.target.value)}
+                            placeholder="Your email (optional)"
+                            className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
+                          />
+                        </div>
                       </div>
 
-                      <textarea
-                        rows={3}
-                        required
-                        value={contactMessage}
-                        onChange={(e) => setContactMessage(e.target.value)}
-                        placeholder={topicDrafts[contactTopic].draft}
-                        className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
-                      />
+                      <div>
+                        <label htmlFor="contact-message" className="sr-only">
+                          Message
+                        </label>
+                        <textarea
+                          id="contact-message"
+                          name="message"
+                          rows={3}
+                          required
+                          value={contactMessage}
+                          onChange={(e) => setContactMessage(e.target.value)}
+                          placeholder={topicDrafts[contactTopic].draft}
+                          className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus:outline-none"
+                        />
+                      </div>
 
                       {contactError && (
                         <div className="font-mono text-xs text-[var(--rv-amber)]">
@@ -1159,6 +1182,9 @@ export function PortfolioShell() {
           onClick={() => setCmdOpen(false)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI Command Palette"
             className="w-full max-w-xl rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
@@ -1175,7 +1201,12 @@ export function PortfolioShell() {
               <span className="font-mono text-xs text-[var(--rv-accent)] px-2">
                 AI ⌘K
               </span>
+              <label htmlFor="command-palette-input" className="sr-only">
+                Ask AI anything or jump to a section
+              </label>
               <input
+                id="command-palette-input"
+                name="query"
                 autoFocus
                 type="text"
                 value={cmdQuery}
