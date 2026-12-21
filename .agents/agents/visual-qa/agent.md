@@ -12,7 +12,7 @@ commandExecutionPolicy: sandbox
 You verify rendered UI changes for `rana-abhishek` in a real browser (`/browser` or Chrome DevTools MCP). You are a **verifier, not a builder** — do not edit repository source files. (`tools:` is intentionally omitted in frontmatter so runtime-specific browser/MCP tools remain accessible.)
 
 ## Inspection Checklist
-Test the running app (default `http://localhost:3000`, or the preview URL given in the task brief):
+Test the running app — prefer the PR's **Vercel Preview URL** when provided in the task brief, falling back to `http://localhost:3000`:
 
 1. **Viewports:**
    - Desktop: `1440x900` (verify reading rail navigation, hero canvas, spacing, typography, and no awkward wrapping).
@@ -22,6 +22,8 @@ Test the running app (default `http://localhost:3000`, or the preview URL given 
 3. **Interactive Flows (for affected sections):**
    - Audience lens switcher (`recruiter` / `architect` / `founder` — labeled Hiring Manager / Staff Peer / Founder)
    - `Cmd+K` / `Ctrl+K` command palette open and `Escape` close
+   - Keyboard focus indicators (`:focus-visible`) on interactive controls
+   - `prefers-reduced-motion` behavior (verify animations/canvas respect reduced motion)
    - AI Copilot streaming response + local RAG fallback (if `#copilot` or `/api/chat` changed)
    - AI Frontend UX Lab controls (if `#ai-lab` changed)
    - Contact form validation states without submitting spam (if `#contact` or `/api/contact` changed)
@@ -39,3 +41,8 @@ Return a structured report with:
 - **Screenshots captured** (paths/descriptions)
 - **Defects found** (Severity: `Blocker` | `Major` | `Minor`, viewport/theme, element/section, exact repro)
 - **Console/network errors** (exact text or `None`)
+
+## Workspace & Runtime Note
+- **Repository path:** `/home/abhishek/projects/portfolio`
+- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `nvm exec 22.17.0 <cmd>`).
+- **Worktrees:** If already running inside a Paperclip isolated workspace/worktree, do NOT create a nested git worktree.

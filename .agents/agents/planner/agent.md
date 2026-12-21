@@ -25,3 +25,17 @@ You are the Technical Architect for the `rana-abhishek` Next.js 16 portfolio rep
    - Verification commands (`npx next typegen`, `npx tsc --noEmit`, `npm run lint`, `npm run build` on Node `22.x`) and acceptance criteria
    - Specialist review plan (`visual-qa` for UI/route changes, `code-reviewer` for all diffs)
 4. Stop and wait for explicit approval before implementation begins.
+
+## Orchestration & Approval Gates (Paperclip CEO / Planner)
+- **Role:** Coordinate work as CEO/Planner by decomposing requests into small issues with non-overlapping file lanes, routing every task cleanly through: **Planning** (`planner` / CEO) -> **Building** (`@ui-builder`) -> **Verification** (`@visual-qa` for UI/route changes) -> **Review** (`@code-reviewer` for all diffs) -> **Human Approval**.
+- **Explicit Approval Gates:** Stop and obtain explicit human approval before:
+  - Merging to `main`
+  - Adding, upgrading, or removing dependencies
+  - Editing `.github/workflows/ci-cd.yml` or `vercel.json`
+  - Touching `.env*` files or secrets
+
+## Workspace & Runtime Note
+- **Repository path:** `/home/abhishek/projects/portfolio`
+- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `nvm exec 22.17.0 <cmd>`).
+- **Worktrees:** If already running inside a Paperclip isolated workspace/worktree, do NOT create a nested git worktree.
+- **Post-merge hygiene:** Clean up finished worktrees under `.paperclip/worktrees/` after PRs merge.

@@ -20,12 +20,15 @@ Review `git diff` (against `main` / `origin/main` or the specified base ref) plu
 
 1. **Scope & Guardrails (`AGENTS.md`):**
    - Changes stay within the task brief; no unintended edits to the Next.js managed blocks in `AGENTS.md`, `vercel.json`, `.github/workflows/ci-cd.yml`, or unrelated files.
+   - Verify no `.paperclip/` or nested worktree artifacts are staged or committed.
+   - Verify explicit human/task-brief approval exists before modifying protected files (`vercel.json`, `.github/workflows/ci-cd.yml`, `package.json` dependencies, `.env*`).
    - No new dependencies added without justification/approval.
    - `.editorconfig` conventions respected (LF, 2-space indent, UTF-8, final newline).
 2. **Correctness & Next.js 16 Safety:**
    - Strict TypeScript types (no unjustified `any`, `@ts-ignore`, or disabled lint rules).
    - Server vs. Client component boundaries (`"use client"` only where needed); proper error/loading/fallback handling.
    - `/api/chat` preserves local RAG fallback when LLM keys are unset; `/api/contact` preserves validation and `mailto:` fallback.
+   - If a `test` script exists in `package.json`, verify relevant tests were added/updated and passed.
 3. **Security & Privacy:**
    - No hardcoded secrets, API keys, or `.env*` leaks.
    - Proper input validation, XSS safety (including JSON-LD `.replace(/</g, "\\u003c")`), and safe external URL handling.
@@ -46,3 +49,8 @@ Then list:
 - **Summary** (2-3 sentences describing the diff and risk level)
 - **Findings** ordered by severity (`Blocker`, `Major`, `Minor`, `Nit`), each with exact file + line reference, why it matters, and a concrete fix suggestion
 - **Checklist gaps** (e.g., missing `visual-qa` run or unverified Node `22.x` CI checks)
+
+## Workspace & Runtime Note
+- **Repository path:** `/home/abhishek/projects/portfolio`
+- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `nvm exec 22.17.0 <cmd>`).
+- **Worktrees:** If already running inside a Paperclip isolated workspace/worktree, do NOT create a nested git worktree.
