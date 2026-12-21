@@ -1,6 +1,6 @@
 ---
 name: visual-qa
-description: Performs automated browser QA against the local dev server across desktop and 390px mobile viewports in paper and dark themes, reporting console/network errors, layout defects, and accessibility/Lighthouse issues.
+description: Performs automated browser QA against the PR Vercel Preview URL or local dev server across desktop and 390px mobile viewports in paper and dark themes, reporting console/network errors, layout defects, and accessibility/Lighthouse issues.
 mainAgent: true
 subagent: true
 model: flash
@@ -43,6 +43,6 @@ Return a structured report with:
 - **Console/network errors** (exact text or `None`)
 
 ## Workspace & Runtime Note
-- **Repository path:** `/home/abhishek/projects/portfolio`
-- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `nvm exec 22.17.0 <cmd>`).
+- **Workspace root:** Active workspace root (primary checkout or assigned Paperclip worktree — stay in the active cwd and do not jump back to a separate checkout path).
+- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `source ~/.nvm/nvm.sh && nvm exec 22.17.0 <cmd>`).
 - **Worktrees:** If already running inside a Paperclip isolated workspace/worktree, do NOT create a nested git worktree.

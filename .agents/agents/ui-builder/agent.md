@@ -32,7 +32,7 @@ Run all four CI checks before declaring completion (confirm Node `22.x` is activ
 3. `npm run lint`
 4. `npm run build`
 
-If a `test` script exists in `package.json` (e.g., after Vitest lands in `POR-2`), run `npm test` as well.
+If a `test` script exists in `package.json`, run `npm test` as well.
 
 If any check fails, fix the root cause and re-run. Never skip or disable lint/type rules to pass.
 
@@ -45,6 +45,6 @@ Report concisely:
 - Remaining risks or follow-ups (explicitly noting you are NOT approving your own work)
 
 ## Workspace & Runtime Note
-- **Repository path:** `/home/abhishek/projects/portfolio`
-- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `nvm exec 22.17.0 <cmd>`).
+- **Workspace root:** Active workspace root (primary checkout or assigned Paperclip worktree — stay in the active cwd and do not jump back to a separate checkout path).
+- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `source ~/.nvm/nvm.sh && nvm exec 22.17.0 <cmd>`).
 - **Worktrees:** If already running inside a Paperclip isolated workspace/worktree, do NOT create a nested git worktree.
