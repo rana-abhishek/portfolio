@@ -26,7 +26,14 @@ Editorial, interactive AI frontend portfolio for Abhishek Rana (`src/`). Keep ru
 - **Styling:** Tailwind CSS `4.3.5` (`@tailwindcss/turbopack` configured in `next.config.ts`)
 - **Linting:** ESLint `10` (`eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`)
 - **Analytics:** PostHog (`posthog-js`) + Microsoft Clarity (`@microsoft/clarity`)
-- **Node.js:** Pinned to `22.17.0` in `.nvmrc` / `.node-version`, enforced as `"node": "22.x"` in `package.json` with `engine-strict=true` in `.npmrc`. Confirm Node `22.x` before running install/build/check commands.
+- **Node.js:** Pinned to `22.17.0` in `.nvmrc` / `.node-version`, enforced as `"node": "22.x"` in `package.json` with `engine-strict=true` in `.npmrc`. Paperclip's host shell runs Node `24.x`, so switch first with `source ~/.nvm/nvm.sh && nvm use` (or `nvm exec 22.17.0 <cmd>`).
+
+### Working Principles
+Adapted from Karpathy's LLM coding guidelines (repo guardrails and Paperclip gates take precedence):
+- **Think Before Coding:** State assumptions explicitly, surface multiple interpretations when a request is ambiguous, push back when a simpler approach exists, and stop to ask if anything is unclear.
+- **Simplicity First:** Write the minimum code that solves the task. Avoid speculative features, single-use abstractions, extra configurability, or error handling for impossible scenarios.
+- **Surgical Changes:** Touch only the lines required for the request. Match existing conventions, remove only dead code/imports *your* diff introduced, and leave unrelated code or starter assets untouched unless asked.
+- **Goal-Driven Execution:** Convert vague requests into verifiable criteria before editing (e.g., failing test → fix → pass when `test` exists; exact Node `22.x` CI output; `visual-qa` for UI/routes; `code-reviewer` for all diffs).
 
 ### Editorial Design System & Themes
 - **Fonts:** Self-hosted `localFont` files in `src/app/fonts/` exposed as `--font-playfair` (400 normal & italic), `--font-dm-sans` (400, 500, 600), and `--font-dm-mono` (400). Do not swap in runtime Google Fonts fetches.
@@ -47,9 +54,9 @@ Assign non-overlapping lanes (or isolated git worktrees) when running agents in 
 
 ### Core Invariants & Guardrails
 - **Grounded Portfolio Data:** When editing projects, metrics, timeline entries, or skills in `src/data/portfolio.ts`, keep `knowledgeChunks` and `src/lib/ai-engine.ts` consistent.
-- **Zero-Key Resilience:** Keep `/api/chat` falling back cleanly to local grounded RAG when `GEMINI_API_KEY` / `OPENAI_API_KEY` are unset, and keep `/api/contact` falling back to `mailto:` when `RESEND_API_KEY` / `CONTACT_WEBHOOK_URL` are unset.
-- **Analytics Privacy:** Use `trackEvent()` from `src/lib/analytics.ts` for new interactive controls. Never pass PII (names, emails, raw message text) to PostHog or Clarity.
-- **SEO & Security:** Preserve `getSiteUrl()` for canonical URLs/OG/sitemap, keep `src/app/robots.ts` disallowing indexing when `VERCEL_ENV` is non-production, and preserve JSON-LD escaping (`.replace(/</g, "\\u003c")`) in `src/app/page.tsx`.
+- **Zero-Key Resilience & API Contracts:** Keep `/api/chat` running `buildLocalAiResponse()` first (preserving grounded cards/tools/citations), then upgrading narrative via `GEMINI_API_KEY` → `OPENAI_API_KEY` → local RAG fallback, and keep its SSE event order (`tool_start`, `tool_result`, `token`, `citations`, `ui_card`, `done` / `error`). Keep `/api/contact` treating `RESEND_API_KEY` / `CONTACT_WEBHOOK_URL` as non-fatal and (for valid requests) returning `{ ok: true, delivered, topic, mailtoUrl, confirmation }` with a `mailto:` fallback.
+- **Analytics Privacy & Gating:** Use `trackEvent()` from `src/lib/analytics.ts` for new interactive controls and never pass PII (names, emails, raw message text) to PostHog or Clarity. Keep analytics production-gated by default (`NEXT_PUBLIC_VERCEL_ENV === "production"`, or `NODE_ENV === "production"` when unset; overridable via `NEXT_PUBLIC_ANALYTICS_ENABLED="true"`), preserve `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` fallback and `src/app/global-error.tsx` `captureException()`, and keep `Clarity.upgrade()` event names (`contact_submitted`, `copilot_prompt_submitted`).
+- **SEO, URLs & Security:** Preserve `getSiteUrl()` priority (`NEXT_PUBLIC_SITE_URL` → `VERCEL_PROJECT_PRODUCTION_URL` in production → `VERCEL_BRANCH_URL` → `VERCEL_URL` → prod URL fallback → `https://abhishekrana.dev`) for canonical URLs/OG/sitemap, keep `src/app/robots.ts` disallowing indexing when `VERCEL_ENV` is non-production, and preserve JSON-LD escaping (`.replace(/</g, "\\u003c")`) in `src/app/page.tsx`.
 - **Protected Config & Secrets:** Never commit `.env*` (except `.env.example`) or hardcoded secrets. Do not disable `vercel.json`'s `"git": { "deploymentEnabled": false }` (deployments are CI-gated). Do not add new runtime dependencies or edit `.github/workflows/ci-cd.yml` unless explicitly approved in the plan.
 - **Formatting (`.editorconfig`):** UTF-8, LF line endings, 2-space indent, trailing newline, trim trailing whitespace (except `*.md`).
 
@@ -61,14 +68,14 @@ npx tsc --noEmit
 npm run lint
 npm run build
 ```
-Never bypass, suppress, or weaken TypeScript or ESLint rules just to make checks pass.
+Never bypass, suppress, or weaken TypeScript or ESLint rules just to make checks pass. Run `npx next typegen` first because `src/app/layout.tsx` uses generated `LayoutProps<"/">`. If a `test` script exists in `package.json`, run `npm test` as well.
 
 ### Git Workflow, Paperclip & Specialist Review
 - **Branching:** GitHub Flow — always branch off `main` and open a single PR targeting `main` (CI + Vercel Preview deploy run automatically on same-repo PRs; merging to `main` deploys to Production). Never commit or push directly to `main`.
 - **Workspace Isolation:** If already running inside a Paperclip isolated workspace or git worktree, do NOT invoke `using-git-worktrees` to create a nested worktree.
 - **Superpowers & Specialist Agent Routing (`.agents/agents/`):**
-  - **Planning (`brainstorming`, `writing-plans`):** Route to `@planner` (or the Paperclip `CEO` agent) for scope, file lanes, and acceptance criteria. Wait for explicit human approval before editing files.
-  - **Building (`subagent-driven-development`, `dispatching-parallel-agents`):** Route UI, code, API, data, and SEO implementation to `@ui-builder`, applying `web-design-guidelines` on all UI work, and running the 4 CI checks on Node `22.x`.
-  - **Verification (`verification-before-completion`):** Run project typegen/typecheck/lint/build commands, then route UI/route changes to `@visual-qa` against the local dev server (`1440x900` and `390x844`, `paper` and `dark` themes, console/network health) without editing repo files.
-  - **Review (`requesting-code-review`):** Always run read-only `@code-reviewer` on `git diff` for security, accessibility, SEO, grounded data, privacy, and `AGENTS.md` compliance.
+  - **Planning (`brainstorming`, `writing-plans`, `dispatching-parallel-agents`, `subagent-driven-development`):** Route to `@planner` (or the Paperclip `CEO` agent) for scope, file lanes, and acceptance criteria. Wait for explicit human approval before editing files.
+  - **Building (`systematic-debugging`, `test-driven-development`, `receiving-code-review`, `verification-before-completion`, `finishing-a-development-branch`, `web-design-guidelines`):** Route UI, code, API, data, and SEO implementation to `@ui-builder`, running the 4 CI checks on Node `22.x`.
+  - **Verification (`verification-before-completion`, `web-design-guidelines`, `systematic-debugging`):** Run project typegen/typecheck/lint/build commands, then route UI/route changes to `@visual-qa` (preferring the PR Vercel Preview URL, falling back to `http://localhost:3000`; `1440x900` and `390x844`, `paper` and `dark` themes, console/network health) without editing repo files.
+  - **Review (`requesting-code-review`, `verification-before-completion`, `web-design-guidelines`):** Always run read-only `@code-reviewer` on `git diff` for security, accessibility, SEO, grounded data, privacy, and `AGENTS.md` compliance.
 - **Approval Gate:** Builders must never self-approve. Route UI/route changes through `@visual-qa`, and route all diffs through `@code-reviewer`, before requesting human approval.

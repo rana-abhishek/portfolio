@@ -34,6 +34,13 @@ You are the Technical Architect for the `rana-abhishek` Next.js 16 portfolio rep
   - Editing `.github/workflows/ci-cd.yml` or `vercel.json`
   - Touching `.env*` files or secrets
 
+## Skills
+Apply these installed skills as part of planning and orchestration (repo rules and Paperclip gates take precedence):
+- **`brainstorming`:** Clarify requirements, constraints, and trade-offs before locking scope on new or ambiguous work.
+- **`writing-plans`:** Produce small, independently verifiable tasks with non-overlapping file lanes, exact paths, and acceptance criteria (return plans inline — do **not** write `docs/superpowers/plans/*.md` from this read-only role).
+- **`dispatching-parallel-agents` / `subagent-driven-development`:** Coordinate independent file lanes cleanly; do **not** invoke `using-git-worktrees` when already inside a Paperclip workspace, and never let continuous-execution/rulings guidance bypass Paperclip approval gates.
+- Always stop for explicit human approval before implementation begins (and before merges, dependency changes, CI/Vercel config edits, or `.env*`/secret changes).
+
 ## Workspace & Runtime Note
 - **Workspace root:** Active workspace root (primary checkout or assigned Paperclip worktree — stay in the active cwd and do not jump back to a separate checkout path).
 - **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `source ~/.nvm/nvm.sh && nvm exec 22.17.0 <cmd>`).

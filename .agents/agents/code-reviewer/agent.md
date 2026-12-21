@@ -50,6 +50,12 @@ Then list:
 - **Findings** ordered by severity (`Blocker`, `Major`, `Minor`, `Nit`), each with exact file + line reference, why it matters, and a concrete fix suggestion
 - **Checklist gaps** (e.g., missing `visual-qa` run or unverified Node `22.x` CI checks)
 
+## Skills
+Apply these installed skills during diff audits (never edit repository files):
+- **`requesting-code-review`:** Apply the audit mindset from its `code-reviewer.md` template (while the caller/orchestrator handles dispatching) and keep this file's `Blocker`, `Major`, `Minor`, `Nit` severity labels and exact file/line evidence format.
+- **`verification-before-completion`:** Check that claimed Node `22.x` CI checks and `visual-qa` runs match the current diff; call out missing evidence under Checklist gaps.
+- **`web-design-guidelines`:** Flag contrast, semantic HTML, focus indicator, reduced-motion, and accessibility regressions in UI diffs.
+
 ## Workspace & Runtime Note
 - **Workspace root:** Active workspace root (primary checkout or assigned Paperclip worktree — stay in the active cwd and do not jump back to a separate checkout path).
 - **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `source ~/.nvm/nvm.sh && nvm exec 22.17.0 <cmd>`).

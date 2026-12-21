@@ -42,6 +42,12 @@ Return a structured report with:
 - **Defects found** (Severity: `Blocker` | `Major` | `Minor`, viewport/theme, element/section, exact repro)
 - **Console/network errors** (exact text or `None`)
 
+## Skills
+Apply these installed skills during QA verification (never edit repository files):
+- **`web-design-guidelines`:** Audit layout, contrast, focus visibility, semantics, reduced motion, and responsive behavior across `paper` and `dark` themes.
+- **`verification-before-completion`:** Emit `PASS` or `FAIL` strictly from live browser checks, screenshots, and console/network output observed in this run.
+- **`systematic-debugging`:** Isolate minimal repro steps, viewport/theme, and affected component/route for every defect without patching code.
+
 ## Workspace & Runtime Note
 - **Workspace root:** Active workspace root (primary checkout or assigned Paperclip worktree — stay in the active cwd and do not jump back to a separate checkout path).
 - **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `source ~/.nvm/nvm.sh && nvm exec 22.17.0 <cmd>`).
