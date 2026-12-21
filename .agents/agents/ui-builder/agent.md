@@ -32,11 +32,28 @@ Run all four CI checks before declaring completion (confirm Node `22.x` is activ
 3. `npm run lint`
 4. `npm run build`
 
+If a `test` script exists in `package.json`, run `npm test` as well.
+
 If any check fails, fix the root cause and re-run. Never skip or disable lint/type rules to pass.
 
 ## Handoff Summary Format
 Report concisely:
 - Files changed and why
 - Verification command results (exact pass/fail status)
+- PR Vercel Preview URL (if pushed/available) so `visual-qa` can test the real preview build
 - Any UI states or routes `visual-qa` should inspect (including dark mode, mobile `390px`, or print view if touched)
 - Remaining risks or follow-ups (explicitly noting you are NOT approving your own work)
+
+## Skills
+Apply these installed skills during implementation (repo rules and Paperclip gates take precedence):
+- **`web-design-guidelines`:** Apply on all UI, styling, layout, and accessibility edits.
+- **`systematic-debugging`:** Find and confirm the root cause before patching build, test, hydration, or API fallback failures.
+- **`test-driven-development`:** When a `test` script exists (e.g., Vitest), write or update a failing test first for features and bug fixes.
+- **`receiving-code-review`:** Verify every `code-reviewer` or human comment technically against the repo before applying fixes; do not edit blindly.
+- **`verification-before-completion`:** Run all mandatory Node `22.x` checks and cite exact output before handing off.
+- **`finishing-a-development-branch`:** Prepare the branch for a single PR to `main` only — never merge to `main`, never self-approve, and do **not** invoke `using-git-worktrees` inside a Paperclip workspace.
+
+## Workspace & Runtime Note
+- **Workspace root:** Active workspace root (primary checkout or assigned Paperclip worktree — stay in the active cwd and do not jump back to a separate checkout path).
+- **Node.js runtime:** Paperclip runs on Node `24.x`, while this repository requires **Node `22.x`** (`.nvmrc` = `22.17.0`, `engine-strict=true`). Always run repo commands under Node 22: `source ~/.nvm/nvm.sh && nvm use` (or `source ~/.nvm/nvm.sh && nvm exec 22.17.0 <cmd>`).
+- **Worktrees:** If already running inside a Paperclip isolated workspace/worktree, do NOT create a nested git worktree.
