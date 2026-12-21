@@ -63,10 +63,12 @@ npm run build
 ```
 Never bypass, suppress, or weaken TypeScript or ESLint rules just to make checks pass.
 
-### Git Workflow & Specialist Review
+### Git Workflow, Paperclip & Specialist Review
 - **Branching:** GitHub Flow — always branch off `main` and open a single PR targeting `main` (CI + Vercel Preview deploy run automatically on same-repo PRs; merging to `main` deploys to Production). Never commit or push directly to `main`.
-- **Separation of Roles (`.agents/agents/`):**
-  - `ui-builder` — implements scoped changes inside the assigned lane/worktree and runs the 4 CI checks.
-  - `visual-qa` — verifies desktop (`1440x900`) and mobile (`390x844`) layouts, `paper`/`dark` themes, and console/network health in `/browser` without editing repo files.
-  - `code-reviewer` — read-only diff audit for security, accessibility, SEO, grounded data, privacy, and `AGENTS.md` compliance.
-- **Approval Gate:** Builders must never self-approve. Route UI/route changes through `visual-qa`, and route all diffs through `code-reviewer`, before requesting human approval.
+- **Workspace Isolation:** If already running inside a Paperclip isolated workspace or git worktree, do NOT invoke `using-git-worktrees` to create a nested worktree.
+- **Superpowers & Specialist Agent Routing (`.agents/agents/`):**
+  - **Planning (`brainstorming`, `writing-plans`):** Route to `@planner` (or the Paperclip `CEO` agent) for scope, file lanes, and acceptance criteria. Wait for explicit human approval before editing files.
+  - **Building (`subagent-driven-development`, `dispatching-parallel-agents`):** Route UI, code, API, data, and SEO implementation to `@ui-builder`, applying `web-design-guidelines` on all UI work, and running the 4 CI checks on Node `22.x`.
+  - **Verification (`verification-before-completion`):** Run project typegen/typecheck/lint/build commands, then route UI/route changes to `@visual-qa` against the local dev server (`1440x900` and `390x844`, `paper` and `dark` themes, console/network health) without editing repo files.
+  - **Review (`requesting-code-review`):** Always run read-only `@code-reviewer` on `git diff` for security, accessibility, SEO, grounded data, privacy, and `AGENTS.md` compliance.
+- **Approval Gate:** Builders must never self-approve. Route UI/route changes through `@visual-qa`, and route all diffs through `@code-reviewer`, before requesting human approval.
