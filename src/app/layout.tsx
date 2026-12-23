@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | Abhishek Rana",
   },
   description:
-    "Interactive AI portfolio & technical review of Abhishek Rana (SDE III @ Tata 1MG, Ex-Nayan AI) — 7+ years building React, Next.js, real-time SSE + Redis systems, AI performance dashboards, and SEO-optimized web platforms.",
+    "Abhishek Rana — Senior AI Frontend Engineer (SDE III at Tata 1MG). 7+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
   keywords: [
     "Abhishek Rana",
     "AI Frontend Engineer",
