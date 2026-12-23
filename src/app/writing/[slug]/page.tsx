@@ -54,8 +54,8 @@ function Block({ block }: { block: ArticleBlock }) {
     case "list":
       return (
         <ul className="mt-4 list-disc space-y-2 pl-5 leading-7">
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, i) => (
+            <li key={`${i}-${item}`}>{item}</li>
           ))}
         </ul>
       );
@@ -64,6 +64,7 @@ function Block({ block }: { block: ArticleBlock }) {
         <figure className="mt-5">
           <pre
             tabIndex={0}
+            aria-label={block.caption ?? `${block.language} code example`}
             className="overflow-x-auto rounded-md bg-[var(--rv-code-bg)] p-4 text-[13px] leading-6 text-[var(--rv-code-ink)]"
           >
             <code data-language={block.language}>{block.code}</code>

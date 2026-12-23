@@ -43,7 +43,7 @@ export const ARTICLES: Article[] = [
         type: "list",
         items: [
           "The live Copilot (src/components/AiCopilot.tsx) reads the SSE response with a ReadableStream reader, splits on blank lines, and calls setMessages for each token event. That is the naive baseline: one state update per event.",
-          "The route handler (src/app/api/chat/route.ts) already coalesces on the server: it groups the answer into two-word deltas and sleeps 22ms between them.",
+          "The route handler (src/app/api/chat/route.ts) already coalesces on the server: it streams the answer one word (plus its trailing space) per token event, 22ms apart.",
           "The AI UX Lab (src/components/AiUxLab.tsx) is a controlled comparison. In 'naive' mode every word is committed immediately. In 'raf' mode words accumulate in a mutable string and are committed every fourth tick.",
         ],
       },
