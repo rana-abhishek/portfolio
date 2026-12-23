@@ -183,7 +183,7 @@ export function PortfolioShell() {
                           </span>
                         ))}
                       </div>
-                      </article>
+                    </article>
                     ))}
 
                     <div className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
@@ -198,8 +198,8 @@ export function PortfolioShell() {
                         {PORTFOLIO_DATA.identity.education.location}
                       </div>
                     </div>
-                  </div>
-                </section>
+                </div>
+              </section>
 
               <ResultsLedger />
 

@@ -97,7 +97,7 @@ export function ContactSection() {
             Have a product you want to build, a frontend challenge you&apos;d like to talk through, or simply want to grab a coffee? Reaching out takes 30 seconds—pick whatever channel is easiest for you.
           </p>
         </div>
-  
+
         <div className="divide-y divide-[var(--rv-rule)] border-y border-[var(--rv-rule)]">
           <div className="flex items-center justify-between py-3 gap-3">
             <div>
@@ -118,7 +118,7 @@ export function ContactSection() {
               {copiedEmail ? "Copied" : "Copy"}
             </button>
           </div>
-  
+
           <div className="flex items-center justify-between py-3 gap-3">
             <div>
               <div className="rv-kicker">Phone / WhatsApp</div>
@@ -140,7 +140,7 @@ export function ContactSection() {
               WhatsApp ↗
             </a>
           </div>
-  
+
           <div className="flex items-center justify-between py-3 gap-3">
             <div>
               <div className="rv-kicker">Profiles</div>
@@ -171,7 +171,7 @@ export function ContactSection() {
           </div>
         </div>
       </div>
-  
+
       {/* 30-Second Quick Note / Coffee / Project Form */}
       <div className="lg:col-span-7 border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -186,7 +186,7 @@ export function ContactSection() {
             <span aria-hidden="true">✦</span> Auto-draft message
           </button>
         </div>
-  
+
         {/* Topic / Intent Pills */}
         <div className="flex flex-wrap gap-2 mb-3">
           {(["project", "coffee", "hiring"] as const).map((key) => (
@@ -208,11 +208,11 @@ export function ContactSection() {
             </button>
           ))}
         </div>
-  
+
         <p className="text-xs text-[var(--rv-muted)] mb-4">
           {topicDrafts[contactTopic].blurb}
         </p>
-  
+
         {contactResult ? (
           <div className="rv-callout space-y-3">
             <div className="font-mono text-xs font-semibold text-[var(--rv-emerald)]">
@@ -279,7 +279,7 @@ export function ContactSection() {
                 />
               </div>
             </div>
-  
+
             <div>
               <label htmlFor="contact-message" className="sr-only">
                 Message
@@ -295,13 +295,13 @@ export function ContactSection() {
                 className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
               />
             </div>
-  
+
             {contactError && (
               <div className="font-mono text-xs text-[var(--rv-amber)]">
                 {contactError}
               </div>
             )}
-  
+
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <span className="font-mono text-[10px] text-[var(--rv-muted)]">
                 Typically replies within 24 hours
