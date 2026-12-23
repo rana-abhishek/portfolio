@@ -53,6 +53,15 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      {
+        source: "/resume.pdf",
+        headers: [
+          {
+            key: "Content-Disposition",
+            value: 'attachment; filename="Abhishek-Rana-Resume.pdf"',
+          },
+        ],
+      },
     ];
   },
 };

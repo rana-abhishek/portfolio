@@ -44,16 +44,14 @@ export function RailActions() {
         <span aria-hidden="true">✦</span> 30-sec AI Briefing
       </button>
 
-      <button
-        type="button"
-        onClick={() => {
-          trackEvent("portfolio_printed", { source: "profile_rail" });
-          window.print();
-        }}
-        className="w-full text-center py-1.5 text-[13px] text-[var(--rv-muted)] hover:text-[var(--rv-accent)] underline underline-offset-4 transition cursor-pointer"
+      <a
+        href="/resume.pdf"
+        download="Abhishek-Rana-Resume.pdf"
+        onClick={() => trackEvent("resume_downloaded", { source: "profile_rail" })}
+        className="block w-full text-center py-1.5 text-[13px] text-[var(--rv-muted)] hover:text-[var(--rv-accent)] underline underline-offset-4 transition"
       >
-        Print / Save CV ↓
-      </button>
+        Download CV (PDF) ↓
+      </a>
     </div>
   );
 }
