@@ -87,7 +87,13 @@ export default function ResumePage() {
           >
             ← Back to portfolio
           </Link>
-          <span className={muted}>Tip: use your browser&apos;s Print → Save as PDF</span>
+          <a
+            href="/resume.pdf"
+            download="Abhishek-Rana-Resume.pdf"
+            className="rounded border border-[var(--rv-rule)] px-3 py-1.5 font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rv-accent)]"
+          >
+            Download PDF
+          </a>
         </nav>
 
         <header className="mb-10">
