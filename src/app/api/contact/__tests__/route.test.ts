@@ -25,7 +25,9 @@ describe("POST /api/contact", () => {
   beforeEach(() => {
     vi.stubEnv("RESEND_API_KEY", "");
     vi.stubEnv("CONTACT_WEBHOOK_URL", "");
-    fetchSpy = vi.spyOn(globalThis, "fetch");
+    fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValue(new Error("Unexpected external fetch in unit test"));
   });
 
   afterEach(() => {
@@ -100,11 +102,16 @@ describe("POST /api/contact", () => {
       topic: expectedTopic,
       confirmation: `Thanks, ${name}! Your note has been prepared for Abhishek.`,
     });
-    expect(data.mailtoUrl.startsWith(`mailto:${PORTFOLIO_DATA.identity.email}?subject=`)).toBe(true);
-    expect(data.mailtoUrl).toContain(encodeURIComponent(expectedTopic));
-    expect(data.mailtoUrl).toContain(encodeURIComponent(name));
-    expect(data.mailtoUrl).toContain(encodeURIComponent(message));
-    expect(data.mailtoUrl).toContain(encodeURIComponent(email));
+
+    const parsedMailto = new URL(data.mailtoUrl);
+    expect(parsedMailto.protocol).toBe("mailto:");
+    expect(parsedMailto.pathname).toBe(PORTFOLIO_DATA.identity.email);
+    expect(parsedMailto.searchParams.get("subject")).toBe(
+      `[${expectedTopic}] ${name} — Portfolio Inquiry`
+    );
+    expect(parsedMailto.searchParams.get("body")).toContain(name);
+    expect(parsedMailto.searchParams.get("body")).toContain(message);
+    expect(parsedMailto.searchParams.get("body")).toContain(email);
   });
 
   it.each([
@@ -119,6 +126,12 @@ describe("POST /api/contact", () => {
       expectedLabel: "Senior / Staff Role Inquiry",
       name: "Jordan Lee",
       message: "We are hiring a Staff Frontend Engineer.",
+    },
+    {
+      topic: "unknown-topic",
+      expectedLabel: "Build a Project Together",
+      name: "Taylor Kim",
+      message: "Checking unknown topic fallback.",
     },
   ])(
     "returns a mailto fallback for explicit %s topic without email",
@@ -142,10 +155,15 @@ describe("POST /api/contact", () => {
         topic: expectedLabel,
         confirmation: `Thanks, ${name}! Your note has been prepared for Abhishek.`,
       });
-      expect(data.mailtoUrl.startsWith(`mailto:${PORTFOLIO_DATA.identity.email}?subject=`)).toBe(true);
-      expect(data.mailtoUrl).toContain(encodeURIComponent(expectedLabel));
-      expect(data.mailtoUrl).toContain(encodeURIComponent(name));
-      expect(data.mailtoUrl).toContain(encodeURIComponent(message));
+
+      const parsedMailto = new URL(data.mailtoUrl);
+      expect(parsedMailto.protocol).toBe("mailto:");
+      expect(parsedMailto.pathname).toBe(PORTFOLIO_DATA.identity.email);
+      expect(parsedMailto.searchParams.get("subject")).toBe(
+        `[${expectedLabel}] ${name} — Portfolio Inquiry`
+      );
+      expect(parsedMailto.searchParams.get("body")).toContain(name);
+      expect(parsedMailto.searchParams.get("body")).toContain(message);
     }
   );
 });

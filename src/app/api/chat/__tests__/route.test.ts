@@ -53,7 +53,9 @@ describe("POST /api/chat", () => {
   beforeEach(() => {
     vi.stubEnv("GEMINI_API_KEY", "");
     vi.stubEnv("OPENAI_API_KEY", "");
-    fetchSpy = vi.spyOn(globalThis, "fetch");
+    fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockRejectedValue(new Error("Unexpected external fetch in unit test"));
   });
 
   afterEach(() => {
@@ -98,18 +100,22 @@ describe("POST /api/chat", () => {
     expect(eventNames).toContain("tool_start");
     expect(eventNames).toContain("tool_result");
     expect(eventNames).toContain("token");
+    expect(eventNames).toContain("citations");
     expect(eventNames).toContain("ui_card");
     expect(eventNames.at(-1)).toBe("done");
 
     const firstToolStart = eventNames.indexOf("tool_start");
     const firstToolResult = eventNames.indexOf("tool_result");
     const firstToken = eventNames.indexOf("token");
+    const lastToken = eventNames.lastIndexOf("token");
+    const firstCitations = eventNames.indexOf("citations");
     const firstCard = eventNames.indexOf("ui_card");
     const doneIndex = eventNames.indexOf("done");
 
     expect(firstToolStart).toBeLessThan(firstToolResult);
     expect(firstToolResult).toBeLessThan(firstToken);
-    expect(firstToken).toBeLessThan(firstCard);
+    expect(lastToken).toBeLessThan(firstCitations);
+    expect(firstCitations).toBeLessThan(firstCard);
     expect(firstCard).toBeLessThan(doneIndex);
 
     const tokenText = events
@@ -128,6 +134,7 @@ describe("POST /api/chat", () => {
     expect(donePayload.mode).toBe("local-rag");
     expect(Array.isArray(donePayload.suggestions)).toBe(true);
     expect(donePayload.suggestions.length).toBeGreaterThan(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("streams a grounded local-rag SSE response for jd-fit mode", async () => {
@@ -166,5 +173,6 @@ describe("POST /api/chat", () => {
     expect(donePayload.mode).toBe("local-rag");
     expect(Array.isArray(donePayload.suggestions)).toBe(true);
     expect(donePayload.suggestions.length).toBeGreaterThan(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
