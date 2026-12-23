@@ -5,10 +5,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const playfair = localFont({
-  src: [
-    { path: "./fonts/playfair-display-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/playfair-display-400-italic.woff2", weight: "400", style: "italic" },
-  ],
+  src: [{ path: "./fonts/playfair-display-400.woff2", weight: "400", style: "normal" }],
   variable: "--font-playfair",
   adjustFontFallback: "Times New Roman",
   display: "swap",
