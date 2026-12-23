@@ -5,16 +5,29 @@ import { getSiteUrl } from "@/lib/site-url";
 
 const { identity, experience, projects, skillGroups } = PORTFOLIO_DATA;
 
+const companies = experience.map((job) => job.company.split(" — ")[0]).join(", ");
+const description = `${identity.name} — ${identity.title}. ${identity.yearsExperience}+ years of experience: ${companies}. Career history, skills, projects and education.`;
+
 export const metadata: Metadata = {
   title: "Resume",
-  description: `${identity.name} — ${identity.title}. ${identity.yearsExperience}+ years of experience: Tata 1MG, Nayan Technologies, True Web Solutions. Career history, skills, projects and education.`,
+  description,
   alternates: {
     canonical: "/resume",
+  },
+  openGraph: {
+    url: "/resume",
+    title: "Resume",
+    description,
+  },
+  twitter: {
+    title: "Resume",
+    description,
   },
 };
 
 const sectionHeading =
   "font-mono text-xs uppercase tracking-[0.18em] text-[var(--rv-muted)] print:text-black border-b border-[var(--rv-rule)] pb-2 mb-5";
+// Print-only colour is intentionally fixed so paper output is legible in any theme.
 const muted = "text-[var(--rv-muted)] print:text-[#333]";
 
 export default function ResumePage() {
@@ -58,7 +71,7 @@ export default function ResumePage() {
       />
       <main
         id="main"
-        className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-16 print:max-w-none print:px-0 print:py-0"
+        className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-16 print:max-w-none print:px-0 print:py-0 print:bg-white print:text-black"
         style={{ background: "var(--rv-paper)", color: "var(--rv-ink)" }}
       >
         <nav className="rv-no-print mb-10 flex flex-wrap items-center justify-between gap-3 text-sm">
