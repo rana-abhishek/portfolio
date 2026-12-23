@@ -56,6 +56,11 @@ export function NeuralCanvas() {
       rect = canvas.getBoundingClientRect();
     };
 
+    // Skip layout reads while the canvas is offscreen; the rect is refreshed on re-entry.
+    const onScroll = () => {
+      if (isVisible) refreshRect();
+    };
+
     const shouldAnimate = () => !prefersReducedMotion && isVisible && !tabHidden;
 
     const start = () => {
@@ -107,7 +112,8 @@ export function NeuralCanvas() {
     intersectionObserver.observe(canvas);
 
     resize();
-    window.addEventListener("scroll", refreshRect, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mouseleave", onLeave);
     document.addEventListener("visibilitychange", onVisibility);
@@ -186,7 +192,8 @@ export function NeuralCanvas() {
       themeObserver.disconnect();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      window.removeEventListener("scroll", refreshRect);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       document.removeEventListener("visibilitychange", onVisibility);
       motionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("mousemove", onMove);
