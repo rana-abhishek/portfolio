@@ -215,7 +215,7 @@ export function ContactSection() {
 
         {contactResult ? (
           <div className="rv-callout space-y-3">
-            <div className="font-mono text-xs font-semibold text-[var(--rv-emerald)]">
+            <div className="font-mono text-xs text-[var(--rv-emerald)]">
               <span aria-hidden="true">✓</span> {contactResult.confirmation}
             </div>
             <p className="text-xs text-[var(--rv-muted)]">
@@ -309,7 +309,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={contactSending}
-                className="bg-[var(--rv-ink)] px-5 py-2.5 font-mono text-xs font-medium text-[var(--rv-paper)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
+                className="bg-[var(--rv-ink)] px-5 py-2.5 font-mono text-xs text-[var(--rv-paper)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
               >
                 {contactSending ? "Preparing..." : "Send Note →"}
               </button>

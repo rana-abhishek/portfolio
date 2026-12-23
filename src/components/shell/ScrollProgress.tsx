@@ -58,7 +58,15 @@ export function BackToTopRing() {
     <button
       type="button"
       aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        })
+      }
       className="rv-no-print fixed right-5 bottom-14 z-40 grid h-10 w-10 place-items-center rounded-full bg-[var(--rv-paper)] text-[var(--rv-ink)] shadow-sm hover:bg-[var(--rv-wash)] hover:text-[var(--rv-accent)] transition cursor-pointer"
     >
       <svg

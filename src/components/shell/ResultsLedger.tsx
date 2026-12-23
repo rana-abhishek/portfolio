@@ -60,7 +60,7 @@ export function ResultsLedger() {
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 text-sm"
             >
               <div className="text-[var(--rv-muted)]">
-                <strong className="font-mono text-base font-bold text-[var(--rv-ink)] mr-2">
+                <strong className="font-mono font-normal text-base text-[var(--rv-ink)] mr-2">
                   {rec.metric}
                 </strong>
                 {rec.detail}
