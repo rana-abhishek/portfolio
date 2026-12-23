@@ -163,3 +163,38 @@ export function trackEvent(
     }
   }
 }
+
+export type OutboundProfileChannel =
+  | "github"
+  | "linkedin"
+  | "x"
+  | "devto"
+  | "hashnode"
+  | "medium"
+  | "npm"
+  | "website";
+
+export function trackCaseStudyViewed(slug: string, category: string): void {
+  trackEvent("case_study_viewed", { slug, category });
+}
+
+export function trackWritingArticleRead(
+  slug: string,
+  readingTimeMinutes: number
+): void {
+  trackEvent("writing_article_read", {
+    slug,
+    reading_time_minutes: readingTimeMinutes,
+  });
+}
+
+export function trackOutboundProfileClicked(
+  channel: OutboundProfileChannel,
+  placement: string
+): void {
+  trackEvent("outbound_profile_clicked", { channel, placement });
+}
+
+export function trackResumeViewed(source: "route" | "print"): void {
+  trackEvent("resume_viewed", { source });
+}
