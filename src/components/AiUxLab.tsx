@@ -401,7 +401,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-1")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-1"
-                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)]"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
@@ -413,7 +413,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-2")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-2"
-                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)]"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
@@ -425,7 +425,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-3")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-3"
-                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)]"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
@@ -437,7 +437,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-4")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-4"
-                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)]"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
