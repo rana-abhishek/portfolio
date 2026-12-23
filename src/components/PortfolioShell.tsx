@@ -143,6 +143,7 @@ export function PortfolioShell() {
   // Command Palette: trap Tab focus inside the dialog and restore focus on close.
   useEffect(() => {
     if (!cmdOpen) return;
+    skipFocusRestoreRef.current = false;
     const previouslyFocused = document.activeElement as HTMLElement | null;
     const onTab = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
@@ -443,7 +444,7 @@ export function PortfolioShell() {
                     }}
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
                   >
-                    <span role="status" aria-live="polite">{copiedEmail ? "Copied" : "Email"}</span>
+                    {copiedEmail ? "Copied" : "Email"}
                   </button>
                 </div>
 
@@ -1019,7 +1020,7 @@ export function PortfolioShell() {
                         }}
                         className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer shrink-0"
                       >
-                        <span role="status" aria-live="polite">{copiedEmail ? "Copied" : "Copy"}</span>
+                        {copiedEmail ? "Copied" : "Copy"}
                       </button>
                     </div>
 
@@ -1274,6 +1275,10 @@ export function PortfolioShell() {
           </div>
         </div>
       </div>
+
+      <span role="status" aria-live="polite" className="sr-only">
+        {copiedEmail ? "Email copied to clipboard" : ""}
+      </span>
 
       {/* Cmd+K AI Command Palette */}
       {cmdOpen && (
