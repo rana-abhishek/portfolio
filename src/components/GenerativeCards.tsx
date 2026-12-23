@@ -86,7 +86,7 @@ export function GenerativeCards({
                     key={node.step}
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-2.5"
                   >
-                    <div className="font-mono text-xs font-semibold text-[var(--rv-accent)]">
+                    <div className="font-mono text-xs text-[var(--rv-accent)]">
                       {node.step}
                     </div>
                     <div className="mt-1 text-xs text-[var(--rv-muted)]">
@@ -180,7 +180,7 @@ export function GenerativeCards({
                     Alignment Analysis
                   </div>
                 </div>
-                <div className="rounded border border-[var(--rv-emerald)]/40 bg-[var(--rv-surface)] px-3 py-1 font-mono text-base font-bold text-[var(--rv-emerald)]">
+                <div className="rounded border border-[var(--rv-emerald)]/40 bg-[var(--rv-surface)] px-3 py-1 font-mono text-base text-[var(--rv-emerald)]">
                   {card.score}% Match
                 </div>
               </div>

@@ -26,7 +26,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <span
           key={idx}
-          className="ml-0.5 inline-flex items-center rounded border border-[var(--rv-accent)]/30 bg-[var(--rv-accent-soft)] px-1 py-0.5 font-mono text-[11px] font-medium text-[var(--rv-accent)] align-baseline"
+          className="ml-0.5 inline-flex items-center rounded border border-[var(--rv-accent)]/30 bg-[var(--rv-accent-soft)] px-1 py-0.5 font-mono text-[11px] text-[var(--rv-accent)] align-baseline"
         >
           {part}
         </span>

@@ -268,7 +268,7 @@ export function AiUxLab() {
                 <div className="font-mono text-[11px] text-[var(--rv-muted)]">
                   React Commits
                 </div>
-                <div className="mt-1 font-mono text-2xl font-bold text-[var(--rv-ink)]">
+                <div className="mt-1 font-mono text-2xl text-[var(--rv-ink)]">
                   {commits}
                 </div>
               </div>
@@ -277,7 +277,7 @@ export function AiUxLab() {
                   Simulated Frame Cost
                 </div>
                 <div
-                  className={`mt-1 font-mono text-2xl font-bold ${
+                  className={`mt-1 font-mono text-2xl ${
                     avgFrameMs > 16
                       ? "text-[var(--rv-amber)]"
                       : "text-[var(--rv-emerald)]"
@@ -290,7 +290,7 @@ export function AiUxLab() {
                 <div className="font-mono text-[11px] text-[var(--rv-muted)]">
                   60fps Frame Budget (&lt;16.6ms)
                 </div>
-                <div className="mt-1 font-mono text-2xl font-bold text-[var(--rv-accent)]">
+                <div className="mt-1 font-mono text-2xl text-[var(--rv-accent)]">
                   {strategy === "raf" ? "PASS" : avgFrameMs > 16 ? "JANK" : "READY"}
                 </div>
               </div>
@@ -356,7 +356,7 @@ export function AiUxLab() {
                 <h3 className="rv-serif mt-1 text-xl text-[var(--rv-ink)]">
                   {currentTool.previewTitle}
                 </h3>
-                <div className="mt-2 font-mono text-2xl font-bold text-[var(--rv-emerald)]">
+                <div className="mt-2 font-mono text-2xl text-[var(--rv-emerald)]">
                   {selectedTool === "hitl_deploy_gate" && approvedAction
                     ? "Approved & Executed"
                     : currentTool.previewValue}

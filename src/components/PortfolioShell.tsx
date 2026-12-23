@@ -75,7 +75,12 @@ function BackToTopRing() {
     <button
       type="button"
       aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        })
+      }
       className="rv-no-print fixed right-5 bottom-14 z-40 grid h-10 w-10 place-items-center rounded-full bg-[var(--rv-paper)] text-[var(--rv-ink)] shadow-sm hover:bg-[var(--rv-wash)] hover:text-[var(--rv-accent)] transition cursor-pointer"
     >
       <svg
@@ -763,7 +768,7 @@ export function PortfolioShell() {
                       className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3 text-sm"
                     >
                       <div className="text-[var(--rv-muted)]">
-                        <strong className="font-mono text-base font-bold text-[var(--rv-ink)] mr-2">
+                        <strong className="font-mono font-normal text-base text-[var(--rv-ink)] mr-2">
                           {rec.metric}
                         </strong>
                         {rec.detail}
@@ -1139,7 +1144,7 @@ export function PortfolioShell() {
 
                   {contactResult ? (
                     <div className="rv-callout space-y-3">
-                      <div className="font-mono text-xs font-semibold text-[var(--rv-emerald)]">
+                      <div className="font-mono text-xs text-[var(--rv-emerald)]">
                         <span aria-hidden="true">✓</span> {contactResult.confirmation}
                       </div>
                       <p className="text-xs text-[var(--rv-muted)]">
@@ -1233,7 +1238,7 @@ export function PortfolioShell() {
                         <button
                           type="submit"
                           disabled={contactSending}
-                          className="bg-[var(--rv-ink)] px-5 py-2.5 font-mono text-xs font-medium text-[var(--rv-paper)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
+                          className="bg-[var(--rv-ink)] px-5 py-2.5 font-mono text-xs text-[var(--rv-paper)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
                         >
                           {contactSending ? "Preparing..." : "Send Note →"}
                         </button>
