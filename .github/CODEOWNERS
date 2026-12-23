@@ -1,0 +1,13 @@
+# Protected configuration & release gates (require owner review)
+/.github/CODEOWNERS @rana-abhishek
+/.github/dependabot.yml @rana-abhishek
+/.github/workflows/ci-cd.yml @rana-abhishek
+/vercel.json @rana-abhishek
+/next.config.ts @rana-abhishek
+/.npmrc @rana-abhishek
+/.nvmrc @rana-abhishek
+/.node-version @rana-abhishek
+/package.json @rana-abhishek
+/package-lock.json @rana-abhishek
+/AGENTS.md @rana-abhishek
+/.agents/ @rana-abhishek
