@@ -11,9 +11,13 @@ export function NeuralCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let prefersReducedMotion = motionQuery.matches;
+    let isVisible = true;
+    let tabHidden = document.hidden;
+    const root = document.documentElement;
+    let isDark = root.getAttribute("data-theme") === "dark";
+    let rect = canvas.getBoundingClientRect();
 
     let animationId = 0;
     let width = 0;
@@ -29,7 +33,7 @@ export function NeuralCanvas() {
     }));
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
+      rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = rect.width;
       height = rect.height;
@@ -39,7 +43,6 @@ export function NeuralCanvas() {
     };
 
     const onMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
       mouse.x = e.clientX - rect.left;
       mouse.y = e.clientY - rect.top;
     };
@@ -49,15 +52,69 @@ export function NeuralCanvas() {
       mouse.y = -9999;
     };
 
+    const refreshRect = () => {
+      rect = canvas.getBoundingClientRect();
+    };
+
+    const shouldAnimate = () => !prefersReducedMotion && isVisible && !tabHidden;
+
+    const start = () => {
+      if (!animationId && shouldAnimate()) animationId = requestAnimationFrame(draw);
+    };
+
+    const stop = () => {
+      if (animationId) cancelAnimationFrame(animationId);
+      animationId = 0;
+    };
+
+    const onVisibility = () => {
+      tabHidden = document.hidden;
+      if (tabHidden) stop();
+      else start();
+    };
+
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotion = e.matches;
+      if (prefersReducedMotion) {
+        stop();
+        draw();
+      } else {
+        start();
+      }
+    };
+
+    const themeObserver = new MutationObserver(() => {
+      isDark = root.getAttribute("data-theme") === "dark";
+      if (!animationId) draw();
+    });
+    themeObserver.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (!animationId) draw();
+    });
+    resizeObserver.observe(canvas);
+
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) {
+        refreshRect();
+        start();
+      } else {
+        stop();
+      }
+    });
+    intersectionObserver.observe(canvas);
+
     resize();
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("scroll", refreshRect, { passive: true });
+    window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mouseleave", onLeave);
+    document.addEventListener("visibilitychange", onVisibility);
+    motionQuery.addEventListener("change", onMotionChange);
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      const isDark =
-        document.documentElement.getAttribute("data-theme") === "dark";
       const lineBase = isDark ? "148, 163, 184" : "36, 74, 192";
       const accentRgb = isDark ? "96, 165, 250" : "36, 74, 192";
 
@@ -75,7 +132,9 @@ export function NeuralCanvas() {
 
         const dxMouse = mouse.x - px;
         const dyMouse = mouse.y - py;
-        const distMouse = Math.hypot(dxMouse, dyMouse);
+        const distMouseSq = dxMouse * dxMouse + dyMouse * dyMouse;
+        const nearMouse = distMouseSq < 160 * 160;
+        const distMouse = nearMouse ? Math.sqrt(distMouseSq) : Infinity;
 
         if (distMouse < 160 && distMouse > 1) {
           ctx.beginPath();
@@ -90,8 +149,11 @@ export function NeuralCanvas() {
           const m = nodes[j];
           const mx = m.x * width;
           const my = m.y * height;
-          const dist = Math.hypot(px - mx, py - my);
-          if (dist < 140) {
+          const ddx = px - mx;
+          const ddy = py - my;
+          const distSq = ddx * ddx + ddy * ddy;
+          if (distSq < 140 * 140) {
+            const dist = Math.sqrt(distSq);
             ctx.beginPath();
             ctx.moveTo(px, py);
             ctx.lineTo(mx, my);
@@ -110,16 +172,23 @@ export function NeuralCanvas() {
         ctx.fill();
       }
 
-      if (!prefersReducedMotion) {
+      if (shouldAnimate()) {
         animationId = requestAnimationFrame(draw);
+      } else {
+        animationId = 0;
       }
     };
 
     draw();
 
     return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
+      stop();
+      themeObserver.disconnect();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      window.removeEventListener("scroll", refreshRect);
+      document.removeEventListener("visibilitychange", onVisibility);
+      motionQuery.removeEventListener("change", onMotionChange);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
     };

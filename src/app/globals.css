@@ -54,8 +54,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 28px;
   scroll-padding-bottom: var(--rv-utility-height);
 }

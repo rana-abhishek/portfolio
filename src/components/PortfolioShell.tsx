@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PORTFOLIO_DATA, type AudienceLens } from "@/data/portfolio";
 import { NeuralCanvas } from "@/components/NeuralCanvas";
 import { AiCopilot, type AiCopilotHandle } from "@/components/AiCopilot";
@@ -18,6 +18,87 @@ const RAIL_NAV = [
   { num: "07", label: "What I run in production.", id: "stack" },
   { num: "08", label: "Let's build together.", id: "contact" },
 ];
+
+/* Scroll progress store: rAF-throttled, isolated from PortfolioShell renders. */
+const scrollStore = (() => {
+  let pct = 0;
+  let frame = 0;
+  const listeners = new Set<() => void>();
+  const compute = () => {
+    frame = 0;
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    const next =
+      max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0;
+    if (next !== pct) {
+      pct = next;
+      listeners.forEach((l) => l());
+    }
+  };
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(compute);
+  };
+  return {
+    subscribe(l: () => void) {
+      if (listeners.size === 0) {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        compute();
+      }
+      listeners.add(l);
+      return () => {
+        listeners.delete(l);
+        if (listeners.size === 0) {
+          window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", onScroll);
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      };
+    },
+    getSnapshot: () => pct,
+  };
+})();
+
+function useScrollPct() {
+  return useSyncExternalStore(scrollStore.subscribe, scrollStore.getSnapshot, () => 0);
+}
+
+function ReadPercent() {
+  return <span>Read: {useScrollPct()}%</span>;
+}
+
+function BackToTopRing() {
+  const scrollPct = useScrollPct();
+  if (scrollPct <= 8) return null;
+  return (
+    <button
+      type="button"
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className="rv-no-print fixed right-5 bottom-14 z-40 grid h-10 w-10 place-items-center rounded-full bg-[var(--rv-paper)] text-[var(--rv-ink)] shadow-sm hover:bg-[var(--rv-wash)] hover:text-[var(--rv-accent)] transition cursor-pointer"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 40 40"
+        className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
+      >
+        <circle cx="20" cy="20" r="18" fill="none" stroke="var(--rv-rule)" strokeWidth="2" />
+        <circle
+          cx="20"
+          cy="20"
+          r="18"
+          fill="none"
+          stroke="var(--rv-accent)"
+          strokeWidth="2"
+          strokeDasharray={113.1}
+          strokeDashoffset={113.1 - (113.1 * scrollPct) / 100}
+        />
+      </svg>
+      <span className="font-mono text-xs leading-none">↑</span>
+    </button>
+  );
+}
 
 export function PortfolioShell() {
   const [theme, setTheme] = useState<"paper" | "dark">("paper");
@@ -45,7 +126,6 @@ export function PortfolioShell() {
     mailtoUrl: string;
     delivered?: boolean;
   } | null>(null);
-  const [scrollPct, setScrollPct] = useState(0);
 
   const activeLens = PORTFOLIO_DATA.lenses[lens];
   const activeNavItem =
@@ -53,17 +133,6 @@ export function PortfolioShell() {
   const currentResultArea =
     PORTFOLIO_DATA.resultsByArea.find((a) => a.id === activeResultArea) ||
     PORTFOLIO_DATA.resultsByArea[0];
-
-  useEffect(() => {
-    const onScroll = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      setScrollPct(max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -1119,40 +1188,7 @@ export function PortfolioShell() {
       </div>
 
       {/* Back-to-top Reading Progress Ring */}
-      {scrollPct > 8 && (
-        <button
-          type="button"
-          aria-label="Back to top"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="rv-no-print fixed right-5 bottom-14 z-40 grid h-10 w-10 place-items-center rounded-full bg-[var(--rv-paper)] text-[var(--rv-ink)] shadow-sm hover:bg-[var(--rv-wash)] hover:text-[var(--rv-accent)] transition cursor-pointer"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 40 40"
-            className="pointer-events-none absolute inset-0 h-full w-full -rotate-90"
-          >
-            <circle
-              cx="20"
-              cy="20"
-              r="18"
-              fill="none"
-              stroke="var(--rv-rule)"
-              strokeWidth="2"
-            />
-            <circle
-              cx="20"
-              cy="20"
-              r="18"
-              fill="none"
-              stroke="var(--rv-accent)"
-              strokeWidth="2"
-              strokeDasharray={113.1}
-              strokeDashoffset={113.1 - (113.1 * scrollPct) / 100}
-            />
-          </svg>
-          <span className="font-mono text-xs leading-none">↑</span>
-        </button>
-      )}
+      <BackToTopRing />
 
       {/* Fixed Editorial Utility Bar */}
       <div className="rv-no-print fixed inset-x-0 bottom-0 z-40 border-t border-[var(--rv-rule)] bg-[var(--rv-paper)]/95 backdrop-blur">
@@ -1167,7 +1203,7 @@ export function PortfolioShell() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span>Read: {scrollPct}%</span>
+            <ReadPercent />
             <span className="hidden sm:inline text-[var(--rv-emerald)]">
               SSE + GenUI: Ready
             </span>
