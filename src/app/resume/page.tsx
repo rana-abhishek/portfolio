@@ -15,13 +15,19 @@ export const metadata: Metadata = {
     canonical: "/resume",
   },
   openGraph: {
+    type: "profile",
+    locale: "en_US",
     url: "/resume",
-    title: "Resume",
+    siteName: "Abhishek Rana — The AI Frontend Review",
+    title: `${identity.name} — Resume`,
     description,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${identity.name} — Resume` }],
   },
   twitter: {
-    title: "Resume",
+    card: "summary_large_image",
+    title: `${identity.name} — Resume`,
     description,
+    images: ["/opengraph-image"],
   },
 };
 
