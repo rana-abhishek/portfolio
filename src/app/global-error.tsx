@@ -11,11 +11,9 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    void initPostHog()
-      .then(() => {
-        captureException(error);
-      })
-      .catch(() => {});
+    void initPostHog().then(() => {
+      captureException(error);
+    });
   }, [error]);
 
   return (

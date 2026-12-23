@@ -2,10 +2,46 @@ import type { PostHog } from "posthog-js";
 
 type ClaritySdk = (typeof import("@microsoft/clarity"))["default"];
 
+type QueuedEvent = {
+  event: string;
+  properties?: Record<string, string | number | boolean>;
+};
+
+const MAX_QUEUED_EVENTS = 50;
+const CLARITY_UPGRADE_EVENTS = new Set([
+  "contact_submitted",
+  "copilot_prompt_submitted",
+]);
+
 let posthogClient: PostHog | null = null;
 let posthogInitPromise: Promise<void> | null = null;
 let clarityClient: ClaritySdk | null = null;
 let clarityInitPromise: Promise<void> | null = null;
+const posthogQueue: QueuedEvent[] = [];
+const clarityQueue: QueuedEvent[] = [];
+
+function enqueueEvent(queue: QueuedEvent[], entry: QueuedEvent): void {
+  if (queue.length >= MAX_QUEUED_EVENTS) {
+    queue.shift();
+  }
+  queue.push(entry);
+}
+
+function sendClarityEvent(
+  client: ClaritySdk,
+  event: string,
+  properties?: Record<string, string | number | boolean>
+): void {
+  client.event(event);
+  if (properties) {
+    for (const [key, value] of Object.entries(properties)) {
+      client.setTag(key, String(value));
+    }
+  }
+  if (CLARITY_UPGRADE_EVENTS.has(event)) {
+    client.upgrade(event);
+  }
+}
 
 export function isAnalyticsEnabled(): boolean {
   if (process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true") {
@@ -33,6 +69,7 @@ export function initPostHog(): Promise<void> {
     process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim() ||
     process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim();
   if (!key) {
+    posthogQueue.length = 0;
     return Promise.resolve();
   }
 
@@ -51,6 +88,12 @@ export function initPostHog(): Promise<void> {
         disable_session_recording: true,
       });
       posthogClient = posthog;
+      while (posthogQueue.length > 0) {
+        const queued = posthogQueue.shift();
+        if (queued) {
+          posthog.capture(queued.event, queued.properties);
+        }
+      }
     })
     .catch(() => {
       posthogInitPromise = null;
@@ -75,6 +118,12 @@ export function initClarity(): Promise<void> {
     .then(({ default: Clarity }) => {
       Clarity.init(clarityId);
       clarityClient = Clarity;
+      while (clarityQueue.length > 0) {
+        const queued = clarityQueue.shift();
+        if (queued) {
+          sendClarityEvent(Clarity, queued.event, queued.properties);
+        }
+      }
     })
     .catch(() => {
       clarityInitPromise = null;
@@ -95,23 +144,22 @@ export function trackEvent(
   event: string,
   properties?: Record<string, string | number | boolean>
 ): void {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !isAnalyticsEnabled()) {
     return;
   }
 
   if (posthogClient) {
     posthogClient.capture(event, properties);
+  } else {
+    enqueueEvent(posthogQueue, { event, properties });
   }
 
   if (clarityClient) {
-    clarityClient.event(event);
-    if (properties) {
-      for (const [key, value] of Object.entries(properties)) {
-        clarityClient.setTag(key, String(value));
-      }
-    }
-    if (event === "contact_submitted" || event === "copilot_prompt_submitted") {
-      clarityClient.upgrade(event);
+    sendClarityEvent(clarityClient, event, properties);
+  } else {
+    enqueueEvent(clarityQueue, { event, properties });
+    if (CLARITY_UPGRADE_EVENTS.has(event)) {
+      void initClarity();
     }
   }
 }

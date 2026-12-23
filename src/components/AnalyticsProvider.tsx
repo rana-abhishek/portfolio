@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { initClarity, initPostHog, isAnalyticsEnabled } from "@/lib/analytics";
 
-const CLARITY_TRIGGER_EVENTS = ["pointerdown", "keydown", "scroll"] as const;
+const INTERACTION_TRIGGER_EVENTS = ["pointerdown", "keydown", "scroll"] as const;
+const POSTHOG_POST_LOAD_DELAY_MS = 1500;
 
 export function AnalyticsProvider() {
   useEffect(() => {
@@ -12,29 +13,49 @@ export function AnalyticsProvider() {
     }
 
     let idleHandle: number | undefined;
-    let timeoutHandle: ReturnType<typeof setTimeout> | undefined;
+    let delayHandle: ReturnType<typeof setTimeout> | undefined;
+    let posthogScheduled = false;
 
-    if (typeof window.requestIdleCallback === "function") {
-      idleHandle = window.requestIdleCallback(
-        () => {
-          void initPostHog();
-        },
-        { timeout: 2000 }
-      );
-    } else {
-      timeoutHandle = setTimeout(() => {
+    const schedulePostHog = () => {
+      if (posthogScheduled) {
+        return;
+      }
+      posthogScheduled = true;
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(
+          () => {
+            void initPostHog();
+          },
+          { timeout: 2000 }
+        );
+      } else {
         void initPostHog();
-      }, 2000);
+      }
+    };
+
+    const onWindowLoad = () => {
+      delayHandle = setTimeout(schedulePostHog, POSTHOG_POST_LOAD_DELAY_MS);
+    };
+
+    if (document.readyState === "complete") {
+      onWindowLoad();
+    } else {
+      window.addEventListener("load", onWindowLoad, { once: true });
     }
 
     const onFirstInteraction = () => {
-      for (const eventName of CLARITY_TRIGGER_EVENTS) {
+      for (const eventName of INTERACTION_TRIGGER_EVENTS) {
         window.removeEventListener(eventName, onFirstInteraction);
       }
+      if (delayHandle !== undefined) {
+        clearTimeout(delayHandle);
+        delayHandle = undefined;
+      }
       void initClarity();
+      schedulePostHog();
     };
 
-    for (const eventName of CLARITY_TRIGGER_EVENTS) {
+    for (const eventName of INTERACTION_TRIGGER_EVENTS) {
       window.addEventListener(eventName, onFirstInteraction, {
         once: true,
         passive: true,
@@ -42,16 +63,17 @@ export function AnalyticsProvider() {
     }
 
     return () => {
+      window.removeEventListener("load", onWindowLoad);
       if (
         idleHandle !== undefined &&
         typeof window.cancelIdleCallback === "function"
       ) {
         window.cancelIdleCallback(idleHandle);
       }
-      if (timeoutHandle !== undefined) {
-        clearTimeout(timeoutHandle);
+      if (delayHandle !== undefined) {
+        clearTimeout(delayHandle);
       }
-      for (const eventName of CLARITY_TRIGGER_EVENTS) {
+      for (const eventName of INTERACTION_TRIGGER_EVENTS) {
         window.removeEventListener(eventName, onFirstInteraction);
       }
     };
