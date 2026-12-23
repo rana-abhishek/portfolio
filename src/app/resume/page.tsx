@@ -71,8 +71,7 @@ export default function ResumePage() {
       />
       <main
         id="main"
-        className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-16 print:max-w-none print:px-0 print:py-0 print:bg-white print:text-black"
-        style={{ background: "var(--rv-paper)", color: "var(--rv-ink)" }}
+        className="mx-auto w-full max-w-3xl bg-[var(--rv-paper)] text-[var(--rv-ink)] px-5 py-10 sm:px-8 sm:py-16 print:max-w-none print:px-0 print:py-0 print:bg-white print:text-black"
       >
         <nav className="rv-no-print mb-10 flex flex-wrap items-center justify-between gap-3 text-sm">
           <Link
