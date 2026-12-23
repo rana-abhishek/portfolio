@@ -1,8 +1,47 @@
-import Clarity from "@microsoft/clarity";
-import posthog from "posthog-js";
+import type { PostHog } from "posthog-js";
 
-let posthogReady = false;
-let clarityReady = false;
+type ClaritySdk = (typeof import("@microsoft/clarity"))["default"];
+
+type QueuedEvent = {
+  event: string;
+  properties?: Record<string, string | number | boolean>;
+};
+
+const MAX_QUEUED_EVENTS = 50;
+const CLARITY_UPGRADE_EVENTS = new Set([
+  "contact_submitted",
+  "copilot_prompt_submitted",
+]);
+
+let posthogClient: PostHog | null = null;
+let posthogInitPromise: Promise<void> | null = null;
+let clarityClient: ClaritySdk | null = null;
+let clarityInitPromise: Promise<void> | null = null;
+const posthogQueue: QueuedEvent[] = [];
+const clarityQueue: QueuedEvent[] = [];
+
+function enqueueEvent(queue: QueuedEvent[], entry: QueuedEvent): void {
+  if (queue.length >= MAX_QUEUED_EVENTS) {
+    queue.shift();
+  }
+  queue.push(entry);
+}
+
+function sendClarityEvent(
+  client: ClaritySdk,
+  event: string,
+  properties?: Record<string, string | number | boolean>
+): void {
+  client.event(event);
+  if (properties) {
+    for (const [key, value] of Object.entries(properties)) {
+      client.setTag(key, String(value));
+    }
+  }
+  if (CLARITY_UPGRADE_EVENTS.has(event)) {
+    client.upgrade(event);
+  }
+}
 
 export function isAnalyticsEnabled(): boolean {
   if (process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true") {
@@ -17,72 +56,110 @@ export function isAnalyticsEnabled(): boolean {
   return process.env.NODE_ENV === "production";
 }
 
-export function initPostHog(): void {
-  if (posthogReady || typeof window === "undefined" || !isAnalyticsEnabled()) {
-    return;
+export function initPostHog(): Promise<void> {
+  if (posthogClient || typeof window === "undefined" || !isAnalyticsEnabled()) {
+    return Promise.resolve();
+  }
+
+  if (posthogInitPromise) {
+    return posthogInitPromise;
   }
 
   const key =
     process.env.NEXT_PUBLIC_POSTHOG_KEY?.trim() ||
     process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN?.trim();
   if (!key) {
-    return;
+    posthogQueue.length = 0;
+    return Promise.resolve();
   }
 
   const host =
     process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "https://us.i.posthog.com";
 
-  posthog.init(key, {
-    api_host: host,
-    person_profiles: "identified_only",
-    capture_pageview: true,
-    capture_pageleave: true,
-    capture_exceptions: true,
-  });
-  posthogReady = true;
+  posthogInitPromise = import("posthog-js")
+    .then(({ default: posthog }) => {
+      posthog.init(key, {
+        api_host: host,
+        person_profiles: "identified_only",
+        capture_pageview: true,
+        capture_pageleave: true,
+        capture_exceptions: true,
+        disable_surveys: true,
+        disable_session_recording: true,
+      });
+      posthogClient = posthog;
+      while (posthogQueue.length > 0) {
+        const queued = posthogQueue.shift();
+        if (queued) {
+          posthog.capture(queued.event, queued.properties);
+        }
+      }
+    })
+    .catch(() => {
+      posthogInitPromise = null;
+    });
+
+  return posthogInitPromise;
 }
 
-export function initClarity(): void {
-  if (clarityReady || typeof window === "undefined" || !isAnalyticsEnabled()) {
-    return;
+export function initClarity(): Promise<void> {
+  if (clarityClient || typeof window === "undefined" || !isAnalyticsEnabled()) {
+    return Promise.resolve();
+  }
+
+  if (clarityInitPromise) {
+    return clarityInitPromise;
   }
 
   const clarityId =
     process.env.NEXT_PUBLIC_CLARITY_ID?.trim() || "znqi2mqctw";
 
-  Clarity.init(clarityId);
-  clarityReady = true;
+  clarityInitPromise = import("@microsoft/clarity")
+    .then(({ default: Clarity }) => {
+      Clarity.init(clarityId);
+      clarityClient = Clarity;
+      while (clarityQueue.length > 0) {
+        const queued = clarityQueue.shift();
+        if (queued) {
+          sendClarityEvent(Clarity, queued.event, queued.properties);
+        }
+      }
+    })
+    .catch(() => {
+      clarityInitPromise = null;
+    });
+
+  return clarityInitPromise;
 }
 
 export function captureException(error: Error & { digest?: string }): void {
-  if (typeof window === "undefined" || !posthogReady) {
+  if (typeof window === "undefined" || !posthogClient) {
     return;
   }
 
-  posthog.captureException(error);
+  posthogClient.captureException(error);
 }
 
 export function trackEvent(
   event: string,
   properties?: Record<string, string | number | boolean>
 ): void {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !isAnalyticsEnabled()) {
     return;
   }
 
-  if (posthogReady) {
-    posthog.capture(event, properties);
+  if (posthogClient) {
+    posthogClient.capture(event, properties);
+  } else {
+    enqueueEvent(posthogQueue, { event, properties });
   }
 
-  if (clarityReady) {
-    Clarity.event(event);
-    if (properties) {
-      for (const [key, value] of Object.entries(properties)) {
-        Clarity.setTag(key, String(value));
-      }
-    }
-    if (event === "contact_submitted" || event === "copilot_prompt_submitted") {
-      Clarity.upgrade(event);
+  if (clarityClient) {
+    sendClarityEvent(clarityClient, event, properties);
+  } else {
+    enqueueEvent(clarityQueue, { event, properties });
+    if (CLARITY_UPGRADE_EVENTS.has(event)) {
+      void initClarity();
     }
   }
 }
