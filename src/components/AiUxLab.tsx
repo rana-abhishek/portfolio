@@ -154,7 +154,24 @@ export function AiUxLab() {
         </p>
       </div>
 
-      <div role="tablist" aria-label="AI UX Lab demos" className="flex flex-wrap gap-2 mb-4">
+      <div
+        role="tablist"
+        aria-label="AI UX Lab demos"
+        className="flex flex-wrap gap-2 mb-4"
+        onKeyDown={(e) => {
+          const ids = ["stream", "genui", "rag"] as const;
+          const i = ids.indexOf(activeTab);
+          let next = -1;
+          if (e.key === "ArrowRight") next = (i + 1) % ids.length;
+          else if (e.key === "ArrowLeft") next = (i - 1 + ids.length) % ids.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = ids.length - 1;
+          if (next < 0) return;
+          e.preventDefault();
+          setActiveTab(ids[next]);
+          document.getElementById(`ai-lab-tab-${ids[next]}`)?.focus();
+        }}
+      >
         {[
           { id: "stream", label: "1. 60fps Streaming Benchmark" },
           { id: "genui", label: "2. Tool-Call → Generative UI" },
@@ -164,6 +181,9 @@ export function AiUxLab() {
             key={tab.id}
             type="button"
             role="tab"
+            id={`ai-lab-tab-${tab.id}`}
+            aria-controls="ai-lab-panel"
+            tabIndex={activeTab === tab.id ? 0 : -1}
             aria-selected={activeTab === tab.id}
             onClick={() => {
               setActiveTab(tab.id as typeof activeTab);
@@ -180,7 +200,12 @@ export function AiUxLab() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
+      <div
+        role="tabpanel"
+        id="ai-lab-panel"
+        aria-labelledby={`ai-lab-tab-${activeTab}`}
+        className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6"
+      >
         {activeTab === "stream" && (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -352,7 +377,7 @@ export function AiUxLab() {
                     className="mt-4 rounded-lg bg-[var(--rv-emerald)] px-3.5 py-1.5 text-xs font-semibold text-[var(--rv-on-accent)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
                   >
                     {approvedAction
-                      ? "Checkpoint Approved ✓"
+                      ? <>Checkpoint Approved <span aria-hidden="true">✓</span></>
                       : "Approve Tool Execution"}
                   </button>
                 )}

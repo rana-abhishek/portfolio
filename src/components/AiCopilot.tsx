@@ -315,6 +315,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
           ref={scrollRef}
           role="log"
           aria-live="polite"
+          aria-busy={isStreaming}
           aria-label="Conversation with AI copilot"
           className="h-[430px] overflow-y-auto p-4 sm:p-6 space-y-5"
         >

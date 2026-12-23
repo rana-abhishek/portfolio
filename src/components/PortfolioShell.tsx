@@ -115,6 +115,7 @@ export function PortfolioShell() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
   const cmdDialogRef = useRef<HTMLDivElement>(null);
+  const skipFocusRestoreRef = useRef(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [contactTopic, setContactTopic] = useState<"project" | "coffee" | "hiring">("project");
   const [contactName, setContactName] = useState("");
@@ -170,8 +171,11 @@ export function PortfolioShell() {
     document.addEventListener("keydown", onTab);
     return () => {
       document.removeEventListener("keydown", onTab);
-      if (previouslyFocused && document.contains(previouslyFocused)) {
-        previouslyFocused.focus();
+      // Restore focus only on dismissal; navigation/prompt actions move the user elsewhere.
+      if (skipFocusRestoreRef.current) {
+        skipFocusRestoreRef.current = false;
+      } else if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus({ preventScroll: true });
       }
     };
   }, [cmdOpen]);
@@ -213,6 +217,7 @@ export function PortfolioShell() {
   }, []);
 
   const triggerCopilotPrompt = (prompt: string) => {
+    skipFocusRestoreRef.current = true;
     setCmdOpen(false);
     document.getElementById("copilot")?.scrollIntoView({ behavior: "smooth" });
     copilotRef.current?.submitPrompt(prompt);
@@ -438,7 +443,7 @@ export function PortfolioShell() {
                     }}
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
                   >
-                    {copiedEmail ? "Copied" : "Email"}
+                    <span role="status" aria-live="polite">{copiedEmail ? "Copied" : "Email"}</span>
                   </button>
                 </div>
 
@@ -1014,7 +1019,7 @@ export function PortfolioShell() {
                         }}
                         className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer shrink-0"
                       >
-                        {copiedEmail ? "Copied" : "Copy"}
+                        <span role="status" aria-live="polite">{copiedEmail ? "Copied" : "Copy"}</span>
                       </button>
                     </div>
 
@@ -1341,7 +1346,10 @@ export function PortfolioShell() {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    onClick={() => setCmdOpen(false)}
+                    onClick={() => {
+                      skipFocusRestoreRef.current = true;
+                      setCmdOpen(false);
+                    }}
                     className="rounded-lg px-3 py-2 text-xs text-[var(--rv-muted)] hover:bg-[var(--rv-paper)] hover:text-[var(--rv-ink)] transition"
                   >
                     <span className="font-mono text-[var(--rv-accent)] mr-1.5">
