@@ -114,6 +114,7 @@ export function PortfolioShell() {
   const copilotRef = useRef<AiCopilotHandle>(null);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cmdQuery, setCmdQuery] = useState("");
+  const cmdDialogRef = useRef<HTMLDivElement>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [contactTopic, setContactTopic] = useState<"project" | "coffee" | "hiring">("project");
   const [contactName, setContactName] = useState("");
@@ -137,6 +138,43 @@ export function PortfolioShell() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
+  // Command Palette: trap Tab focus inside the dialog and restore focus on close.
+  useEffect(() => {
+    if (!cmdOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const dialog = cmdDialogRef.current;
+      if (!dialog) return;
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!dialog.contains(active)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onTab);
+    return () => {
+      document.removeEventListener("keydown", onTab);
+      if (previouslyFocused && document.contains(previouslyFocused)) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [cmdOpen]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -282,9 +320,11 @@ export function PortfolioShell() {
                 setTheme(next);
                 trackEvent("theme_toggled", { theme: next });
               }}
+              aria-label={theme === "paper" ? "Switch to dark theme" : "Switch to paper theme"}
               className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition cursor-pointer"
             >
-              {theme === "paper" ? "◐ Dark" : "☀ Paper"}
+              <span aria-hidden="true">{theme === "paper" ? "◐" : "☀"}</span>{" "}
+              {theme === "paper" ? "Dark" : "Paper"}
             </button>
             <button
               type="button"
@@ -294,7 +334,7 @@ export function PortfolioShell() {
               }}
               className="inline-flex items-center gap-2 border border-[var(--rv-accent)]/40 bg-[var(--rv-wash)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-accent)] hover:opacity-90 transition cursor-pointer"
             >
-              <span>✦ Ask AI</span>
+              <span><span aria-hidden="true">✦</span> Ask AI</span>
               <kbd className="border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--rv-muted)]">
                 ⌘K
               </kbd>
@@ -398,7 +438,7 @@ export function PortfolioShell() {
                     }}
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
                   >
-                    {copiedEmail ? "Copied ✓" : "Email"}
+                    {copiedEmail ? "Copied" : "Email"}
                   </button>
                 </div>
 
@@ -411,7 +451,7 @@ export function PortfolioShell() {
                   }
                   className="w-full border border-[var(--rv-accent)]/35 bg-[var(--rv-wash)] px-3 py-2 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer"
                 >
-                  ✦ 30-sec AI Briefing
+                  <span aria-hidden="true">✦</span> 30-sec AI Briefing
                 </button>
 
                 <button
@@ -452,13 +492,14 @@ export function PortfolioShell() {
                         <button
                           key={key}
                           type="button"
+                          aria-pressed={lens === key}
                           onClick={() => {
                             setLens(key);
                             trackEvent("lens_switched", { lens: key });
                           }}
                           className={`min-h-[44px] sm:min-h-0 px-2.5 py-2 sm:py-1 font-mono text-[11px] transition cursor-pointer ${
                             lens === key
-                              ? "bg-[var(--rv-accent)] text-white"
+                              ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)]"
                               : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
                           }`}
                         >
@@ -487,7 +528,7 @@ export function PortfolioShell() {
                 <div className="rv-no-print mt-7 flex flex-wrap items-center gap-3">
                   <a
                     href="#copilot"
-                    className="bg-[var(--rv-accent)] px-5 py-2.5 font-mono text-xs text-white hover:opacity-90 transition"
+                    className="bg-[var(--rv-accent)] px-5 py-2.5 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition"
                   >
                     Ask AI Copilot →
                   </a>
@@ -616,7 +657,7 @@ export function PortfolioShell() {
                           key={h}
                           className="flex items-start gap-2 text-xs text-[var(--rv-ink)]"
                         >
-                          <span className="text-[var(--rv-accent)] mt-0.5">•</span>
+                          <span aria-hidden="true" className="text-[var(--rv-accent)] mt-0.5">•</span>
                           <span>{h}</span>
                         </li>
                       ))}
@@ -670,6 +711,7 @@ export function PortfolioShell() {
                   <button
                     key={area.id}
                     type="button"
+                    aria-pressed={activeResultArea === area.id}
                     onClick={() => {
                       setActiveResultArea(area.id);
                       trackEvent("result_area_selected", { areaId: area.id });
@@ -782,7 +824,7 @@ export function PortfolioShell() {
                               key={item}
                               className="flex items-start gap-2 text-xs text-[var(--rv-ink)]"
                             >
-                              <span className="text-[var(--rv-emerald)] mt-0.5">
+                              <span aria-hidden="true" className="text-[var(--rv-emerald)] mt-0.5">
                                 ✓
                               </span>
                               <span>{item}</span>
@@ -972,7 +1014,7 @@ export function PortfolioShell() {
                         }}
                         className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer shrink-0"
                       >
-                        {copiedEmail ? "Copied ✓" : "Copy"}
+                        {copiedEmail ? "Copied" : "Copy"}
                       </button>
                     </div>
 
@@ -1040,7 +1082,7 @@ export function PortfolioShell() {
                       onClick={() => setContactMessage(topicDrafts[contactTopic].draft)}
                       className="font-mono text-[11px] text-[var(--rv-accent)] hover:underline cursor-pointer"
                     >
-                      ✦ Auto-draft message
+                      <span aria-hidden="true">✦</span> Auto-draft message
                     </button>
                   </div>
 
@@ -1050,13 +1092,14 @@ export function PortfolioShell() {
                       <button
                         key={key}
                         type="button"
+                        aria-pressed={contactTopic === key}
                         onClick={() => {
                           setContactTopic(key);
                           setContactResult(null);
                         }}
                         className={`border px-3 py-1.5 font-mono text-[11px] transition cursor-pointer ${
                           contactTopic === key
-                            ? "border-[var(--rv-accent)] bg-[var(--rv-accent)] text-white"
+                            ? "border-[var(--rv-accent)] bg-[var(--rv-accent)] text-[var(--rv-on-accent)]"
                             : "border-[var(--rv-rule)] bg-[var(--rv-wash)] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
                         }`}
                       >
@@ -1072,7 +1115,7 @@ export function PortfolioShell() {
                   {contactResult ? (
                     <div className="rv-callout space-y-3">
                       <div className="font-mono text-xs font-semibold text-[var(--rv-emerald)]">
-                        ✓ {contactResult.confirmation}
+                        <span aria-hidden="true">✓</span> {contactResult.confirmation}
                       </div>
                       <p className="text-xs text-[var(--rv-muted)]">
                         {contactResult.delivered
@@ -1083,7 +1126,7 @@ export function PortfolioShell() {
                         {!contactResult.delivered && (
                           <a
                             href={contactResult.mailtoUrl}
-                            className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-white hover:opacity-90 transition"
+                            className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition"
                           >
                             Open in Email App ↗
                           </a>
@@ -1197,7 +1240,7 @@ export function PortfolioShell() {
             <span className="text-[var(--rv-ink)] font-medium">
               {PORTFOLIO_DATA.identity.name}
             </span>
-            <span className="hidden sm:inline">•</span>
+            <span aria-hidden="true" className="hidden sm:inline">•</span>
             <span className="hidden sm:inline">
               Section {activeNavItem.num}: {activeNavItem.label}
             </span>
@@ -1234,6 +1277,7 @@ export function PortfolioShell() {
           onClick={() => setCmdOpen(false)}
         >
           <div
+            ref={cmdDialogRef}
             role="dialog"
             aria-modal="true"
             aria-label="AI Command Palette"
@@ -1288,7 +1332,7 @@ export function PortfolioShell() {
                   onClick={() => triggerCopilotPrompt(p)}
                   className="w-full text-left rounded-lg px-3 py-2 text-xs text-[var(--rv-ink)] hover:bg-[var(--rv-wash)] hover:text-[var(--rv-accent)] transition cursor-pointer"
                 >
-                  ✦ {p}
+                  <span aria-hidden="true">✦</span> {p}
                 </button>
               ))}
               <div className="px-2 pt-2 rv-kicker">Navigate Sections</div>

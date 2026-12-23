@@ -67,6 +67,10 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
+
+  useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
@@ -268,10 +272,11 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
         <div className="inline-flex rounded-lg border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-1 self-start">
           <button
             type="button"
+            aria-pressed={mode === "chat"}
             onClick={() => setMode("chat")}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
               mode === "chat"
-                ? "bg-[var(--rv-accent)] text-white"
+                ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)]"
                 : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
             }`}
           >
@@ -279,10 +284,11 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
           </button>
           <button
             type="button"
+            aria-pressed={mode === "jd-fit"}
             onClick={() => setMode("jd-fit")}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
               mode === "jd-fit"
-                ? "bg-[var(--rv-emerald)] text-white"
+                ? "bg-[var(--rv-emerald)] text-[var(--rv-on-accent)]"
                 : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
             }`}
           >
@@ -296,7 +302,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
           <div className="flex items-center gap-2 font-mono text-[var(--rv-muted)]">
             <span className="h-2 w-2 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
             <span className="text-[var(--rv-accent)] font-medium">POST /api/chat</span>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <span>text/event-stream</span>
           </div>
           <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--rv-muted)]">
@@ -307,6 +313,9 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
 
         <div
           ref={scrollRef}
+          role="log"
+          aria-live="polite"
+          aria-label="Conversation with AI copilot"
           className="h-[430px] overflow-y-auto p-4 sm:p-6 space-y-5"
         >
           {messages.map((msg) => (
@@ -483,7 +492,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
               <button
                 type="submit"
                 disabled={!input.trim()}
-                className="rounded-lg bg-[var(--rv-accent)] px-5 py-2.5 text-xs font-semibold text-white hover:opacity-90 transition disabled:opacity-40 cursor-pointer"
+                className="rounded-lg bg-[var(--rv-accent)] px-5 py-2.5 text-xs font-semibold text-[var(--rv-on-accent)] hover:opacity-90 transition disabled:opacity-40 cursor-pointer"
               >
                 {mode === "jd-fit" ? "Analyze Fit" : "Stream"}
               </button>
