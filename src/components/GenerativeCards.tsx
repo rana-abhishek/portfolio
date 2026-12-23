@@ -30,9 +30,9 @@ export function GenerativeCards({
                       {proj.timeframe}
                     </span>
                   </div>
-                  <h4 className="rv-serif mt-2 text-base font-normal text-[var(--rv-ink)]">
+                  <h3 className="rv-serif mt-2 text-base font-normal text-[var(--rv-ink)]">
                     {proj.title}
-                  </h4>
+                  </h3>
                   <p className="mt-1 text-xs text-[var(--rv-muted)] leading-relaxed">
                     {proj.tagline}
                   </p>
@@ -71,15 +71,15 @@ export function GenerativeCards({
             >
               <div className="flex items-center justify-between">
                 <span className="rv-kicker text-[var(--rv-accent)]">
-                  Generative UI • Architecture Blueprint
+                  Generative UI <span aria-hidden="true">•</span> Architecture Blueprint
                 </span>
                 <span className="font-mono text-[11px] text-[var(--rv-emerald)]">
                   4-Stage Pipeline
                 </span>
               </div>
-              <h4 className="rv-serif mt-1 text-base text-[var(--rv-ink)]">
+              <h3 className="rv-serif mt-1 text-base text-[var(--rv-ink)]">
                 {card.title}
-              </h4>
+              </h3>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {card.nodes.map((node) => (
                   <div
@@ -191,7 +191,7 @@ export function GenerativeCards({
                     key={skill}
                     className="rounded-full border border-[var(--rv-emerald)]/30 bg-[var(--rv-surface)] px-2.5 py-0.5 text-[11px] text-[var(--rv-ink)]"
                   >
-                    ✓ {skill}
+                    <span aria-hidden="true">✓</span> {skill}
                   </span>
                 ))}
               </div>

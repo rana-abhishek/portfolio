@@ -154,7 +154,24 @@ export function AiUxLab() {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div
+        role="tablist"
+        aria-label="AI UX Lab demos"
+        className="flex flex-wrap gap-2 mb-4"
+        onKeyDown={(e) => {
+          const ids = ["stream", "genui", "rag"] as const;
+          const i = ids.indexOf(activeTab);
+          let next = -1;
+          if (e.key === "ArrowRight") next = (i + 1) % ids.length;
+          else if (e.key === "ArrowLeft") next = (i - 1 + ids.length) % ids.length;
+          else if (e.key === "Home") next = 0;
+          else if (e.key === "End") next = ids.length - 1;
+          if (next < 0) return;
+          e.preventDefault();
+          setActiveTab(ids[next]);
+          document.getElementById(`ai-lab-tab-${ids[next]}`)?.focus();
+        }}
+      >
         {[
           { id: "stream", label: "1. 60fps Streaming Benchmark" },
           { id: "genui", label: "2. Tool-Call → Generative UI" },
@@ -163,6 +180,11 @@ export function AiUxLab() {
           <button
             key={tab.id}
             type="button"
+            role="tab"
+            id={`ai-lab-tab-${tab.id}`}
+            aria-controls="ai-lab-panel"
+            tabIndex={activeTab === tab.id ? 0 : -1}
+            aria-selected={activeTab === tab.id}
             onClick={() => {
               setActiveTab(tab.id as typeof activeTab);
               trackEvent("ai_lab_tab_selected", { tab: tab.id });
@@ -178,7 +200,12 @@ export function AiUxLab() {
         ))}
       </div>
 
-      <div className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
+      <div
+        role="tabpanel"
+        id="ai-lab-panel"
+        aria-labelledby={`ai-lab-tab-${activeTab}`}
+        className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6"
+      >
         {activeTab === "stream" && (
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -229,7 +256,7 @@ export function AiUxLab() {
                 <button
                   type="button"
                   onClick={() => (running ? stopBenchmark() : runBenchmark())}
-                  className="rounded-lg bg-[var(--rv-accent)] px-4 py-1.5 text-xs font-semibold text-white hover:opacity-90 transition cursor-pointer"
+                  className="rounded-lg bg-[var(--rv-accent)] px-4 py-1.5 text-xs font-semibold text-[var(--rv-on-accent)] hover:opacity-90 transition cursor-pointer"
                 >
                   {running ? "Pause" : "Run Stream"}
                 </button>
@@ -324,11 +351,11 @@ export function AiUxLab() {
               </div>
               <div className="rounded-lg border border-[var(--rv-accent)]/35 bg-[var(--rv-paper)] p-5">
                 <div className="font-mono text-[11px] text-[var(--rv-accent)]">
-                  Zod Schema Verified ✓
+                  Zod Schema Verified <span aria-hidden="true">✓</span>
                 </div>
-                <h4 className="rv-serif mt-1 text-xl text-[var(--rv-ink)]">
+                <h3 className="rv-serif mt-1 text-xl text-[var(--rv-ink)]">
                   {currentTool.previewTitle}
-                </h4>
+                </h3>
                 <div className="mt-2 font-mono text-2xl font-bold text-[var(--rv-emerald)]">
                   {selectedTool === "hitl_deploy_gate" && approvedAction
                     ? "Approved & Executed"
@@ -347,10 +374,10 @@ export function AiUxLab() {
                       });
                     }}
                     disabled={approvedAction}
-                    className="mt-4 rounded-lg bg-[var(--rv-emerald)] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
+                    className="mt-4 rounded-lg bg-[var(--rv-emerald)] px-3.5 py-1.5 text-xs font-semibold text-[var(--rv-on-accent)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
                   >
                     {approvedAction
-                      ? "Checkpoint Approved ✓"
+                      ? <>Checkpoint Approved <span aria-hidden="true">✓</span></>
                       : "Approve Tool Execution"}
                   </button>
                 )}
@@ -374,7 +401,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-1")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-1"
-                      ? "bg-[var(--rv-accent)] text-white border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
@@ -386,7 +413,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-2")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-2"
-                      ? "bg-[var(--rv-accent)] text-white border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
@@ -398,7 +425,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-3")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-3"
-                      ? "bg-[var(--rv-accent)] text-white border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
@@ -410,7 +437,7 @@ export function AiUxLab() {
                   onClick={() => setActiveCitation("chunk-4")}
                   className={`mx-0.5 rounded px-1.5 py-0.5 font-mono text-xs border cursor-pointer ${
                     activeCitation === "chunk-4"
-                      ? "bg-[var(--rv-accent)] text-white border-[var(--rv-accent)] font-bold"
+                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)] border-[var(--rv-accent)] font-bold"
                       : "bg-[var(--rv-accent-soft)] text-[var(--rv-accent)] border-[var(--rv-accent)]/30"
                   }`}
                 >
