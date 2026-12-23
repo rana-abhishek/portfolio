@@ -116,6 +116,9 @@ export function PortfolioShell() {
   const [cmdQuery, setCmdQuery] = useState("");
   const cmdDialogRef = useRef<HTMLDivElement>(null);
   const skipFocusRestoreRef = useRef(false);
+  const cmdInputRef = useRef<HTMLInputElement>(null);
+  const cmdOpenerRef = useRef<HTMLElement | null>(null);
+  const cmdOpenRef = useRef(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [contactTopic, setContactTopic] = useState<"project" | "coffee" | "hiring">("project");
   const [contactName, setContactName] = useState("");
@@ -140,11 +143,27 @@ export function PortfolioShell() {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
+  // Track the last focused element while the palette is closed so focus can be restored to it.
+  useEffect(() => {
+    cmdOpenRef.current = cmdOpen;
+  }, [cmdOpen]);
+  useEffect(() => {
+    const onFocusIn = (e: FocusEvent) => {
+      if (!cmdOpenRef.current && e.target instanceof HTMLElement) {
+        cmdOpenerRef.current = e.target;
+      }
+    };
+    document.addEventListener("focusin", onFocusIn);
+    return () => document.removeEventListener("focusin", onFocusIn);
+  }, []);
+
   // Command Palette: trap Tab focus inside the dialog and restore focus on close.
   useEffect(() => {
     if (!cmdOpen) return;
     skipFocusRestoreRef.current = false;
-    const previouslyFocused = document.activeElement as HTMLElement | null;
+    // The input is focused below; the opener was tracked via focusin before the palette opened.
+    const previouslyFocused = cmdOpenerRef.current;
+    cmdInputRef.current?.focus({ preventScroll: true });
     const onTab = (e: KeyboardEvent) => {
       if (e.key !== "Tab") return;
       const dialog = cmdDialogRef.current;
@@ -1313,7 +1332,7 @@ export function PortfolioShell() {
               <input
                 id="command-palette-input"
                 name="query"
-                autoFocus
+                ref={cmdInputRef}
                 type="text"
                 value={cmdQuery}
                 onChange={(e) => setCmdQuery(e.target.value)}
