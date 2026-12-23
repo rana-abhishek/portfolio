@@ -306,7 +306,7 @@ export function PortfolioShell() {
                   <a
                     href={PORTFOLIO_DATA.identity.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="me noopener noreferrer"
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
                   >
                     GitHub
@@ -314,7 +314,7 @@ export function PortfolioShell() {
                   <a
                     href={PORTFOLIO_DATA.identity.linkedin}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="me noopener noreferrer"
                     className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-2 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
                   >
                     LinkedIn
@@ -402,9 +402,12 @@ export function PortfolioShell() {
 
                 <div className="mt-7 max-w-3xl">
                   <div className="rv-kicker text-[var(--rv-accent)] text-balance">
-                    00 • {activeLens.badge}
+                    00 • {PORTFOLIO_DATA.identity.name} • {activeLens.badge}
                   </div>
                   <h1 className="rv-serif mt-3 text-[clamp(40px,5vw,64px)] leading-[1.12] text-[var(--rv-ink)]">
+                    <span className="sr-only">
+                      {PORTFOLIO_DATA.identity.name} —{" "}
+                    </span>
                     {activeLens.headline}
                   </h1>
                   <p className="mt-5 text-[16px] leading-[1.8] text-[var(--rv-muted)]">
@@ -718,37 +721,48 @@ export function PortfolioShell() {
                           ))}
                         </div>
 
-                        {isOpen && (
-                          <div className="mt-4 rounded-lg border border-[var(--rv-rule)] bg-[var(--rv-paper)] p-4 space-y-3">
-                            <div className="text-xs text-[var(--rv-muted)]">
-                              <span className="font-mono text-[var(--rv-accent)]">
-                                Problem:{" "}
-                              </span>
-                              {project.problem}
-                            </div>
-                            <div className="text-xs text-[var(--rv-muted)]">
-                              <span className="font-mono text-[var(--rv-emerald)]">
-                                Solution:{" "}
-                              </span>
-                              {project.solution}
-                            </div>
-                            <div className="grid gap-2 sm:grid-cols-2 pt-1">
-                              {project.architectureNodes.map((node) => (
-                                <div
-                                  key={node.step}
-                                  className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-2"
-                                >
-                                  <div className="font-mono text-[11px] text-[var(--rv-accent)]">
-                                    {node.step}
+                        <div
+                          id={`project-arch-${project.id}`}
+                          aria-hidden={!isOpen}
+                          inert={!isOpen || undefined}
+                          className={`grid transition-[grid-template-rows,opacity,margin] duration-200 ease-out motion-reduce:transition-none ${
+                            isOpen
+                              ? "mt-4 grid-rows-[1fr] opacity-100"
+                              : "mt-0 grid-rows-[0fr] opacity-0"
+                          }`}
+                        >
+                          <div className="overflow-hidden">
+                            <div className="rounded-lg border border-[var(--rv-rule)] bg-[var(--rv-paper)] p-4 space-y-3">
+                              <div className="text-xs text-[var(--rv-muted)]">
+                                <span className="font-mono text-[var(--rv-accent)]">
+                                  Problem:{" "}
+                                </span>
+                                {project.problem}
+                              </div>
+                              <div className="text-xs text-[var(--rv-muted)]">
+                                <span className="font-mono text-[var(--rv-emerald)]">
+                                  Solution:{" "}
+                                </span>
+                                {project.solution}
+                              </div>
+                              <div className="grid gap-2 sm:grid-cols-2 pt-1">
+                                {project.architectureNodes.map((node) => (
+                                  <div
+                                    key={node.step}
+                                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-2"
+                                  >
+                                    <div className="font-mono text-[11px] text-[var(--rv-accent)]">
+                                      {node.step}
+                                    </div>
+                                    <div className="text-[11px] text-[var(--rv-muted)]">
+                                      {node.detail}
+                                    </div>
                                   </div>
-                                  <div className="text-[11px] text-[var(--rv-muted)]">
-                                    {node.detail}
-                                  </div>
-                                </div>
-                              ))}
+                                ))}
+                              </div>
                             </div>
                           </div>
-                        )}
+                        </div>
                       </div>
 
                       <div className="mt-5 pt-4 border-t border-[var(--rv-rule)] flex flex-wrap items-center justify-between gap-3">
@@ -766,6 +780,8 @@ export function PortfolioShell() {
                         <div className="flex items-center gap-3 text-xs font-medium">
                           <button
                             type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={`project-arch-${project.id}`}
                             onClick={() => {
                               const next = isOpen ? null : project.id;
                               setExpandedProject(next);
@@ -924,7 +940,7 @@ export function PortfolioShell() {
                         <a
                           href={PORTFOLIO_DATA.identity.linkedin}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="me noopener noreferrer"
                           onClick={() => trackEvent("contact_channel_clicked", { channel: "linkedin" })}
                           className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
                         >
@@ -933,7 +949,7 @@ export function PortfolioShell() {
                         <a
                           href={PORTFOLIO_DATA.identity.github}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="me noopener noreferrer"
                           onClick={() => trackEvent("contact_channel_clicked", { channel: "github" })}
                           className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
                         >
