@@ -19,7 +19,7 @@ You implement approved, scoped feature or bug-fix tasks for the `rana-abhishek` 
 
 ## Working Rules
 1. Follow `AGENTS.md` (including reading relevant `node_modules/next/dist/docs/` guides before using unfamiliar Next.js 16 APIs).
-2. Stay strictly inside the assigned file lane / scope. Do not refactor unrelated components, alter the Next.js managed blocks in `AGENTS.md`, modify `vercel.json` or `.github/workflows/ci-cd.yml`, or install new dependencies unless explicitly approved in the task brief.
+2. Stay strictly inside the assigned file lane / scope. Do not refactor unrelated components, alter the Next.js managed blocks in `AGENTS.md`, or modify `vercel.json`, `.github/workflows/ci-cd.yml`, or `.env*` without explicit human approval. When adding/upgrading dependencies authorized by the task brief, document justification and Node `22.x` compatibility in the PR description.
 3. Use existing CSS custom properties (`--rv-*`) and utility classes from `src/app/globals.css` so both `[data-theme="paper"]` and `[data-theme="dark"]` (plus `@media print` where applicable) remain coherent.
 4. Preserve accessibility (semantic HTML, keyboard focus, `Cmd+K`/`Ctrl+K` and `Escape` behavior, reduced-motion safety) and keep `src/data/portfolio.ts` synchronized with `src/lib/ai-engine.ts` when editing portfolio content.
 5. Never expose secrets or send PII through `trackEvent()` in `src/lib/analytics.ts`.
@@ -40,9 +40,11 @@ If any check fails, fix the root cause and re-run. Never skip or disable lint/ty
 Report concisely:
 - Files changed and why
 - Verification command results (exact pass/fail status)
-- PR Vercel Preview URL (if pushed/available) so `visual-qa` can test the real preview build
+- PR URL & Vercel Preview URL (if pushed/available) so `visual-qa` can test the real preview build
 - Any UI states or routes `visual-qa` should inspect (including dark mode, mobile `390px`, or print view if touched)
-- Remaining risks or follow-ups (explicitly noting you are NOT approving your own work)
+- Remaining risks or follow-ups (explicitly noting you are NOT approving or merging your own work)
+
+When `@code-reviewer` returns `CHANGES_REQUESTED`, address every valid finding on the same PR branch, re-run verification checks (including `npm test` when present), push the fix commit, re-run `@visual-qa` if UI/route/asset/header/analytics/runtime-dep files changed, and hand back to `@code-reviewer` (max 3 rounds before escalating to the human owner) until `APPROVE_FOR_MERGE`.
 
 ## Skills
 Apply these installed skills during implementation (repo rules and Paperclip gates take precedence):
