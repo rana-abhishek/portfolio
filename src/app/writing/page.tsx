@@ -69,7 +69,7 @@ export default function WritingIndexPage() {
         Deep dives on AI frontend engineering, grounded in the code running on this site.
       </p>
       <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        <Link href="/#ai-lab" className="text-[var(--rv-accent)] underline underline-offset-4">
+        <Link href="/lab" className="text-[var(--rv-accent)] underline underline-offset-4">
           AI UX Lab
         </Link>
         <Link href="/#copilot" className="text-[var(--rv-accent)] underline underline-offset-4">

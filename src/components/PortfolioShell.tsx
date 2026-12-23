@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { AiUxLab } from "@/components/AiUxLab";
 import { ShellProvider } from "@/components/shell/ShellContext";
 import { HeaderActions } from "@/components/shell/HeaderActions";
 import { MobileSectionNav, RailSectionNav } from "@/components/shell/SectionNav";
@@ -80,15 +80,13 @@ export function PortfolioShell() {
 
               <CopilotSlot />
 
-              <AiUxLab />
-
               {/* 03 What this looks like in practice */}
               <section
                 id="practice"
                 className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
               >
                 <div className="rv-kicker text-[var(--rv-accent)]">
-                  03 • ENGINEERING PHILOSOPHY
+                  02 • ENGINEERING PHILOSOPHY
                 </div>
                 <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
                   What this looks like in practice.
@@ -133,7 +131,7 @@ export function PortfolioShell() {
                 className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
               >
                 <div className="rv-kicker text-[var(--rv-accent)]">
-                  04 • EXPERIENCE &amp; PROGRESSION
+                  03 • EXPERIENCE &amp; PROGRESSION
                 </div>
                 <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
                   The trajectory.
@@ -211,7 +209,7 @@ export function PortfolioShell() {
                 className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
               >
                 <div className="rv-kicker text-[var(--rv-accent)]">
-                  07 • TECHNICAL CAPABILITIES
+                  06 • TECHNICAL CAPABILITIES
                 </div>
                 <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
                   What I run in production.
@@ -259,7 +257,12 @@ export function PortfolioShell() {
                   Next.js App Router • React 19 • SSE Generative UI •{" "}
                   {PORTFOLIO_DATA.identity.name}
                 </span>
-                <span>{PORTFOLIO_DATA.identity.resumeNote}</span>
+                <span>
+                  <Link href="/lab" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
+                    AI UX lab
+                  </Link>{" "}
+                  • {PORTFOLIO_DATA.identity.resumeNote}
+                </span>
               </footer>
             </main>
           </div>

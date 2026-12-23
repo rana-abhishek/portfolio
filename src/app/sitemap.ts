@@ -13,5 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${siteUrl}/lab`,
+      lastModified: HOME_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 }
