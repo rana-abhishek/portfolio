@@ -56,9 +56,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Abhishek Rana", url: siteUrl }],
   creator: "Abhishek Rana",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
