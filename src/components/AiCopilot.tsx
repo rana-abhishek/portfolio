@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
+import Link from "next/link";
 import type { GenerativeCard } from "@/lib/ai-engine";
 import { MarkdownText } from "@/components/MarkdownText";
 import { GenerativeCards } from "@/components/GenerativeCards";
@@ -265,7 +266,10 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
           </h2>
           <p className="mt-1.5 text-sm text-[var(--rv-muted)] max-w-2xl">
             Real Next.js Route Handler streaming tool traces, inline RAG citations,
-            and interactive React cards—or paste a Job Description to score role alignment.
+            and interactive React cards—or paste a Job Description to score role alignment.{" "}
+            <Link href="/lab" className="text-[var(--rv-accent)] underline underline-offset-4">
+              Open the AI UX lab →
+            </Link>
           </p>
         </div>
 

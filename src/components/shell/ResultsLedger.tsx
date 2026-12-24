@@ -18,7 +18,7 @@ export function ResultsLedger() {
       className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
     >
       <div className="rv-kicker text-[var(--rv-accent)]">
-        05 • IMPACT LEDGER
+        04 • IMPACT LEDGER
       </div>
       <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
         Results by area.

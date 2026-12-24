@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { RAIL_NAV } from "./nav";
 import { useShell } from "./ShellContext";
@@ -128,6 +129,17 @@ export function CommandPalette() {
               <span aria-hidden="true">✦</span> {p}
             </button>
           ))}
+          <div className="px-2 pt-2 rv-kicker">Pages</div>
+          <Link
+            href="/lab"
+            onClick={() => {
+              skipNextFocusRestore();
+              setCmdOpen(false);
+            }}
+            className="block rounded-lg px-3 py-2 text-xs text-[var(--rv-muted)] hover:bg-[var(--rv-paper)] hover:text-[var(--rv-ink)] transition"
+          >
+            Open AI UX lab
+          </Link>
           <div className="px-2 pt-2 rv-kicker">Navigate Sections</div>
           <div className="grid grid-cols-2 gap-1.5">
             {RAIL_NAV.map((item) => (
