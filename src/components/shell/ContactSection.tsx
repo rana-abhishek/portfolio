@@ -226,12 +226,16 @@ export function ContactSection() {
             </p>
             <div className="flex flex-wrap gap-2.5">
               {!contactResult.delivered && (
-                <a
-                  href={contactResult.mailtoUrl}
-                  className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition"
+                // A button, not a link: Clarity records the href of clicked links, and this one holds the visitor's note.
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.location.href = contactResult.mailtoUrl;
+                  }}
+                  className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition cursor-pointer"
                 >
                   Open in Email App ↗
-                </a>
+                </button>
               )}
               <button
                 type="button"
