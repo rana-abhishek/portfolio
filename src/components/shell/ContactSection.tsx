@@ -215,7 +215,7 @@ export function ContactSection() {
         </p>
 
         {contactResult ? (
-          <div className="rv-callout space-y-3">
+          <div data-clarity-mask="true" className="ph-no-capture rv-callout space-y-3">
             <div className="font-mono text-xs text-[var(--rv-emerald)]">
               <span aria-hidden="true">✓</span> {contactResult.confirmation}
             </div>
@@ -246,7 +246,7 @@ export function ContactSection() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleContactSubmit} className="space-y-3">
+          <form onSubmit={handleContactSubmit} data-clarity-mask="true" className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="sr-only">

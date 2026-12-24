@@ -15,6 +15,13 @@ export const metadata: Metadata = {
     url: "/privacy",
     title: "Privacy — Abhishek Rana",
     description,
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy — Abhishek Rana",
+    description,
+    images: ["/opengraph-image"],
   },
 };
 
@@ -56,11 +63,10 @@ export default function PrivacyPage() {
           <h2 className={heading}>AI copilot</h2>
           <p>
             Questions you ask the copilot are sent to this site&apos;s server and
-            on to Google Gemini, an AI service, to help word the answer. If
-            Gemini is not available, the answer is built from my portfolio
-            content alone. OpenAI may be used as a backup in the same way. Please
-            do not enter confidential information, including in job descriptions
-            you paste.
+            on to Google Gemini, an AI service, which handles them under its own
+            terms. If Gemini is not available, the answer is built from my
+            portfolio content alone. Please do not enter confidential
+            information, including in job descriptions you paste.
           </p>
 
           <h2 className={heading}>Analytics</h2>
@@ -72,8 +78,10 @@ export default function PrivacyPage() {
           </p>
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              <strong>PostHog</strong> counts page views and button clicks, and
-              reports errors. Session recording is turned off. See the{" "}
+              <strong>PostHog</strong> records page views, sections viewed, clicks
+              on links and buttons (including their text and link address), form
+              submissions (not what you type) and errors. Session recording is
+              turned off. See the{" "}
               <a href="https://posthog.com/privacy" className={link}>
                 PostHog privacy policy
               </a>
@@ -93,9 +101,15 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            The events I send to these services do not include your name, email
-            address or message. You can block analytics with a content blocker,
-            and the site will still work.
+            I set the site up not to send your name, email address, message or
+            copilot conversation to these services. In Clarity replays, the forms
+            you type in, the copilot conversation and the contact confirmation
+            are masked.
+          </p>
+          <p>
+            Some content blockers stop these services, but not always, because
+            PostHog data is sent through this site&apos;s own address. Turning off
+            JavaScript stops both, but interactive features will not work.
           </p>
 
           <h2 className={heading}>Hosting and saved settings</h2>
@@ -109,7 +123,7 @@ export default function PrivacyPage() {
           <p>
             I use a private tool, Portfolio Search Reports, to read this
             site&apos;s own search statistics from Google Search Console. Only I
-            sign in to it. It has read-only use, does not access visitors&apos;
+            sign in to it. It only reads data, does not access visitors&apos;
             Google accounts, and its data is used only to improve this site.
           </p>
 
