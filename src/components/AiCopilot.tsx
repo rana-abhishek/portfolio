@@ -259,7 +259,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <div className="rv-kicker text-[var(--rv-accent)]">
-            01 • LIVE SSE STREAMING &amp; GENERATIVE UI
+            04 • LIVE SSE STREAMING &amp; GENERATIVE UI
           </div>
           <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
             Ask the AI Portfolio Copilot.

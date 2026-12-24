@@ -3,8 +3,6 @@
  * Sourced from Abhishek Rana's resume (Tata 1MG, Nayan Technologies, True Web Solutions, GGSIPU).
  */
 
-export type AudienceLens = "recruiter" | "architect" | "founder";
-
 export interface HeroMetric {
   label: string;
   value: string;
@@ -40,7 +38,7 @@ export interface ExperienceItem {
 export interface SkillGroup {
   group: string;
   focus: string;
-  skills: { name: string; level: number; years: string }[];
+  skills: { name: string; years: string }[];
 }
 
 export interface KnowledgeChunk {
@@ -49,12 +47,6 @@ export interface KnowledgeChunk {
   section: string;
   content: string;
   tags: string[];
-}
-
-export interface ResultArea {
-  id: string;
-  label: string;
-  records: { metric: string; detail: string; project: string }[];
 }
 
 export const PORTFOLIO_DATA = {
@@ -78,46 +70,17 @@ export const PORTFOLIO_DATA = {
     resumeNote: "Grounded in Abhishek Rana's Resume (Tata 1MG • Nayan AI • True Web Solutions)",
   },
 
-  lenses: {
-    recruiter: {
-      label: "Hiring Manager / Recruiter",
-      badge: "7+ Yrs Frontend • SDE III @ Tata 1MG • Ex-Nayan AI",
-      headline: "Senior AI Frontend Engineer shipping real-time, high-scale web products.",
-      subheadline:
-        "7+ years crafting production React, Next.js, Angular, and Node.js applications—leading frontend teams at Tata 1MG (SSE + Redis real-time systems, 1-hour delivery geo-engines) and building AI performance dashboards & +25% SEO growth at Nayan Technologies.",
-      metrics: [
-        { label: "Experience", value: "7+ yrs", detail: "2018–Present • SDE III leading 4 FE devs" },
-        { label: "Order Breaches", value: "-20%", detail: "Redis + SSE real-time notification system" },
-        { label: "SEO & Traffic", value: "+25%", detail: "React rewrite & Web Vitals (+20%) at Nayan AI" },
-        { label: "UI Velocity", value: "+20%", detail: "Low-code Generic Form UI library @ Tata 1MG" },
-      ] as HeroMetric[],
-    },
-    architect: {
-      label: "Staff / Frontend Peer",
-      badge: "React • SSE & Redis • Reusable Packages • Cloud CI/CD",
-      headline: "Bridging real-time event streams, modular UI libraries, and cloud delivery.",
-      subheadline:
-        "From SSE + Redis notification pipelines and custom NPM mapping packages at Tata 1MG to Node.js AI data APIs, Nginx/PM2 tuning, and GitHub Actions 5-minute CI/CD pipelines at Nayan Technologies.",
-      metrics: [
-        { label: "Real-Time Pipeline", value: "SSE + Redis", detail: "Sub-hour operational alerting (-20% breaches)" },
-        { label: "Deploy Speed", value: "5 min CI/CD", detail: "AWS service pipeline & GitHub Actions" },
-        { label: "AI API Throughput", value: "1,000+/day", detail: "Node.js SaaS backend feeding AI web apps" },
-        { label: "FID / Web Vitals", value: "-25% FID", detail: "Event optimization & +20% Vitals lift" },
-      ] as HeroMetric[],
-    },
-    founder: {
-      label: "Founder / Product Lead",
-      badge: "1-Hour Delivery UX • Real-Time AI Dashboards • Growth SEO",
-      headline: "Turning AI pipelines and complex operations into fast, high-trust interfaces.",
-      subheadline:
-        "I own outcomes end-to-end: shipped Tata 1MG's warehouse Google Mapping Engine for 1-hour deliveries, scaled Nayan's real-time AI performance dashboards (+20% daily users), and drove +25% organic traffic through technical SEO.",
-      metrics: [
-        { label: "Delivery Goal", value: "1-Hr SLA", detail: "Google Mapping Engine + SSE alerting" },
-        { label: "AI Dashboard Users", value: "+20% DAU", detail: "Client & internal real-time AI telemetry" },
-        { label: "Organic Traffic", value: "+25%", detail: "HTML-to-React revamp & +25% SEO score" },
-        { label: "Team Leadership", value: "4 Devs", detail: "Architecture, code reviews, 1:1s & delivery" },
-      ] as HeroMetric[],
-    },
+  hero: {
+    badge: "7+ Yrs Frontend • SDE III @ Tata 1MG • Ex-Nayan AI",
+    headline: "Senior AI Frontend Engineer shipping real-time, high-scale web products.",
+    subheadline:
+      "7+ years crafting production React, Next.js, Angular, and Node.js applications—leading frontend teams at Tata 1MG (SSE + Redis real-time systems, 1-hour delivery geo-engines) and building AI performance dashboards & +25% SEO growth at Nayan Technologies.",
+    metrics: [
+      { label: "Experience", value: "7+ yrs", detail: "2018–Present • SDE III leading 4 FE devs" },
+      { label: "Order Breaches", value: "-20%", detail: "Redis + SSE real-time notification system" },
+      { label: "SEO & Traffic", value: "+25%", detail: "React rewrite & Web Vitals (+20%) at Nayan AI" },
+      { label: "UI Velocity", value: "+20%", detail: "Low-code Generic Form UI library @ Tata 1MG" },
+    ] as HeroMetric[],
   },
 
   projects: [
@@ -280,20 +243,20 @@ export const PORTFOLIO_DATA = {
       group: "AI Frontend, Real-Time & Core Web",
       focus: "Production UI architecture, streaming, and web performance",
       skills: [
-        { name: "React, Redux & Redux Toolkit", level: 97, years: "6+ yrs" },
-        { name: "JavaScript (ES6+), HTML5 & CSS3 (Flex/Grid)", level: 98, years: "7+ yrs" },
-        { name: "Real-Time SSE, Redis & AI Dashboards", level: 93, years: "5+ yrs" },
-        { name: "Next.js App Router, Technical SEO & Web Vitals", level: 94, years: "5+ yrs" },
+        { name: "React, Redux & Redux Toolkit", years: "6+ yrs" },
+        { name: "JavaScript (ES6+), HTML5 & CSS3 (Flex/Grid)", years: "7+ yrs" },
+        { name: "Real-Time SSE, Redis & AI Dashboards", years: "5+ yrs" },
+        { name: "Next.js App Router, Technical SEO & Web Vitals", years: "5+ yrs" },
       ],
     },
     {
       group: "Backend, Cloud & DevOps Craft",
       focus: "Full-stack ownership from Node.js APIs to AWS/GCP deploys",
       skills: [
-        { name: "Node.js & GraphQL / REST APIs", level: 91, years: "5+ yrs" },
-        { name: "AWS, GCP, Nginx, PM2 & New Relic", level: 89, years: "5+ yrs" },
-        { name: "CI/CD (GitHub Actions, AWS Pipelines) & Docker", level: 90, years: "5+ yrs" },
-        { name: "Angular / AngularJS & Shared NPM Libraries", level: 88, years: "4+ yrs" },
+        { name: "Node.js & GraphQL / REST APIs", years: "5+ yrs" },
+        { name: "AWS, GCP, Nginx, PM2 & New Relic", years: "5+ yrs" },
+        { name: "CI/CD (GitHub Actions, AWS Pipelines) & Docker", years: "5+ yrs" },
+        { name: "Angular / AngularJS & Shared NPM Libraries", years: "4+ yrs" },
       ],
     },
   ] as SkillGroup[],
@@ -332,72 +295,4 @@ export const PORTFOLIO_DATA = {
       tags: ["seo", "web vitals", "fid", "aws", "gcp", "github actions", "performance"],
     },
   ] as KnowledgeChunk[],
-
-  practicePillars: [
-    {
-      title: "Real-Time Streaming & Operational Speed",
-      body: "At Tata 1MG, I replaced laggy polling with Redis + Server-Sent Events (SSE) for instant warehouse alerts—cutting order breaches by 20% and powering 1-hour deliveries. In AI UIs, the same event-stream discipline keeps token rendering at locked 60fps.",
-    },
-    {
-      title: "AI Telemetry & Full-Stack Ownership",
-      body: "At Nayan Technologies (real-time road-event AI), I built both the Node.js SaaS API (1,000+ AI requests/day) and the real-time AI performance dashboards—driving a 20% lift in daily active users across client and internal teams.",
-    },
-    {
-      title: "Reusable UI Platforms & Low-Code Systems",
-      body: "Leading 4 frontend engineers at Tata 1MG, I packaged our Google Mapping Engine as a reusable NPM module and created a low-code/no-code Generic Form UI library—improving consistency and delivery velocity by 20%.",
-    },
-    {
-      title: "Technical SEO, Web Vitals & 5-Min CI/CD",
-      body: "Performance goes beyond React components: I raised Nayan's SEO score and traffic by 25%, lifted Web Vitals by 20% across AWS/GCP (Nginx, PM2, New Relic), cut FID by 25%, and automated deploys down to 5 minutes.",
-    },
-  ],
-
-  whenToBringMeIn: [
-    "Streaming AI, real-time dashboards, or SSE/WebSocket web apps where latency and UI responsiveness directly impact SLA or user trust.",
-    "Frontend platforms scaling across multiple squads that need reusable React libraries, mapping/canvas engines, or low-code form systems.",
-    "Teams seeking a hands-on SDE III / Senior AI Frontend lead who pairs React + Next.js + SEO mastery with AWS/GCP, Node.js, and CI/CD ownership.",
-  ],
-
-  resultsByArea: [
-    {
-      id: "streaming",
-      label: "Real-Time & AI UX",
-      records: [
-        { metric: "-20%", detail: "order SLA breaches via Redis + SSE real-time notification system", project: "Tata 1MG" },
-        { metric: "1-Hr SLA", detail: "warehouse service zones & live alerting powering 1-hour deliveries", project: "Tata 1MG" },
-        { metric: "+20% DAU", detail: "increase in daily users on real-time AI performance dashboards", project: "Nayan AI" },
-        { metric: "1,000+/day", detail: "AI data requests handled by self-built Node.js SaaS API", project: "Nayan AI" },
-      ],
-    },
-    {
-      id: "perf",
-      label: "SEO & Web Vitals",
-      records: [
-        { metric: "+25%", detail: "SEO score improvement & faster load times after React modernization", project: "Nayan AI" },
-        { metric: "+25%", detail: "website traffic growth following scratch-built React revamp", project: "Nayan AI" },
-        { metric: "+20%", detail: "Core Web Vitals improvement with Nginx, SSL, PM2 & New Relic", project: "Nayan AI" },
-        { metric: "-25% FID", detail: "reduction in First Input Delay via optimized JS event handling", project: "True Web Solutions" },
-      ],
-    },
-    {
-      id: "systems",
-      label: "Platforms & Leadership",
-      records: [
-        { metric: "4 Devs", detail: "frontend engineering team led across architecture, code reviews & 1:1s", project: "Tata 1MG" },
-        { metric: "+20%", detail: "cross-app UI consistency via low-code Generic Form UI library", project: "Tata 1MG" },
-        { metric: "NPM Pkg", detail: "reusable Google Mapping Engine built in React & deployed on AWS", project: "Tata 1MG" },
-        { metric: "5 min", detail: "deployment cycle achieved via GitHub Actions & custom AWS CI/CD", project: "Nayan AI & 1MG" },
-      ],
-    },
-    {
-      id: "craft",
-      label: "AI Lab & Career Arc",
-      records: [
-        { metric: "7+ yrs", detail: "production frontend & full-stack web engineering (Jan 2018–Present)", project: "Career Arc" },
-        { metric: "15 pages", detail: "responsive Flexbox/Grid web delivery within 2-week sprint", project: "True Web Solutions" },
-        { metric: "B.Tech CSE", detail: "Computer Science Engineering — Guru Gobind Singh Indraprastha Univ.", project: "Education" },
-        { metric: "<16 ms", detail: "60fps target demonstrated in interactive RAF Streaming Benchmark", project: "AI UX Lab" },
-      ],
-    },
-  ] as ResultArea[],
 };

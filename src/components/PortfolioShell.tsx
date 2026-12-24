@@ -6,10 +6,8 @@ import { MobileSectionNav, RailSectionNav } from "@/components/shell/SectionNav"
 import { RailActions } from "@/components/shell/RailActions";
 import { Hero } from "@/components/shell/Hero";
 import { CopilotSlot } from "@/components/shell/CopilotSlot";
-import { ResultsLedger } from "@/components/shell/ResultsLedger";
 import { ProjectsSection } from "@/components/shell/ProjectsSection";
 import { ContactSection } from "@/components/shell/ContactSection";
-import { BackToTopRing } from "@/components/shell/ScrollProgress";
 import { UtilityBar } from "@/components/shell/UtilityBar";
 import { CommandPalette } from "@/components/shell/CommandPalette";
 
@@ -78,54 +76,9 @@ export function PortfolioShell() {
               {/* 00 Overview / Hero */}
               <Hero />
 
-              <CopilotSlot />
+              <ProjectsSection />
 
-              {/* 03 What this looks like in practice */}
-              <section
-                id="practice"
-                className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
-              >
-                <div className="rv-kicker text-[var(--rv-accent)]">
-                  02 • ENGINEERING PHILOSOPHY
-                </div>
-                <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
-                  What this looks like in practice.
-                </h2>
-
-                <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  {PORTFOLIO_DATA.practicePillars.map((pillar) => (
-                    <div
-                      key={pillar.title}
-                      className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5"
-                    >
-                      <h3 className="rv-serif text-xl text-[var(--rv-ink)]">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--rv-muted)]">
-                        {pillar.body}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 rv-callout">
-                  <div className="rv-kicker text-[var(--rv-accent)]">
-                    When to bring me in
-                  </div>
-                  <ul className="mt-3 space-y-2 text-sm text-[var(--rv-ink)]">
-                    {PORTFOLIO_DATA.whenToBringMeIn.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <span className="font-mono text-[var(--rv-accent)] mt-0.5">
-                          —
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </section>
-
-              {/* 04 The Trajectory */}
+              {/* 03 The Trajectory */}
               <section
                 id="experience"
                 className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
@@ -186,6 +139,37 @@ export function PortfolioShell() {
 
                     <div className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
                       <div className="rv-kicker text-[var(--rv-accent)]">
+                        What I run in production
+                      </div>
+                      <div className="mt-3 grid gap-5 md:grid-cols-2">
+                        {PORTFOLIO_DATA.skillGroups.map((grp) => (
+                          <div key={grp.group}>
+                            <h3 className="rv-serif text-lg text-[var(--rv-ink)]">
+                              {grp.group}
+                            </h3>
+                            <p className="mt-0.5 text-xs text-[var(--rv-muted)]">
+                              {grp.focus}
+                            </p>
+                            <ul className="mt-3 space-y-1.5">
+                              {grp.skills.map((skill) => (
+                                <li
+                                  key={skill.name}
+                                  className="flex items-baseline justify-between gap-3 text-xs text-[var(--rv-ink)]"
+                                >
+                                  <span>{skill.name}</span>
+                                  <span className="font-mono text-[11px] text-[var(--rv-accent)] shrink-0">
+                                    {skill.years}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
+                      <div className="rv-kicker text-[var(--rv-accent)]">
                         Education
                       </div>
                       <h3 className="rv-serif mt-1.5 text-xl text-[var(--rv-ink)]">
@@ -199,56 +183,7 @@ export function PortfolioShell() {
                 </div>
               </section>
 
-              <ResultsLedger />
-
-              <ProjectsSection />
-
-              {/* 07 Core Stack */}
-              <section
-                id="stack"
-                className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
-              >
-                <div className="rv-kicker text-[var(--rv-accent)]">
-                  06 • TECHNICAL CAPABILITIES
-                </div>
-                <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
-                  What I run in production.
-                </h2>
-
-                <div className="mt-6 grid gap-5 md:grid-cols-2">
-                  {PORTFOLIO_DATA.skillGroups.map((grp) => (
-                    <div
-                      key={grp.group}
-                      className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5"
-                    >
-                      <h3 className="rv-serif text-xl text-[var(--rv-ink)]">
-                        {grp.group}
-                      </h3>
-                      <p className="mt-1 text-xs text-[var(--rv-muted)]">
-                        {grp.focus}
-                      </p>
-                      <div className="mt-4 space-y-3.5">
-                        {grp.skills.map((skill) => (
-                          <div key={skill.name}>
-                            <div className="flex items-center justify-between text-xs text-[var(--rv-ink)]">
-                              <span>{skill.name}</span>
-                              <span className="font-mono text-[11px] text-[var(--rv-accent)]">
-                                {skill.years}
-                              </span>
-                            </div>
-                            <div className="mt-1.5 h-2 w-full rounded-full bg-[var(--rv-rule)] overflow-hidden">
-                              <div
-                                className="h-full rounded-full bg-[var(--rv-accent)]"
-                                style={{ width: `${skill.level}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
+              <CopilotSlot />
 
               <ContactSection />
 
@@ -268,7 +203,6 @@ export function PortfolioShell() {
           </div>
         </div>
 
-        <BackToTopRing />
         <UtilityBar />
         <CommandPalette />
       </div>

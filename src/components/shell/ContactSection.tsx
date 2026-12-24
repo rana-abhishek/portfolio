@@ -88,7 +88,7 @@ export function ContactSection() {
       <div className="lg:col-span-5 space-y-5">
         <div>
           <div className="rv-kicker text-[var(--rv-emerald)]">
-            07 • GET IN TOUCH
+            05 • GET IN TOUCH
           </div>
           <h2 className="rv-serif mt-2 text-3xl sm:text-4xl text-[var(--rv-ink)]">
             Let&apos;s build something together.

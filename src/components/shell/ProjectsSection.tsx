@@ -24,7 +24,7 @@ export function ProjectsSection() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
           <div className="rv-kicker text-[var(--rv-accent)]">
-            05 • PRODUCTION CASE STUDIES
+            02 • PRODUCTION CASE STUDIES
           </div>
           <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
             What the arc produced.
