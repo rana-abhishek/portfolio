@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Abhishek Rana — Senior AI Frontend Engineer (SDE III)";
+export const alt = "Abhishek Rana — Senior AI Frontend Engineer at BlinkRx";
 export const size = {
   width: 1200,
   height: 630,
@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
             }}
           />
           <span style={{ fontSize: "24px", color: "#536176", letterSpacing: "0.06em" }}>
-            SDE III @ TATA 1MG • EX-NAYAN AI • 7+ YEARS EXPERIENCE
+            BLINKRX (BH) • EX-TATA 1MG • 7+ YEARS EXPERIENCE
           </span>
         </div>
 

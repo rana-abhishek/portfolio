@@ -108,7 +108,7 @@ export function PortfolioShell() {
                         {exp.role}
                       </h3>
                       <div className="text-xs text-[var(--rv-muted)] mt-0.5">
-                        {exp.company} • {exp.location}
+                        {[exp.company, exp.location].filter(Boolean).join(" • ")}
                       </div>
                       <p className="mt-3 text-sm text-[var(--rv-muted)] leading-relaxed">
                         {exp.summary}

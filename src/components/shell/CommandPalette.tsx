@@ -7,6 +7,7 @@ import { useShell } from "./ShellContext";
 
 const INSTANT_PROMPTS = [
   "Summarize Abhishek's 7+ years career trajectory",
+  "What does he lead at BlinkRx?",
   "Tell me about his SSE + Redis system at Tata 1MG",
   "What AI dashboards & APIs did he ship at Nayan?",
   "Show his React, Node.js, SEO & AWS/GCP stack",
