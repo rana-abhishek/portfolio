@@ -103,6 +103,10 @@ export default function ResumePage() {
           <p className="mt-2 text-lg">{identity.title}</p>
           <p className={`mt-1 text-sm ${muted}`}>{identity.location}</p>
           <p className="mt-3 text-sm">
+            <a href={`mailto:${identity.email}`} className="underline underline-offset-4">
+              {identity.email}
+            </a>
+            {" · "}
             <a href={identity.github} className="underline underline-offset-4">
               <span className="print:hidden">GitHub</span>
               <span className="hidden print:inline">{identity.github.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</span>
