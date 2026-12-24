@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import {
   initClarity,
@@ -7,10 +8,13 @@ import {
   isAnalyticsEnabled,
   trackEvent,
 } from "@/lib/analytics";
+import { observeSections } from "@/lib/section-observer";
 
 const INTERACTION_TRIGGER_EVENTS = ["pointerdown", "keydown", "scroll"] as const;
 
 export function AnalyticsProvider() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (!isAnalyticsEnabled()) {
       return;
@@ -29,14 +33,19 @@ export function AnalyticsProvider() {
           () => {
             void initPostHog();
           },
-          { timeout: 500 }
+          { timeout: 2000 }
         );
       } else {
         void initPostHog();
       }
     };
 
-    schedulePostHog();
+    const onWindowLoad = () => schedulePostHog();
+    if (document.readyState === "complete") {
+      onWindowLoad();
+    } else {
+      window.addEventListener("load", onWindowLoad, { once: true });
+    }
 
     const onFirstInteraction = () => {
       for (const eventName of INTERACTION_TRIGGER_EVENTS) {
@@ -46,27 +55,6 @@ export function AnalyticsProvider() {
       schedulePostHog();
     };
 
-    const seen = new Set<string>();
-    const observer =
-      typeof IntersectionObserver === "function"
-        ? new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                const id = entry.target.id;
-                if (entry.isIntersecting && id && !seen.has(id)) {
-                  seen.add(id);
-                  observer?.unobserve(entry.target);
-                  trackEvent("section_viewed", { section: id });
-                }
-              }
-            },
-            { threshold: 0.5 }
-          )
-        : null;
-    document.querySelectorAll("section[id]").forEach((el) => {
-      observer?.observe(el);
-    });
-
     for (const eventName of INTERACTION_TRIGGER_EVENTS) {
       window.addEventListener(eventName, onFirstInteraction, {
         once: true,
@@ -75,18 +63,27 @@ export function AnalyticsProvider() {
     }
 
     return () => {
+      window.removeEventListener("load", onWindowLoad);
       if (
         idleHandle !== undefined &&
         typeof window.cancelIdleCallback === "function"
       ) {
         window.cancelIdleCallback(idleHandle);
       }
-      observer?.disconnect();
       for (const eventName of INTERACTION_TRIGGER_EVENTS) {
         window.removeEventListener(eventName, onFirstInteraction);
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!isAnalyticsEnabled()) {
+      return;
+    }
+    return observeSections(document, (section) =>
+      trackEvent("section_viewed", { section })
+    );
+  }, [pathname]);
 
   return null;
 }
