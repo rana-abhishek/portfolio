@@ -479,7 +479,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
               placeholder={
                 mode === "jd-fit"
                   ? "Paste job description or required skills..."
-                  : "Ask about streaming performance, Generative UI, Next.js SEO, or 7-yr experience..."
+                  : "Ask about streaming performance, Generative UI, Next.js SEO, or 8+ years of experience..."
               }
               className="flex-1 rounded-lg border border-[var(--rv-rule)] bg-[var(--rv-surface)] px-4 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
             />
