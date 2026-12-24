@@ -12,7 +12,7 @@ export function Hero() {
       <NeuralCanvas />
       <div className="relative">
         <div className="inline-flex items-center gap-2 border border-[var(--rv-emerald)]/35 bg-[var(--rv-emerald-soft)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-emerald)]">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--rv-emerald)] motion-safe:animate-pulse" />
           {PORTFOLIO_DATA.identity.availability}
         </div>
 

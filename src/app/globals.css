@@ -137,6 +137,12 @@ body {
   animation: pulse-cursor 0.8s steps(2, start) infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .streaming-cursor::after {
+    animation: none;
+  }
+}
+
 @media print {
   body {
     background: #fff !important;

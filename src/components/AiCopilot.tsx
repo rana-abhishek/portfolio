@@ -304,7 +304,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
       <div className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] shadow-sm overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rv-rule)] bg-[var(--rv-surface-alt)] px-4 py-2.5 text-xs">
           <div className="flex items-center gap-2 font-mono text-[var(--rv-muted)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[var(--rv-emerald)] motion-safe:animate-pulse" />
             <span className="text-[var(--rv-accent)] font-medium">POST /api/chat</span>
             <span aria-hidden="true">•</span>
             <span>text/event-stream</span>
