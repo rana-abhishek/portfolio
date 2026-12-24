@@ -78,7 +78,7 @@ jobs:
       - name: Run Lighthouse (mobile, 5 runs)
         env:
           PAGE: ${{ matrix.path }}
-        run: npx -y @lhci/cli@0.18.0 collect --config=.github/lighthouserc.json --url="http://localhost:3000$PAGE"
+        run: npx -y @lhci/cli@0.15.1 collect --config=.github/lighthouserc.json --url="http://localhost:3000$PAGE"
 
       - name: Summarize medians
         env:
@@ -97,7 +97,7 @@ jobs:
 
       - name: Check limits
         continue-on-error: ${{ env.LH_BLOCKING != 'true' }}
-        run: npx -y @lhci/cli@0.18.0 assert --config=.github/lighthouserc.json
+        run: npx -y @lhci/cli@0.15.1 assert --config=.github/lighthouserc.json
 
   result:
     # The single check to mark as required once blocking is turned on.
