@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
 import { trackEvent } from "@/lib/analytics";
@@ -214,7 +215,7 @@ export function ContactSection() {
         </p>
 
         {contactResult ? (
-          <div className="rv-callout space-y-3">
+          <div data-clarity-mask="true" className="ph-no-capture rv-callout space-y-3">
             <div className="font-mono text-xs text-[var(--rv-emerald)]">
               <span aria-hidden="true">✓</span> {contactResult.confirmation}
             </div>
@@ -225,12 +226,16 @@ export function ContactSection() {
             </p>
             <div className="flex flex-wrap gap-2.5">
               {!contactResult.delivered && (
-                <a
-                  href={contactResult.mailtoUrl}
-                  className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition"
+                // A button, not a link: Clarity records the href of clicked links, and this one holds the visitor's note.
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.location.href = contactResult.mailtoUrl;
+                  }}
+                  className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition cursor-pointer"
                 >
                   Open in Email App ↗
-                </a>
+                </button>
               )}
               <button
                 type="button"
@@ -245,7 +250,7 @@ export function ContactSection() {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleContactSubmit} className="space-y-3">
+          <form onSubmit={handleContactSubmit} data-clarity-mask="true" className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="sr-only">
@@ -304,7 +309,10 @@ export function ContactSection() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <span className="font-mono text-[10px] text-[var(--rv-muted)]">
-                Typically replies within 24 hours
+                Typically replies within 24 hours •{" "}
+                <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
+                  Privacy
+                </Link>
               </span>
               <button
                 type="submit"

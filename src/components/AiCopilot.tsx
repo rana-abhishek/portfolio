@@ -322,7 +322,8 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
           aria-live="polite"
           aria-busy={isStreaming}
           aria-label="Conversation with AI copilot"
-          className="h-[430px] overflow-y-auto p-4 sm:p-6 space-y-5"
+          data-clarity-mask="true"
+          className="ph-no-capture h-[430px] overflow-y-auto p-4 sm:p-6 space-y-5"
         >
           {messages.map((msg) => (
             <div
@@ -463,6 +464,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
               e.preventDefault();
               sendPrompt(input);
             }}
+            data-clarity-mask="true"
             className="flex gap-2"
           >
             <label htmlFor="copilot-prompt" className="sr-only">
