@@ -37,7 +37,7 @@ export function RailActions() {
       <button
         type="button"
         onClick={() =>
-          triggerCopilotPrompt("Summarize Abhishek's 7+ years career trajectory")
+          triggerCopilotPrompt("Summarize Abhishek's 8+ years career trajectory")
         }
         className="w-full border border-[var(--rv-accent)]/35 bg-[var(--rv-wash)] px-3 py-2 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer"
       >

@@ -106,7 +106,7 @@ export function GenerativeCards({
               className="rounded-lg border border-[var(--rv-rule)] bg-[var(--rv-paper)] p-3.5 space-y-2.5"
             >
               <div className="rv-kicker text-[var(--rv-accent)]">
-                7-Year Career Progression
+                8+ Year Career Progression
               </div>
               {card.items.map((exp) => (
                 <div

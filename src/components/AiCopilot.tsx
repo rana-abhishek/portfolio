@@ -40,7 +40,7 @@ export interface AiCopilotHandle {
 }
 
 const STARTER_PROMPTS = [
-  "Summarize Abhishek's 7+ years career trajectory",
+  "Summarize Abhishek's 8+ years career trajectory",
   "What does he lead at BlinkRx?",
   "Tell me about his SSE + Redis system at Tata 1MG",
   "What AI dashboards & APIs did he ship at Nayan?",
