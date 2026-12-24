@@ -228,7 +228,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
     lower.includes("career") ||
     lower.includes("timeline") ||
     lower.includes("trajectory") ||
-    lower.includes("8") ||
+    /\b8\b/.test(lower) ||
     lower.includes("resume") ||
     lower.includes("lead")
   ) {

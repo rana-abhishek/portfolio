@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildLocalAiResponse } from "../ai-engine";
 
-describe("buildLocalAiResponse citations", () => {
+describe("buildLocalAiResponse", () => {
   it.each([
     ["role fit", "Check this job description: React lead"],
     ["streaming", "Tell me about his SSE + Redis system at Tata 1MG"],
@@ -14,6 +14,13 @@ describe("buildLocalAiResponse citations", () => {
     const cited = new Set([...answer.matchAll(/\[(\d+)\]/g)].map((m) => m[1]));
 
     expect([...cited].sort()).toEqual(citations.map((c) => c.id).sort());
+  });
+
+  it.each([
+    ["Does he know k8s?", "skills"],
+    ["8+ years?", "timeline"],
+  ])("answers %s with the %s card", (prompt, card) => {
+    expect(buildLocalAiResponse(prompt).cards[0].type).toBe(card);
   });
 
   it("does not treat unrelated uses of blink as a BlinkRx question", () => {
