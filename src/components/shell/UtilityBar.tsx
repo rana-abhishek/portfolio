@@ -1,6 +1,6 @@
 "use client";
 
-import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
 import { trackEvent } from "@/lib/analytics";
 import { RAIL_NAV } from "./nav";
 import { useShell } from "./ShellContext";

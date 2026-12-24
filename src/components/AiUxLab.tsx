@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
 import { trackEvent } from "@/lib/analytics";
 
 const BENCHMARK_SAMPLE = `Streaming LLM responses at 120+ tokens/sec requires decoupling network ingestion from React reconciliation. By coalescing SSE chunks inside a mutable ring buffer and flushing on requestAnimationFrame cadence, completed markdown AST blocks stay memoized while only the trailing paragraph updates—preserving locked 60fps scrolling and sub-16ms frame budgets.`;

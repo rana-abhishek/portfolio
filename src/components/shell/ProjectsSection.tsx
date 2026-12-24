@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PORTFOLIO_DATA } from "@/data/portfolio";
+import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
 import { trackEvent } from "@/lib/analytics";
 import { useShell } from "./ShellContext";
 
