@@ -1,6 +1,6 @@
 /**
  * Client-safe slice of the portfolio data (identity, projects, knowledge chunks) for Abhishek Rana.
- * Sourced from Abhishek Rana's resume (Tata 1MG, Nayan Technologies, True Web Solutions, GGSIPU).
+ * Sourced from Abhishek Rana's resume (BlinkRx, Tata 1MG, Nayan Technologies, True Web Solutions, GGSIPU).
  */
 
 export interface ProjectCaseStudy {
@@ -29,21 +29,21 @@ export const CLIENT_PORTFOLIO_DATA = {
   identity: {
     name: "Abhishek Rana",
     monogram: "AR",
-    title: "Senior AI Frontend Engineer (SDE III)",
+    title: "Senior AI Frontend Engineer",
     yearsExperience: 7,
     location: "Gurugram / Delhi, India",
-    availability: "SDE III @ Tata 1MG • Open to Building Together, Roles & Coffee Chats",
+    availability: "Senior Software Engineer @ BlinkRx (BH) • Open to Building Together, Roles & Coffee Chats",
     email: "abhishek971996@gmail.com",
     phone: "+91 8130186161",
     github: "https://github.com/rana-abhishek",
-    linkedin: "https://www.linkedin.com/in/abhishek-rana/",
+    linkedin: "https://www.linkedin.com/in/09-07-1996-abhishek-rana/",
     website: "https://abhishekrana.dev",
     education: {
       degree: "B.Tech in Computer Science Engineering",
       institution: "Guru Gobind Singh Indraprastha University",
       location: "Delhi, India",
     },
-    resumeNote: "Grounded in Abhishek Rana's Resume (Tata 1MG • Nayan AI • True Web Solutions)",
+    resumeNote: "Grounded in Abhishek Rana's Resume (BlinkRx • Tata 1MG • Nayan AI • True Web Solutions)",
   },
 
   projects: [
@@ -52,7 +52,7 @@ export const CLIENT_PORTFOLIO_DATA = {
       title: "Real-Time Order & Warehouse Alerting (SSE + Redis)",
       category: "Real-Time SSE & Geo",
       role: "Software Development Engineer III — Tata 1MG",
-      timeframe: "2022 – Present",
+      timeframe: "2022 – 2024",
       tagline:
         "Low-latency Server-Sent Events (SSE) & Redis notification architecture powering 1-hour healthcare deliveries.",
       problem:
@@ -77,7 +77,7 @@ export const CLIENT_PORTFOLIO_DATA = {
       title: "Google Mapping Engine & Warehouse Service Zones",
       category: "Real-Time SSE & Geo",
       role: "SDE III (Lead of 4 Frontend Engineers) — Tata 1MG",
-      timeframe: "2022 – Present",
+      timeframe: "2022 – 2024",
       tagline:
         "Interactive polygon & geo-fencing engine published as a reusable NPM package to define warehouse 1-hour delivery zones.",
       problem:
@@ -127,7 +127,7 @@ export const CLIENT_PORTFOLIO_DATA = {
       title: "Low-Code Generic Form Library & React SEO Revamp",
       category: "Design Systems & Infra",
       role: "SDE III (Tata 1MG) & SDE Web (Nayan Technologies)",
-      timeframe: "2019 – Present",
+      timeframe: "2019 – 2024",
       tagline:
         "Schema-driven low-code/no-code UI form library (+20% consistency) paired with modern React SEO rewrites (+25% SEO & traffic).",
       problem:
@@ -181,6 +181,14 @@ export const CLIENT_PORTFOLIO_DATA = {
       content:
         "Abhishek boosted Nayan's SEO score by 25% and traffic by 25% via a React revamp, improved Web Vitals by 20% (Nginx, SSL, New Relic, PM2 on AWS/GCP), cut deploys to 5 min via GitHub Actions, and reduced FID by 25% at True Web Solutions.",
       tags: ["seo", "web vitals", "fid", "aws", "gcp", "github actions", "performance"],
+    },
+    {
+      id: "chunk-5",
+      source: "BlinkRx (BH): Core Web & Internal Dashboards",
+      section: "Current Role",
+      content:
+        "Since June 2024, Abhishek has been a Senior Software Engineer at BlinkRx (Blink Health) and technical lead on the core web team, leading the client-facing websites blinkrx.com and blinkhealth.com and the internal dashboards that support them. Stack: Next.js, React, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD.",
+      tags: ["blinkrx", "blink health", "core web", "leadership", "dashboards", "current role"],
     },
   ] as KnowledgeChunk[],
 };

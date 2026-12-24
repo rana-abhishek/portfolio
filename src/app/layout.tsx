@@ -34,15 +34,17 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Abhishek Rana | Senior AI Frontend Engineer • SDE III",
+    default: "Abhishek Rana | Senior AI Frontend Engineer • BlinkRx",
     template: "%s | Abhishek Rana",
   },
   description:
-    "Abhishek Rana — Senior AI Frontend Engineer (SDE III at Tata 1MG). 7+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
+    "Abhishek Rana — Senior AI Frontend Engineer (Senior Software Engineer at BlinkRx). 7+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
   keywords: [
     "Abhishek Rana",
     "AI Frontend Engineer",
     "Senior Software Engineer",
+    "BlinkRx",
+    "Blink Health",
     "Tata 1MG",
     "Nayan Technologies",
     "React",
@@ -58,15 +60,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Abhishek Rana — The AI Frontend Review",
-    title: "Abhishek Rana | Senior AI Frontend Engineer • SDE III",
+    title: "Abhishek Rana | Senior AI Frontend Engineer • BlinkRx",
     description:
       "7+ years shipping React, real-time SSE + Redis alerting, AI monitoring dashboards, and high-SEO web applications.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abhishek Rana | Senior AI Frontend Engineer • SDE III",
+    title: "Abhishek Rana | Senior AI Frontend Engineer • BlinkRx",
     description:
-      "SDE III @ Tata 1MG • Ex-Nayan AI • 7+ years crafting high-performance React, Next.js & real-time AI interfaces.",
+      "Senior Software Engineer @ BlinkRx (BH) • Ex-Tata 1MG • 7+ years crafting high-performance React, Next.js & real-time AI interfaces.",
   },
   robots: {
     index: true,

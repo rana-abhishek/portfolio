@@ -293,8 +293,8 @@ Repository rules and specialist agent lanes are documented in [`AGENTS.md`](AGEN
 
 ### Author & Contact
 
-- **Name:** Abhishek Rana — Senior AI Frontend Engineer (SDE III), Gurugram / Delhi, India
+- **Name:** Abhishek Rana — Senior AI Frontend Engineer, Senior Software Engineer at BlinkRx (BH), Gurugram / Delhi, India
 - **Website:** [https://abhishekrana.dev](https://abhishekrana.dev)
 - **GitHub:** [https://github.com/rana-abhishek](https://github.com/rana-abhishek)
-- **LinkedIn:** [https://www.linkedin.com/in/abhishek-rana/](https://www.linkedin.com/in/abhishek-rana/)
+- **LinkedIn:** [https://www.linkedin.com/in/09-07-1996-abhishek-rana/](https://www.linkedin.com/in/09-07-1996-abhishek-rana/)
 - **Email:** [abhishek971996@gmail.com](mailto:abhishek971996@gmail.com)

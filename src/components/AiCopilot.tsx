@@ -41,6 +41,7 @@ export interface AiCopilotHandle {
 
 const STARTER_PROMPTS = [
   "Summarize Abhishek's 7+ years career trajectory",
+  "What does he lead at BlinkRx?",
   "Tell me about his SSE + Redis system at Tata 1MG",
   "What AI dashboards & APIs did he ship at Nayan?",
   "Show his React, Node.js, SEO & AWS/GCP stack",
@@ -59,7 +60,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
       id: "welcome",
       role: "assistant",
       content:
-        "I am **Abhishek's AI Portfolio Copilot**, grounded directly in his resume (**SDE III @ Tata 1MG**, **Ex-Nayan Technologies AI**, **True Web Solutions**) and served over `/api/chat` via SSE.\n\nAsk about his **Redis + SSE 1-hour delivery alerting**, **real-time AI dashboards (+20% DAU)**, **+25% SEO revamp**, or switch to **JD Role-Fit Analyzer**.",
+        "I am **Abhishek's AI Portfolio Copilot**, grounded directly in his resume (**Senior Software Engineer @ BlinkRx (BH)**, **Ex-Tata 1MG**, **Ex-Nayan Technologies AI**, **True Web Solutions**) and served over `/api/chat` via SSE.\n\nAsk about his **Redis + SSE 1-hour delivery alerting**, **real-time AI dashboards (+20% DAU)**, **+25% SEO revamp**, or switch to **JD Role-Fit Analyzer**.",
       metrics: { mode: "local-rag" },
     },
   ]);
@@ -443,7 +444,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
             </div>
           ) : (
             <div className="flex flex-wrap gap-2">
-              {suggestions.slice(0, 4).map((s) => (
+              {suggestions.slice(0, 5).map((s) => (
                 <button
                   key={s}
                   type="button"

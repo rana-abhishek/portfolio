@@ -83,6 +83,16 @@ describe("POST /api/chat", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it("answers BlinkRx questions with the current role, even when they mention dashboards", async () => {
+    const response = await POST(
+      createJsonRequest({ prompt: "Which internal dashboards does he run at BlinkRx?" })
+    );
+    const events = parseSseFrames(await response.text());
+
+    expect(JSON.stringify(events.filter((e) => e.event === "citations"))).toContain("BlinkRx (BH)");
+    expect(JSON.stringify(events.filter((e) => e.event === "ui_card"))).toContain("exp-blinkrx");
+  });
+
   it("streams a grounded local-rag SSE response when LLM keys are absent", async () => {
     const response = await POST(
       createJsonRequest({ prompt: "Tell me about Abhishek's SSE and Redis work at Tata 1MG" })
