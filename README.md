@@ -21,10 +21,10 @@ An editorial, interactive AI frontend portfolio and technical review built with 
 
 | What | Hosted on | Link |
 | --- | --- | --- |
-| Portfolio site | Vercel (production) | [portfolio-wine-three-qtu3157pw5.vercel.app](https://portfolio-wine-three-qtu3157pw5.vercel.app) |
+| Portfolio site | Vercel (production) | [abhishekrana.dev](https://abhishekrana.dev) |
 | Previews | Vercel, one URL per pull request | Linked from each [pull request](https://github.com/rana-abhishek/portfolio/pulls) |
 | Source code and CI | GitHub and GitHub Actions | [Repository](https://github.com/rana-abhishek/portfolio) · [Actions](https://github.com/rana-abhishek/portfolio/actions) · [CI/CD workflow](.github/workflows/ci-cd.yml) |
-| Paperclip (manages the AI agents that work on this project) | AWS EC2, Mumbai (ap-south-1) | [abhishek-paperclip.duckdns.org](https://abhishek-paperclip.duckdns.org) — sign-in required, normally online 9 AM to 9 PM IST |
+| Paperclip (manages the AI agents that work on this project) | AWS EC2, Mumbai (ap-south-1) | [paperclip.abhishekrana.dev](https://paperclip.abhishekrana.dev) — sign-in required, normally online 9 AM to 9 PM IST |
 | Design | Figma | [Portfolio - Current Site and Flows](https://www.figma.com/design/Hj3z7f2DshktZMn2mnMzvR/Portfolio---Current-Site-and-Flows?node-id=0-1) — may ask for sign-in |
 | Local development | Your machine | [http://localhost:3000](http://localhost:3000) |
 
