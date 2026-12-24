@@ -35,12 +35,12 @@ export const PORTFOLIO_DATA = {
   ...CLIENT_PORTFOLIO_DATA,
 
   hero: {
-    badge: "7+ Yrs Frontend • Ex-Tata 1MG • Ex-Nayan AI",
+    badge: "8+ Yrs Frontend • Ex-Tata 1MG • Ex-Nayan AI",
     headline: "Senior AI Frontend Engineer shipping real-time, high-scale web products.",
     subheadline:
-      "7+ years building production React, Next.js, Angular, and Node.js applications. Technical lead for blinkrx.com and blinkhealth.com at BlinkRx (BH); previously led frontend at Tata 1MG and built AI performance dashboards at Nayan Technologies.",
+      "8+ years building production React, Next.js, Angular, and Node.js applications. Technical lead for blinkrx.com and blinkhealth.com at BlinkRx (BH); previously led frontend at Tata 1MG and built AI performance dashboards at Nayan Technologies.",
     metrics: [
-      { label: "Experience", value: "7+ yrs", detail: "2018–Present • Now leading core web apps at BlinkRx (BH)" },
+      { label: "Experience", value: "8+ yrs", detail: "2018–Present • Now leading core web apps at BlinkRx (BH)" },
       { label: "Order Breaches", value: "-20%", detail: "Redis + SSE real-time notifications @ Tata 1MG" },
       { label: "SEO & Traffic", value: "+25%", detail: "React rewrite & Web Vitals (+20%) at Nayan AI" },
       { label: "UI Velocity", value: "+20%", detail: "Low-code Generic Form UI library @ Tata 1MG" },
@@ -120,7 +120,7 @@ export const PORTFOLIO_DATA = {
       focus: "Production UI architecture, streaming, and web performance",
       skills: [
         { name: "React, Redux & Redux Toolkit", years: "6+ yrs" },
-        { name: "JavaScript (ES6+), HTML5 & CSS3 (Flex/Grid)", years: "7+ yrs" },
+        { name: "JavaScript (ES6+), HTML5 & CSS3 (Flex/Grid)", years: "8+ yrs" },
         { name: "Real-Time SSE, Redis & AI Dashboards", years: "5+ yrs" },
         { name: "Next.js App Router, Technical SEO & Web Vitals", years: "5+ yrs" },
       ],

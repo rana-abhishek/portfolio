@@ -30,7 +30,7 @@ export const CLIENT_PORTFOLIO_DATA = {
     name: "Abhishek Rana",
     monogram: "AR",
     title: "Senior AI Frontend Engineer",
-    yearsExperience: 7,
+    yearsExperience: 8,
     location: "Gurugram / Delhi, India",
     availability: "Senior Software Engineer @ BlinkRx (BH) • Open to Building Together, Roles & Coffee Chats",
     email: "abhishek971996@gmail.com",

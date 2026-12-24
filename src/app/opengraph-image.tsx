@@ -33,7 +33,7 @@ export default function OpenGraphImage() {
             }}
           />
           <span style={{ fontSize: "24px", color: "#536176", letterSpacing: "0.06em" }}>
-            BLINKRX (BH) • EX-TATA 1MG • 7+ YEARS EXPERIENCE
+            BLINKRX (BH) • EX-TATA 1MG • 8+ YEARS EXPERIENCE
           </span>
         </div>
 

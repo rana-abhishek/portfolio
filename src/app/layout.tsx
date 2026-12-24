@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Abhishek Rana",
   },
   description:
-    "Abhishek Rana — Senior AI Frontend Engineer (Senior Software Engineer at BlinkRx). 7+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
+    "Abhishek Rana — Senior AI Frontend Engineer (Senior Software Engineer at BlinkRx). 8+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
   keywords: [
     "Abhishek Rana",
     "AI Frontend Engineer",
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
     siteName: "Abhishek Rana — The AI Frontend Review",
     title: "Abhishek Rana | Senior AI Frontend Engineer • BlinkRx",
     description:
-      "7+ years shipping React, real-time SSE + Redis alerting, AI monitoring dashboards, and high-SEO web applications.",
+      "8+ years shipping React, real-time SSE + Redis alerting, AI monitoring dashboards, and high-SEO web applications.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Abhishek Rana | Senior AI Frontend Engineer • BlinkRx",
     description:
-      "Senior Software Engineer @ BlinkRx (BH) • Ex-Tata 1MG • 7+ years crafting high-performance React, Next.js & real-time AI interfaces.",
+      "Senior Software Engineer @ BlinkRx (BH) • Ex-Tata 1MG • 8+ years crafting high-performance React, Next.js & real-time AI interfaces.",
   },
   robots: {
     index: true,

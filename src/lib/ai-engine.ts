@@ -123,7 +123,7 @@ function analyzeJobDescription(jdText: string): AiStreamPayload {
     suggestions: [
       "Tell me about Abhishek's SSE + Redis system at Tata 1MG",
       "What AI work did he ship at Nayan Technologies?",
-      "Summarize his 7+ years career trajectory",
+      "Summarize his 8+ years career trajectory",
     ],
   };
 }
@@ -179,7 +179,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
       suggestions: [
         "What AI systems did Abhishek build at Nayan Technologies?",
         "How did he improve SEO and Web Vitals?",
-        "Summarize his 7+ years career trajectory",
+        "Summarize his 8+ years career trajectory",
       ],
     };
   }
@@ -228,7 +228,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
     lower.includes("career") ||
     lower.includes("timeline") ||
     lower.includes("trajectory") ||
-    lower.includes("7") ||
+    /\b8\b/.test(lower) ||
     lower.includes("resume") ||
     lower.includes("lead")
   ) {
@@ -242,7 +242,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
           summary: "Loaded BlinkRx, Tata 1MG, Nayan Technologies & True Web Solutions",
         },
       ],
-      answer: `Abhishek has **7+ years** of progressive frontend & full-stack experience (since Jan 2018) with a B.Tech in CSE from **GGSIPU, Delhi**:\n\n- **BlinkRx (BH) (06/2024 – Present, Senior Software Engineer):** Technical lead on the core web team for **blinkrx.com**, **blinkhealth.com** and the internal dashboards that support them, using Next.js, React, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD [5].\n- **Tata 1MG (03/2022 – 06/2024, SDE III):** Led **4 frontend developers**, shipping the Google Mapping Engine (NPM package), Redis + SSE notifications (**-20% order breaches**), custom AWS CI/CD, and a low-code Generic Form library (**+20% consistency**) [1][2].\n- **Nayan Technologies (12/2018 – 03/2022, SDE Web):** Built real-time AI road-event dashboards (**+20% daily users**), Node.js SaaS API (**1,000+ req/day**), React SEO revamp (**+25% SEO & traffic**), and AWS/GCP ops (**+20% Web Vitals**, 5-min CI/CD) [3][4].\n- **True Web Solutions (01/2018 – 12/2018):** Delivered responsive ERP/CRM UIs and cut **First Input Delay (FID) by 25%** [4].`,
+      answer: `Abhishek has **8+ years** of progressive frontend & full-stack experience (since Jan 2018) with a B.Tech in CSE from **GGSIPU, Delhi**:\n\n- **BlinkRx (BH) (06/2024 – Present, Senior Software Engineer):** Technical lead on the core web team for **blinkrx.com**, **blinkhealth.com** and the internal dashboards that support them, using Next.js, React, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD [5].\n- **Tata 1MG (03/2022 – 06/2024, SDE III):** Led **4 frontend developers**, shipping the Google Mapping Engine (NPM package), Redis + SSE notifications (**-20% order breaches**), custom AWS CI/CD, and a low-code Generic Form library (**+20% consistency**) [1][2].\n- **Nayan Technologies (12/2018 – 03/2022, SDE Web):** Built real-time AI road-event dashboards (**+20% daily users**), Node.js SaaS API (**1,000+ req/day**), React SEO revamp (**+25% SEO & traffic**), and AWS/GCP ops (**+20% Web Vitals**, 5-min CI/CD) [3][4].\n- **True Web Solutions (01/2018 – 12/2018):** Delivered responsive ERP/CRM UIs and cut **First Input Delay (FID) by 25%** [4].`,
       citations: [1, 2, 3, 4, 5].map(cite),
       cards: [{ type: "timeline", items: PORTFOLIO_DATA.experience }],
       suggestions: [
@@ -283,7 +283,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
       cards: [{ type: "skills", groups: PORTFOLIO_DATA.skillGroups }],
       suggestions: [
         "Show flagship systems from Tata 1MG & Nayan AI",
-        "Summarize his 7+ years trajectory",
+        "Summarize his 8+ years trajectory",
         "Paste a JD in Role-Fit Analyzer",
       ],
     };
@@ -300,11 +300,11 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
         summary: "Synthesized profile across BlinkRx, Tata 1MG, Nayan AI & True Web",
       },
     ],
-    answer: `**${PORTFOLIO_DATA.identity.name}** is a **${PORTFOLIO_DATA.identity.title}** with **7+ years** of production web & AI platform experience (currently **Senior Software Engineer at BlinkRx (BH)** leading blinkrx.com and blinkhealth.com, previously **SDE III at Tata 1MG** and at **Nayan Technologies** building real-time AI dashboards) [1][3][5].\n\nNotable outcomes include **-20% order breaches** (Redis + SSE), **+20% daily users** on AI monitoring dashboards, **+25% SEO & traffic**, and **+20% UI consistency** via a low-code Generic Form library [1][2][3][4].`,
+    answer: `**${PORTFOLIO_DATA.identity.name}** is a **${PORTFOLIO_DATA.identity.title}** with **8+ years** of production web & AI platform experience (currently **Senior Software Engineer at BlinkRx (BH)** leading blinkrx.com and blinkhealth.com, previously **SDE III at Tata 1MG** and at **Nayan Technologies** building real-time AI dashboards) [1][3][5].\n\nNotable outcomes include **-20% order breaches** (Redis + SSE), **+20% daily users** on AI monitoring dashboards, **+25% SEO & traffic**, and **+20% UI consistency** via a low-code Generic Form library [1][2][3][4].`,
     citations: [1, 2, 3, 4, 5].map(cite),
     cards: [{ type: "projects", items: [PORTFOLIO_DATA.projects[0], PORTFOLIO_DATA.projects[2]] }],
     suggestions: [
-      "Summarize Abhishek's 7+ years career trajectory",
+      "Summarize Abhishek's 8+ years career trajectory",
       "Tell me about his SSE + Redis system at Tata 1MG",
       "Show his AI Frontend, SEO & Cloud skill matrix",
     ],
