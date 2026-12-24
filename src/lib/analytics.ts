@@ -74,12 +74,13 @@ export function initPostHog(): Promise<void> {
   }
 
   const host =
-    process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "https://us.i.posthog.com";
+    process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim() || "/ingest";
 
   posthogInitPromise = import("posthog-js")
     .then(({ default: posthog }) => {
       posthog.init(key, {
         api_host: host,
+        ui_host: "https://us.posthog.com",
         person_profiles: "identified_only",
         capture_pageview: true,
         capture_pageleave: true,

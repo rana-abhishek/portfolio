@@ -234,7 +234,7 @@ Matches all 13 variables documented in [`.env.example`](.env.example):
 | `CONTACT_FROM_EMAIL` | Server | `"Portfolio Contact <onboarding@resend.dev>"` | Sender address used by Resend. |
 | `CONTACT_WEBHOOK_URL` | Server | Unset (non-fatal) | Optional Slack / Discord / Zapier / Formspree webhook URL for contact notes. |
 | `NEXT_PUBLIC_POSTHOG_KEY` | Client / Public | Also accepts `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN` alias | PostHog project key for analytics and exception capture. |
-| `NEXT_PUBLIC_POSTHOG_HOST` | Client / Public | `https://us.i.posthog.com` | Optional PostHog ingest host override. |
+| `NEXT_PUBLIC_POSTHOG_HOST` | Client / Public | `/ingest` (first-party proxy to PostHog) | Optional PostHog ingest host override. |
 | `NEXT_PUBLIC_CLARITY_ID` | Client / Public | Unset unless configured | Microsoft Clarity project ID for heatmaps and session recordings. |
 | `NEXT_PUBLIC_ANALYTICS_ENABLED` | Client / Public | Production-only (`NODE_ENV === "production"`, or `NEXT_PUBLIC_VERCEL_ENV === "production"` when set) | Set to `"true"` to enable analytics outside Production (e.g., localhost/preview). |
 

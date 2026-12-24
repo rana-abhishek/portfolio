@@ -1,19 +1,26 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { initClarity, initPostHog, isAnalyticsEnabled } from "@/lib/analytics";
+import {
+  initClarity,
+  initPostHog,
+  isAnalyticsEnabled,
+  trackEvent,
+} from "@/lib/analytics";
+import { observeSections } from "@/lib/section-observer";
 
 const INTERACTION_TRIGGER_EVENTS = ["pointerdown", "keydown", "scroll"] as const;
-const POSTHOG_POST_LOAD_DELAY_MS = 1500;
 
 export function AnalyticsProvider() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (!isAnalyticsEnabled()) {
       return;
     }
 
     let idleHandle: number | undefined;
-    let delayHandle: ReturnType<typeof setTimeout> | undefined;
     let posthogScheduled = false;
 
     const schedulePostHog = () => {
@@ -33,10 +40,7 @@ export function AnalyticsProvider() {
       }
     };
 
-    const onWindowLoad = () => {
-      delayHandle = setTimeout(schedulePostHog, POSTHOG_POST_LOAD_DELAY_MS);
-    };
-
+    const onWindowLoad = () => schedulePostHog();
     if (document.readyState === "complete") {
       onWindowLoad();
     } else {
@@ -46,10 +50,6 @@ export function AnalyticsProvider() {
     const onFirstInteraction = () => {
       for (const eventName of INTERACTION_TRIGGER_EVENTS) {
         window.removeEventListener(eventName, onFirstInteraction);
-      }
-      if (delayHandle !== undefined) {
-        clearTimeout(delayHandle);
-        delayHandle = undefined;
       }
       void initClarity();
       schedulePostHog();
@@ -70,14 +70,20 @@ export function AnalyticsProvider() {
       ) {
         window.cancelIdleCallback(idleHandle);
       }
-      if (delayHandle !== undefined) {
-        clearTimeout(delayHandle);
-      }
       for (const eventName of INTERACTION_TRIGGER_EVENTS) {
         window.removeEventListener(eventName, onFirstInteraction);
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!isAnalyticsEnabled()) {
+      return;
+    }
+    return observeSections(document, (section) =>
+      trackEvent("section_viewed", { section })
+    );
+  }, [pathname]);
 
   return null;
 }
