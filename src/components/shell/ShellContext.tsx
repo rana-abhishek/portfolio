@@ -13,9 +13,8 @@ import {
 } from "react";
 import type { AiCopilotHandle } from "@/components/AiCopilot";
 import { trackEvent } from "@/lib/analytics";
+import { readDocumentTheme, readStoredTheme, writeStoredTheme, type Theme } from "@/lib/theme";
 import { RAIL_NAV } from "./nav";
-
-type Theme = "paper" | "dark";
 
 interface ShellContextValue {
   theme: Theme;
@@ -52,8 +51,10 @@ export function ShellProvider({ children }: { children: ReactNode }) {
   const cmdOpenRef = useRef(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-  }, [theme]);
+    // Sync from storage (or what the init script applied) after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTheme(readStoredTheme() ?? readDocumentTheme());
+  }, []);
 
   useEffect(() => {
     cmdOpenRef.current = cmdOpen;
@@ -104,6 +105,8 @@ export function ShellProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const next = theme === "paper" ? "dark" : "paper";
+    document.documentElement.setAttribute("data-theme", next);
+    writeStoredTheme(next);
     setTheme(next);
     trackEvent("theme_toggled", { theme: next });
   }, [theme]);
