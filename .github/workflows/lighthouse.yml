@@ -1,0 +1,115 @@
+name: Lighthouse
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Report-only while "false": limits are reported but never fail the check.
+  LH_BLOCKING: "false"
+  # Keeps PostHog and Clarity off so CI visits do not reach real analytics.
+  NEXT_PUBLIC_VERCEL_ENV: preview
+
+jobs:
+  pages:
+    name: List pages
+    runs-on: ubuntu-latest
+    outputs:
+      paths: ${{ steps.list.outputs.paths }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      - name: Skip docs-only changes
+        id: changes
+        run: |
+          files=$(git diff --name-only HEAD^1 HEAD)
+          if echo "$files" | grep -qvE '\.md$|^\.agents/|^docs/'; then
+            echo "site=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.changes.outputs.site == 'true'
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+
+      - name: Read pages from the sitemap
+        id: list
+        if: steps.changes.outputs.site == 'true'
+        run: |
+          npm ci
+          npm run build
+          npm start &
+          curl -sf --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/sitemap.xml -o sitemap.xml
+          paths=$(grep -oP '<loc>\K[^<]+' sitemap.xml | sed -E 's#^https?://[^/]+##; s#^$#/#' | jq -Rnc '[inputs]')
+          test "$paths" != "[]"
+          echo "paths=$paths" >> "$GITHUB_OUTPUT"
+
+  audit:
+    name: Audit ${{ matrix.path }}
+    needs: pages
+    if: needs.pages.outputs.paths != ''
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        path: ${{ fromJSON(needs.pages.outputs.paths) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Run Lighthouse (mobile, 5 runs)
+        env:
+          PAGE: ${{ matrix.path }}
+        run: npx -y @lhci/cli@0.15.1 collect --config=.github/lighthouserc.json --url="http://localhost:3000$PAGE"
+
+      - name: Summarize medians
+        env:
+          PAGE: ${{ matrix.path }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const runs = fs.readdirSync(".lighthouseci").filter((f) => /^lhr-.*\.json$/.test(f))
+              .map((f) => JSON.parse(fs.readFileSync(".lighthouseci/" + f)));
+            const median = (get) => runs.map(get).sort((a, b) => a - b)[Math.floor(runs.length / 2)];
+            const score = (id) => Math.round(median((r) => r.categories[id].score) * 100);
+            const audit = (id) => median((r) => r.audits[id].numericValue);
+            console.log(`### ${process.env.PAGE}\n\n| Performance | LCP | CLS | TBT | Accessibility | Best practices | SEO |\n|---|---|---|---|---|---|---|`);
+            console.log(`| ${score("performance")} | ${(audit("largest-contentful-paint") / 1000).toFixed(2)} s | ${audit("cumulative-layout-shift").toFixed(3)} | ${Math.round(audit("total-blocking-time"))} ms | ${score("accessibility")} | ${score("best-practices")} | ${score("seo")} |`);
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check limits
+        continue-on-error: ${{ env.LH_BLOCKING != 'true' }}
+        run: npx -y @lhci/cli@0.15.1 assert --config=.github/lighthouserc.json
+
+  result:
+    # The single check to mark as required once blocking is turned on.
+    name: Lighthouse
+    needs: [pages, audit]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if any page failed
+        env:
+          PAGES: ${{ needs.pages.result }}
+          AUDIT: ${{ needs.audit.result }}
+        run: |
+          echo "pages=$PAGES audit=$AUDIT"
+          [ "$PAGES" = success ] && { [ "$AUDIT" = success ] || [ "$AUDIT" = skipped ]; }
