@@ -43,3 +43,6 @@ next-env.d.ts
 
 # paperclip
 .paperclip/
+
+# lighthouse ci
+.lighthouseci/
