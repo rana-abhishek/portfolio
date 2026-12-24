@@ -141,24 +141,19 @@ export function GenerativeCards({
                   <div className="text-xs font-semibold text-[var(--rv-ink)]">
                     {grp.group}
                   </div>
-                  <div className="mt-2.5 space-y-2">
+                  <ul className="mt-2.5 space-y-1.5">
                     {grp.skills.map((s) => (
-                      <div key={s.name}>
-                        <div className="flex justify-between text-[11px] text-[var(--rv-muted)]">
-                          <span>{s.name}</span>
-                          <span className="font-mono text-[var(--rv-accent)]">
-                            {s.years}
-                          </span>
-                        </div>
-                        <div className="mt-1 h-1.5 w-full rounded-full bg-[var(--rv-rule)] overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[var(--rv-accent)]"
-                            style={{ width: `${s.level}%` }}
-                          />
-                        </div>
-                      </div>
+                      <li
+                        key={s.name}
+                        className="flex justify-between gap-3 text-[11px] text-[var(--rv-muted)]"
+                      >
+                        <span>{s.name}</span>
+                        <span className="font-mono text-[var(--rv-accent)] shrink-0">
+                          {s.years}
+                        </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>

@@ -1,13 +1,8 @@
-"use client";
-
-import { useState } from "react";
-import { PORTFOLIO_DATA, type AudienceLens } from "@/data/portfolio";
+import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { NeuralCanvas } from "@/components/NeuralCanvas";
-import { trackEvent } from "@/lib/analytics";
 
 export function Hero() {
-  const [lens, setLens] = useState<AudienceLens>("recruiter");
-  const activeLens = PORTFOLIO_DATA.lenses[lens];
+  const { hero } = PORTFOLIO_DATA;
 
   return (
     <section
@@ -16,71 +11,50 @@ export function Hero() {
     >
       <NeuralCanvas />
       <div className="relative">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-2 border border-[var(--rv-emerald)]/35 bg-[var(--rv-emerald-soft)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-emerald)]">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
-            {PORTFOLIO_DATA.identity.availability}
-          </div>
-
-          <div className="rv-no-print inline-flex flex-wrap items-center gap-1 border border-[var(--rv-rule)] bg-[var(--rv-wash)] p-1">
-            <span className="px-2 font-mono text-[10px] uppercase text-[var(--rv-muted)]">
-              Lens:
-            </span>
-            {(["recruiter", "architect", "founder"] as AudienceLens[]).map(
-              (key) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={lens === key}
-                  onClick={() => {
-                    setLens(key);
-                    trackEvent("lens_switched", { lens: key });
-                  }}
-                  className={`min-h-[44px] sm:min-h-0 px-2.5 py-2 sm:py-1 font-mono text-[11px] transition cursor-pointer ${
-                    lens === key
-                      ? "bg-[var(--rv-accent)] text-[var(--rv-on-accent)]"
-                      : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
-                  }`}
-                >
-                  {PORTFOLIO_DATA.lenses[key].label}
-                </button>
-              )
-            )}
-          </div>
+        <div className="inline-flex items-center gap-2 border border-[var(--rv-emerald)]/35 bg-[var(--rv-emerald-soft)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-emerald)]">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
+          {PORTFOLIO_DATA.identity.availability}
         </div>
 
         <div className="mt-7 max-w-3xl">
           <div className="rv-kicker text-[var(--rv-accent)] text-balance">
-            00 • {PORTFOLIO_DATA.identity.name} • {activeLens.badge}
+            01 • {PORTFOLIO_DATA.identity.name} • {hero.badge}
           </div>
           <h1 className="rv-serif mt-3 text-[clamp(40px,5vw,64px)] leading-[1.12] text-[var(--rv-ink)]">
             <span className="sr-only">
               {PORTFOLIO_DATA.identity.name} —{" "}
             </span>
-            {activeLens.headline}
+            {hero.headline}
           </h1>
           <p className="mt-5 text-[16px] leading-[1.8] text-[var(--rv-muted)]">
-            {activeLens.subheadline}
+            {hero.subheadline}
           </p>
         </div>
 
         <div className="rv-no-print mt-7 flex flex-wrap items-center gap-3">
           <a
-            href="#copilot"
+            href="#projects"
             className="bg-[var(--rv-accent)] px-5 py-2.5 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition"
           >
-            Ask AI Copilot →
+            See projects →
           </a>
           <a
-            href="#contact"
+            href="#copilot"
             className="border border-[var(--rv-accent)]/40 bg-[var(--rv-paper)] px-5 py-2.5 font-mono text-xs text-[var(--rv-accent)] hover:bg-[var(--rv-wash)] transition"
           >
-            Let&apos;s Build / Grab Coffee →
+            Ask the copilot →
+          </a>
+          <a
+            href="/resume.pdf"
+            download="Abhishek-Rana-Resume.pdf"
+            className="border border-[var(--rv-rule)] px-5 py-2.5 font-mono text-xs text-[var(--rv-ink)] hover:bg-[var(--rv-wash)] transition"
+          >
+            Download CV
           </a>
         </div>
 
         <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {activeLens.metrics.map((m) => (
+          {hero.metrics.map((m) => (
             <div
               key={m.label}
               className="border-t border-[var(--rv-rule)] pt-4"

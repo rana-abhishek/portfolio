@@ -67,7 +67,7 @@ An editorial, interactive AI frontend portfolio and technical review built with 
 
 ### Key Features
 
-- **Editorial Portfolio Shell ([`src/components/PortfolioShell.tsx`](src/components/PortfolioShell.tsx)):** Audience lenses (**Hiring Manager / Recruiter**, **Staff / Frontend Peer**, **Founder / Product Lead**) that dynamically adapt headlines, summaries, and metrics. Includes Paper (light) & Dark theme toggle, `Cmd+K` / `Ctrl+K` Command Palette, sticky reading-rail navigation, interactive `NeuralCanvas` background, and print-ready CV styles.
+- **Editorial Portfolio Shell ([`src/components/PortfolioShell.tsx`](src/components/PortfolioShell.tsx)):** Five home sections (hero, projects, experience, copilot, contact). Includes Paper (light) & Dark theme toggle, `Cmd+K` / `Ctrl+K` Command Palette, sticky reading-rail navigation, interactive `NeuralCanvas` background, and print-ready CV styles.
 - **Live SSE AI Copilot & JD Analyzer ([`src/components/AiCopilot.tsx`](src/components/AiCopilot.tsx), [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts)):** Streams tool execution traces, progressive answer tokens, grounded RAG citations, and Generative UI cards (`project`, `timeline`, `skills`, `role_fit`, `architecture`). Supports **Q&A + Architecture** and **JD Role-Fit Analyzer** modes with automatic fallback to local grounded RAG when no LLM API key is configured.
 - **60fps AI UX Lab ([`src/components/AiUxLab.tsx`](src/components/AiUxLab.tsx)):** Interactive streaming benchmark comparing naive per-token updates against `requestAnimationFrame`-batched commits, plus a Tool-Call → Generative UI payload inspector and RAG citation tracer.
 - **Contact Form & Direct Delivery ([`src/app/api/contact/route.ts`](src/app/api/contact/route.ts)):** Topic-aware inquiry drafts (`project`, `coffee`, `hiring`). Delivers via **Resend** (`RESEND_API_KEY`) and/or `CONTACT_WEBHOOK_URL` as non-fatal integrations, returning `{ ok: true, delivered, topic, mailtoUrl, confirmation }` with a prefilled `mailto:` fallback.
@@ -105,7 +105,7 @@ An editorial, interactive AI frontend portfolio and technical review built with 
 │   │   ├── GenerativeCards.tsx     # Project, timeline, skills, role_fit & architecture cards
 │   │   ├── MarkdownText.tsx        # Inline markdown & citation badge renderer
 │   │   ├── NeuralCanvas.tsx        # Reduced-motion-aware hero canvas
-│   │   └── PortfolioShell.tsx      # Editorial shell, lenses, command palette & contact UI
+│   │   └── PortfolioShell.tsx      # Editorial shell, command palette & contact UI
 │   ├── data/
 │   │   └── portfolio.ts            # Grounded portfolio copy, case studies, metrics & RAG chunks
 │   └── lib/

@@ -44,7 +44,7 @@ export default function HomePage() {
         name: PORTFOLIO_DATA.identity.name,
         alternateName: ["Abhishek Rana (rana-abhishek)"],
         jobTitle: PORTFOLIO_DATA.identity.title,
-        description: PORTFOLIO_DATA.lenses.recruiter.subheadline,
+        description: PORTFOLIO_DATA.hero.subheadline,
         url: siteUrl,
         worksFor: {
           "@type": "Organization",

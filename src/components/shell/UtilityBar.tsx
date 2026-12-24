@@ -4,7 +4,6 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { trackEvent } from "@/lib/analytics";
 import { RAIL_NAV } from "./nav";
 import { useShell } from "./ShellContext";
-import { ReadPercent } from "./ScrollProgress";
 
 export function UtilityBar() {
   const { activeSection, setCmdOpen, copiedEmail } = useShell();
@@ -24,7 +23,6 @@ export function UtilityBar() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <ReadPercent />
             <span className="hidden sm:inline text-[var(--rv-emerald)]">
               SSE + GenUI: Ready
             </span>
