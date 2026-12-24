@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
 import { trackEvent } from "@/lib/analytics";
@@ -304,7 +305,10 @@ export function ContactSection() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <span className="font-mono text-[10px] text-[var(--rv-muted)]">
-                Typically replies within 24 hours
+                Typically replies within 24 hours •{" "}
+                <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
+                  Privacy
+                </Link>
               </span>
               <button
                 type="submit"

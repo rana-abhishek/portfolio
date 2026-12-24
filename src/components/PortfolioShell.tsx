@@ -196,6 +196,10 @@ export function PortfolioShell() {
                   <Link href="/lab" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
                     AI UX lab
                   </Link>{" "}
+                  •{" "}
+                  <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
+                    Privacy
+                  </Link>{" "}
                   • {PORTFOLIO_DATA.identity.resumeNote}
                 </span>
               </footer>
