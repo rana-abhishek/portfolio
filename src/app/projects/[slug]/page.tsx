@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SiteHeader } from "@/components/site/SiteHeader";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -73,7 +74,12 @@ export default async function ProjectCaseStudyPage({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-          { "@type": "ListItem", position: 2, name: "Projects", item: `${siteUrl}/#projects` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Projects",
+            item: `${siteUrl}/#projects`,
+          },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },
@@ -82,6 +88,7 @@ export default async function ProjectCaseStudyPage({
 
   return (
     <>
+      <SiteHeader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -93,14 +100,29 @@ export default async function ProjectCaseStudyPage({
         className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-16"
         style={{ background: "var(--rv-paper)", color: "var(--rv-ink)" }}
       >
-        <nav aria-label="Case study navigation" className="mb-10 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-          <Link href="/#projects" className={linkClass} style={{ color: "var(--rv-accent)" }}>
+        <nav
+          aria-label="Case study navigation"
+          className="mb-10 flex flex-wrap gap-x-5 gap-y-2 text-sm"
+        >
+          <Link
+            href="/#projects"
+            className={linkClass}
+            style={{ color: "var(--rv-accent)" }}
+          >
             ← All projects
           </Link>
-          <Link href="/#copilot" className={linkClass} style={{ color: "var(--rv-accent)" }}>
+          <Link
+            href="/#copilot"
+            className={linkClass}
+            style={{ color: "var(--rv-accent)" }}
+          >
             Ask the copilot
           </Link>
-          <Link href="/lab" className={linkClass} style={{ color: "var(--rv-accent)" }}>
+          <Link
+            href="/lab"
+            className={linkClass}
+            style={{ color: "var(--rv-accent)" }}
+          >
             AI lab
           </Link>
         </nav>
@@ -108,8 +130,13 @@ export default async function ProjectCaseStudyPage({
         <article>
           <header className="mb-10">
             <p className="rv-kicker">{project.category}</p>
-            <h1 className="rv-serif mt-3 text-4xl leading-tight sm:text-5xl">{project.title}</h1>
-            <p className="mt-4 text-lg leading-relaxed" style={{ color: "var(--rv-muted)" }}>
+            <h1 className="rv-serif mt-3 text-4xl leading-tight sm:text-5xl">
+              {project.title}
+            </h1>
+            <p
+              className="mt-4 text-lg leading-relaxed"
+              style={{ color: "var(--rv-muted)" }}
+            >
               {project.tagline}
             </p>
             <p className="rv-kicker mt-4">
@@ -154,7 +181,10 @@ export default async function ProjectCaseStudyPage({
                   style={{ borderColor: "var(--rv-rule)" }}
                 >
                   <p className="font-semibold">{node.step}</p>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--rv-muted)" }}>
+                  <p
+                    className="text-sm leading-relaxed"
+                    style={{ color: "var(--rv-muted)" }}
+                  >
                     {node.detail}
                   </p>
                 </li>
