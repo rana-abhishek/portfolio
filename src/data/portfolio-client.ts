@@ -33,7 +33,7 @@ export const CLIENT_PORTFOLIO_DATA = {
     yearsExperience: 8,
     location: "Gurugram / Delhi, India",
     availability: "Senior Software Engineer @ BlinkRx (BH) • Open to Building Together, Roles & Coffee Chats",
-    email: "abhishek971996@gmail.com",
+    email: "hello@abhishekrana.dev",
     phone: "+91 8130186161",
     github: "https://github.com/rana-abhishek",
     linkedin: "https://www.linkedin.com/in/09-07-1996-abhishek-rana/",

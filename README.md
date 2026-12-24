@@ -297,4 +297,4 @@ Repository rules and specialist agent lanes are documented in [`AGENTS.md`](AGEN
 - **Website:** [https://abhishekrana.dev](https://abhishekrana.dev)
 - **GitHub:** [https://github.com/rana-abhishek](https://github.com/rana-abhishek)
 - **LinkedIn:** [https://www.linkedin.com/in/09-07-1996-abhishek-rana/](https://www.linkedin.com/in/09-07-1996-abhishek-rana/)
-- **Email:** [abhishek971996@gmail.com](mailto:abhishek971996@gmail.com)
+- **Email:** [hello@abhishekrana.dev](mailto:hello@abhishekrana.dev)
