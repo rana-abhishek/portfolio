@@ -108,7 +108,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "paragraph",
-        text: "You can see the commit-count difference between the two strategies in the AI UX Lab on the home page.",
+        text: "You can see the commit-count difference between the two strategies in the AI UX Lab at /lab.",
       },
       { type: "link", text: "Try the streaming comparison in the AI UX Lab", href: "/lab" },
     ],
