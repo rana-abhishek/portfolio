@@ -71,10 +71,10 @@ export const PORTFOLIO_DATA = {
   },
 
   hero: {
-    badge: "7+ Yrs Frontend • Senior Software Engineer @ BlinkRx (BH) • Ex-Tata 1MG",
+    badge: "7+ Yrs Frontend • Ex-Tata 1MG • Ex-Nayan AI",
     headline: "Senior AI Frontend Engineer shipping real-time, high-scale web products.",
     subheadline:
-      "7+ years crafting production React, Next.js, Angular, and Node.js applications—now technical lead for blinkrx.com and blinkhealth.com at BlinkRx (BH), after leading frontend at Tata 1MG (SSE + Redis real-time systems, 1-hour delivery geo-engines) and building AI performance dashboards & +25% SEO growth at Nayan Technologies.",
+      "7+ years building production React, Next.js, Angular, and Node.js applications. Technical lead for blinkrx.com and blinkhealth.com at BlinkRx (BH); previously led frontend at Tata 1MG and built AI performance dashboards at Nayan Technologies.",
     metrics: [
       { label: "Experience", value: "7+ yrs", detail: "2018–Present • Now leading core web apps at BlinkRx (BH)" },
       { label: "Order Breaches", value: "-20%", detail: "Redis + SSE real-time notifications @ Tata 1MG" },
@@ -315,7 +315,7 @@ export const PORTFOLIO_DATA = {
       source: "BlinkRx (BH): Core Web & Internal Dashboards",
       section: "Current Role",
       content:
-        "Since June 2024, Abhishek has been a Senior Software Engineer at BlinkRx (Blink Health) and technical lead on the core web team, leading the client-facing websites blinkrx.com and blinkhealth.com and the internal dashboards that support them. Stack: Next.js, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD.",
+        "Since June 2024, Abhishek has been a Senior Software Engineer at BlinkRx (Blink Health) and technical lead on the core web team, leading the client-facing websites blinkrx.com and blinkhealth.com and the internal dashboards that support them. Stack: Next.js, React, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD.",
       tags: ["blinkrx", "blink health", "core web", "leadership", "dashboards", "current role"],
     },
   ] as KnowledgeChunk[],

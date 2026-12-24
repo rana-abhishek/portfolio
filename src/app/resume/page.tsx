@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 const sectionHeading =
-  "font-mono text-xs uppercase tracking-[0.18em] text-[var(--rv-muted)] print:text-black border-b border-[var(--rv-rule)] pb-2 mb-5 break-after-avoid";
+  "font-mono text-xs uppercase tracking-[0.18em] print:tracking-normal text-[var(--rv-muted)] print:text-black border-b border-[var(--rv-rule)] pb-2 mb-5 break-after-avoid";
 // Print-only colour is intentionally fixed so paper output is legible in any theme.
 const muted = "text-[var(--rv-muted)] print:text-[#333]";
 
@@ -104,11 +104,13 @@ export default function ResumePage() {
           <p className={`mt-1 text-sm ${muted}`}>{identity.location}</p>
           <p className="mt-3 text-sm">
             <a href={identity.github} className="underline underline-offset-4">
-              GitHub
+              <span className="print:hidden">GitHub</span>
+              <span className="hidden print:inline">{identity.github.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</span>
             </a>
             {" · "}
             <a href={identity.linkedin} className="underline underline-offset-4">
-              LinkedIn
+              <span className="print:hidden">LinkedIn</span>
+              <span className="hidden print:inline">{identity.linkedin.replace(/^https?:\/\/(www\.)?|\/$/g, "")}</span>
             </a>
             <span className="rv-no-print">
               {" · "}
