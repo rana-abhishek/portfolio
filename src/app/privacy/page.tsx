@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-const heading = "rv-serif mt-10 text-2xl sm:text-3xl leading-tight";
+const heading = "rv-serif mt-10 break-after-avoid text-2xl sm:text-3xl leading-tight";
 const link = "text-[var(--rv-accent)] underline underline-offset-4";
 
 export default function PrivacyPage() {
@@ -57,7 +57,8 @@ export default function PrivacyPage() {
           <p>
             When you send a note, your name, message, chosen topic and email
             address (if you give one) are sent to my inbox through Resend, an
-            email service. I use them to read and answer your note.
+            email service. I use them to read and answer your note. I keep notes
+            for up to 12 months, unless we are still in touch.
           </p>
 
           <h2 className={heading}>AI copilot</h2>
