@@ -347,7 +347,7 @@ export function AiCopilot({ ref }: { ref?: React.Ref<AiCopilotHandle> }) {
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
                             tool.status === "running"
-                              ? "bg-[var(--rv-amber)] animate-ping"
+                              ? "bg-[var(--rv-amber)] motion-safe:animate-ping"
                               : "bg-[var(--rv-emerald)]"
                           }`}
                         />
