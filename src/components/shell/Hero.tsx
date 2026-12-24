@@ -18,12 +18,12 @@ export function Hero() {
 
         <div className="mt-7 max-w-3xl">
           <div className="rv-kicker text-[var(--rv-accent)] text-balance">
-            01 • {PORTFOLIO_DATA.identity.name} • {hero.badge}
+            01 • {hero.badge}
           </div>
           <h1 className="rv-serif mt-3 text-[clamp(40px,5vw,64px)] leading-[1.12] text-[var(--rv-ink)]">
-            <span className="sr-only">
-              {PORTFOLIO_DATA.identity.name} —{" "}
-            </span>
+            <span className="block text-[var(--rv-accent)]">
+              {PORTFOLIO_DATA.identity.name}
+            </span>{" "}
             {hero.headline}
           </h1>
           <p className="mt-5 text-[16px] leading-[1.8] text-[var(--rv-muted)]">
