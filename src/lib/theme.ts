@@ -29,6 +29,12 @@ export function readDocumentTheme(): Theme {
   return isTheme(value) ? value : "paper";
 }
 
+/** Applies a theme to <html> and persists it. */
+export function applyTheme(theme: Theme): void {
+  document.documentElement.setAttribute("data-theme", theme);
+  writeStoredTheme(theme);
+}
+
 /** Runs before first paint to apply the saved theme; unknown values leave paper. */
 export const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY,

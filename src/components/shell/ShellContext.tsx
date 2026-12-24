@@ -13,7 +13,7 @@ import {
 } from "react";
 import type { AiCopilotHandle } from "@/components/AiCopilot";
 import { trackEvent } from "@/lib/analytics";
-import { readDocumentTheme, readStoredTheme, writeStoredTheme, type Theme } from "@/lib/theme";
+import { applyTheme, readDocumentTheme, readStoredTheme, type Theme } from "@/lib/theme";
 import { RAIL_NAV } from "./nav";
 
 interface ShellContextValue {
@@ -105,8 +105,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const next = theme === "paper" ? "dark" : "paper";
-    document.documentElement.setAttribute("data-theme", next);
-    writeStoredTheme(next);
+    applyTheme(next);
     setTheme(next);
     trackEvent("theme_toggled", { theme: next });
   }, [theme]);

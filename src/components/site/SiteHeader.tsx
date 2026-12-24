@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
-import { readDocumentTheme, writeStoredTheme, type Theme } from "@/lib/theme";
+import { applyTheme, readDocumentTheme, type Theme } from "@/lib/theme";
 
 const NAV = [
   { label: "Projects", href: "/#projects", match: "/projects" },
@@ -28,8 +28,7 @@ export function SiteHeader() {
 
   const toggle = () => {
     const next: Theme = theme === "paper" ? "dark" : "paper";
-    document.documentElement.setAttribute("data-theme", next);
-    writeStoredTheme(next);
+    applyTheme(next);
     setTheme(next);
     trackEvent("theme_toggled", { theme: next });
   };
@@ -61,7 +60,6 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={toggle}
-            aria-pressed={theme === "dark"}
             aria-label={`Switch to ${target} theme`}
             className={`rv-kicker border border-[var(--rv-rule)] px-2 py-1 hover:text-[var(--rv-accent)] ${focusRing}`}
           >
