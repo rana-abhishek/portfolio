@@ -1,6 +1,6 @@
 /**
  * Grounded portfolio data & AI Copilot knowledge base for Abhishek Rana.
- * Sourced from Abhishek Rana's resume (Tata 1MG, Nayan Technologies, True Web Solutions, GGSIPU).
+ * Sourced from Abhishek Rana's resume (BlinkRx, Tata 1MG, Nayan Technologies, True Web Solutions, GGSIPU).
  */
 
 export interface HeroMetric {
@@ -29,7 +29,7 @@ export interface ExperienceItem {
   era: string;
   role: string;
   company: string;
-  location: string;
+  location?: string;
   summary: string;
   highlights: string[];
   stack: string[];
@@ -53,31 +53,31 @@ export const PORTFOLIO_DATA = {
   identity: {
     name: "Abhishek Rana",
     monogram: "AR",
-    title: "Senior AI Frontend Engineer (SDE III)",
+    title: "Senior AI Frontend Engineer",
     yearsExperience: 7,
     location: "Gurugram / Delhi, India",
-    availability: "SDE III @ Tata 1MG • Open to Building Together, Roles & Coffee Chats",
+    availability: "Senior Software Engineer @ BlinkRx (BH) • Open to Building Together, Roles & Coffee Chats",
     email: "abhishek971996@gmail.com",
     phone: "+91 8130186161",
     github: "https://github.com/rana-abhishek",
-    linkedin: "https://www.linkedin.com/in/abhishek-rana/",
+    linkedin: "https://www.linkedin.com/in/09-07-1996-abhishek-rana/",
     website: "https://abhishekrana.dev",
     education: {
       degree: "B.Tech in Computer Science Engineering",
       institution: "Guru Gobind Singh Indraprastha University",
       location: "Delhi, India",
     },
-    resumeNote: "Grounded in Abhishek Rana's Resume (Tata 1MG • Nayan AI • True Web Solutions)",
+    resumeNote: "Grounded in Abhishek Rana's Resume (BlinkRx • Tata 1MG • Nayan AI • True Web Solutions)",
   },
 
   hero: {
-    badge: "7+ Yrs Frontend • SDE III @ Tata 1MG • Ex-Nayan AI",
+    badge: "7+ Yrs Frontend • Senior Software Engineer @ BlinkRx (BH) • Ex-Tata 1MG",
     headline: "Senior AI Frontend Engineer shipping real-time, high-scale web products.",
     subheadline:
-      "7+ years crafting production React, Next.js, Angular, and Node.js applications—leading frontend teams at Tata 1MG (SSE + Redis real-time systems, 1-hour delivery geo-engines) and building AI performance dashboards & +25% SEO growth at Nayan Technologies.",
+      "7+ years crafting production React, Next.js, Angular, and Node.js applications—now technical lead for blinkrx.com and blinkhealth.com at BlinkRx (BH), after leading frontend at Tata 1MG (SSE + Redis real-time systems, 1-hour delivery geo-engines) and building AI performance dashboards & +25% SEO growth at Nayan Technologies.",
     metrics: [
-      { label: "Experience", value: "7+ yrs", detail: "2018–Present • SDE III leading 4 FE devs" },
-      { label: "Order Breaches", value: "-20%", detail: "Redis + SSE real-time notification system" },
+      { label: "Experience", value: "7+ yrs", detail: "2018–Present • Now leading core web apps at BlinkRx (BH)" },
+      { label: "Order Breaches", value: "-20%", detail: "Redis + SSE real-time notifications @ Tata 1MG" },
       { label: "SEO & Traffic", value: "+25%", detail: "React rewrite & Web Vitals (+20%) at Nayan AI" },
       { label: "UI Velocity", value: "+20%", detail: "Low-code Generic Form UI library @ Tata 1MG" },
     ] as HeroMetric[],
@@ -89,7 +89,7 @@ export const PORTFOLIO_DATA = {
       title: "Real-Time Order & Warehouse Alerting (SSE + Redis)",
       category: "Real-Time SSE & Geo",
       role: "Software Development Engineer III — Tata 1MG",
-      timeframe: "2022 – Present",
+      timeframe: "2022 – 2024",
       tagline:
         "Low-latency Server-Sent Events (SSE) & Redis notification architecture powering 1-hour healthcare deliveries.",
       problem:
@@ -114,7 +114,7 @@ export const PORTFOLIO_DATA = {
       title: "Google Mapping Engine & Warehouse Service Zones",
       category: "Real-Time SSE & Geo",
       role: "SDE III (Lead of 4 Frontend Engineers) — Tata 1MG",
-      timeframe: "2022 – Present",
+      timeframe: "2022 – 2024",
       tagline:
         "Interactive polygon & geo-fencing engine published as a reusable NPM package to define warehouse 1-hour delivery zones.",
       problem:
@@ -164,7 +164,7 @@ export const PORTFOLIO_DATA = {
       title: "Low-Code Generic Form Library & React SEO Revamp",
       category: "Design Systems & Infra",
       role: "SDE III (Tata 1MG) & SDE Web (Nayan Technologies)",
-      timeframe: "2019 – Present",
+      timeframe: "2019 – 2024",
       tagline:
         "Schema-driven low-code/no-code UI form library (+20% consistency) paired with modern React SEO rewrites (+25% SEO & traffic).",
       problem:
@@ -188,14 +188,29 @@ export const PORTFOLIO_DATA = {
 
   experience: [
     {
+      id: "exp-blinkrx",
+      period: "06/2024 – Present",
+      era: "BlinkRx (BH) • Core Web Technical Lead",
+      role: "Senior Software Engineer",
+      company: "BlinkRx (Blink Health) — Online Pharmacy Platform",
+      summary:
+        "Technical lead on the core web team, covering BlinkRx's main client-facing websites and the internal dashboards that support them.",
+      highlights: [
+        "Lead the main client-facing websites, blinkrx.com and blinkhealth.com, with the core web team.",
+        "Lead multiple internal dashboards that keep both websites running day to day.",
+        "Set technical direction across these apps as the core web technical lead.",
+      ],
+      stack: ["Next.js", "React", "Python", "Terraform", "AWS", "Kubernetes", "Docker", "GitHub Actions CI/CD"],
+    },
+    {
       id: "exp-tata-1mg",
-      period: "03/2022 – Present",
+      period: "03/2022 – 06/2024",
       era: "Tata 1MG • SDE III (Team Lead)",
       role: "Software Development Engineer III",
       company: "Tata 1MG — Healthcare Platform",
       location: "Gurugram, India",
       summary:
-        "Leading a team of 4 frontend developers building mission-critical React applications, real-time SSE/Redis systems, geo-mapping tools, and shared UI libraries.",
+        "Led a team of 4 frontend developers building mission-critical React applications, real-time SSE/Redis systems, geo-mapping tools, and shared UI libraries.",
       highlights: [
         "Led 4 frontend engineers across design, architecture, code reviews, 1:1 mentoring, and sprint delivery.",
         "Spearheaded Google Mapping Engine (React, AWS, NPM package) to define warehouse zones for 1-Hour Deliveries.",
@@ -256,6 +271,7 @@ export const PORTFOLIO_DATA = {
         { name: "Node.js & GraphQL / REST APIs", years: "5+ yrs" },
         { name: "AWS, GCP, Nginx, PM2 & New Relic", years: "5+ yrs" },
         { name: "CI/CD (GitHub Actions, AWS Pipelines) & Docker", years: "5+ yrs" },
+        { name: "Python, Terraform & Kubernetes", years: "Current role" },
         { name: "Angular / AngularJS & Shared NPM Libraries", years: "4+ yrs" },
       ],
     },
@@ -293,6 +309,14 @@ export const PORTFOLIO_DATA = {
       content:
         "Abhishek boosted Nayan's SEO score by 25% and traffic by 25% via a React revamp, improved Web Vitals by 20% (Nginx, SSL, New Relic, PM2 on AWS/GCP), cut deploys to 5 min via GitHub Actions, and reduced FID by 25% at True Web Solutions.",
       tags: ["seo", "web vitals", "fid", "aws", "gcp", "github actions", "performance"],
+    },
+    {
+      id: "chunk-5",
+      source: "BlinkRx (BH): Core Web & Internal Dashboards",
+      section: "Current Role",
+      content:
+        "Since June 2024, Abhishek has been a Senior Software Engineer at BlinkRx (Blink Health) and technical lead on the core web team, leading the client-facing websites blinkrx.com and blinkhealth.com and the internal dashboards that support them. Stack: Next.js, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD.",
+      tags: ["blinkrx", "blink health", "core web", "leadership", "dashboards", "current role"],
     },
   ] as KnowledgeChunk[],
 };

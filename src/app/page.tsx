@@ -48,7 +48,8 @@ export default function HomePage() {
         url: siteUrl,
         worksFor: {
           "@type": "Organization",
-          name: "Tata 1MG",
+          name: "BlinkRx",
+          alternateName: "Blink Health",
         },
         sameAs: [
           PORTFOLIO_DATA.identity.github,

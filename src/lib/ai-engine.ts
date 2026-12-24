@@ -48,7 +48,7 @@ function analyzeJobDescription(jdText: string): AiStreamPayload {
     { label: "Real-Time Streaming (SSE / Redis / WebSockets)", terms: ["sse", "stream", "streaming", "redis", "real-time", "realtime", "notification", "websocket"] },
     { label: "AI Dashboards & SaaS APIs (Node.js / AI)", terms: ["ai", "llm", "dashboard", "node", "nodejs", "api", "saas", "generative"] },
     { label: "SEO & Core Web Vitals Optimization", terms: ["seo", "vitals", "fid", "performance", "perf", "lighthouse", "optimization"] },
-    { label: "Cloud, DevOps & CI/CD (AWS / GCP / GitHub Actions)", terms: ["aws", "gcp", "docker", "ci/cd", "cicd", "github actions", "nginx", "linux"] },
+    { label: "Cloud, DevOps & CI/CD (AWS / GCP / GitHub Actions)", terms: ["aws", "gcp", "docker", "ci/cd", "cicd", "github actions", "nginx", "linux", "terraform", "kubernetes", "k8s"] },
     { label: "Engineering Leadership (Team of 4, 1:1s, Reviews)", terms: ["lead", "mentor", "senior", "staff", "sde", "team", "architecture"] },
     { label: "Angular / GraphQL Cross-Stack Versatility", terms: ["angular", "graphql", "html", "css"] },
   ];
@@ -76,7 +76,7 @@ function analyzeJobDescription(jdText: string): AiStreamPayload {
   }
   if (gapsOrNotes.length === 0) {
     gapsOrNotes.push(
-      "Strong direct overlap across SDE III team leadership (Tata 1MG), real-time SSE/Redis systems, AI dashboards (Nayan), and SEO/Web Vitals."
+      "Strong direct overlap across frontend leadership (BlinkRx, Tata 1MG), real-time SSE/Redis systems, AI dashboards (Nayan), and SEO/Web Vitals."
     );
   }
 
@@ -93,10 +93,10 @@ function analyzeJobDescription(jdText: string): AiStreamPayload {
         name: "score_resume_alignment",
         status: "completed",
         durationMs: 61,
-        summary: `Computed ${score}% match against Tata 1MG, Nayan AI & True Web experience`,
+        summary: `Computed ${score}% match against BlinkRx, Tata 1MG, Nayan AI & True Web experience`,
       },
     ],
-    answer: `Based on the role requirements, **${PORTFOLIO_DATA.identity.name}** is a **${score}% match** [1][3].\n\nCurrently **SDE III at Tata 1MG** leading 4 frontend engineers (SSE + Redis real-time alerting, Google Mapping Engine, low-code Generic Form library) and previously **SDE Web at Nayan Technologies** (real-time AI road-event dashboards, Node.js SaaS API, +25% SEO & +20% Web Vitals) [1][2][3].`,
+    answer: `Based on the role requirements, **${PORTFOLIO_DATA.identity.name}** is a **${score}% match** [1][3].\n\nCurrently **Senior Software Engineer at BlinkRx (BH)**, technical lead for blinkrx.com, blinkhealth.com and internal dashboards [5]. Previously **SDE III at Tata 1MG** leading 4 frontend engineers (SSE + Redis real-time alerting, Google Mapping Engine, low-code Generic Form library) and **SDE Web at Nayan Technologies** (real-time AI road-event dashboards, Node.js SaaS API, +25% SEO & +20% Web Vitals) [1][2][3].`,
     citations: [
       {
         id: "1",
@@ -112,6 +112,11 @@ function analyzeJobDescription(jdText: string): AiStreamPayload {
         id: "3",
         source: PORTFOLIO_DATA.knowledgeChunks[2].source,
         snippet: PORTFOLIO_DATA.knowledgeChunks[2].content,
+      },
+      {
+        id: "5",
+        source: PORTFOLIO_DATA.knowledgeChunks[4].source,
+        snippet: PORTFOLIO_DATA.knowledgeChunks[4].content,
       },
     ],
     cards: [
@@ -146,15 +151,19 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
     return analyzeJobDescription(prompt);
   }
 
+  // Blink questions belong to the career answer below, even when they mention dashboards or projects.
+  const asksAboutBlink = lower.includes("blink");
+
   // Streaming / SSE / Redis / Tata 1MG Mapping / 60fps
   if (
-    lower.includes("stream") ||
+    !asksAboutBlink &&
+    (lower.includes("stream") ||
     lower.includes("sse") ||
     lower.includes("redis") ||
     lower.includes("latency") ||
     lower.includes("fps") ||
     lower.includes("1mg") ||
-    lower.includes("mapping")
+    lower.includes("mapping"))
   ) {
     const sseProj = PORTFOLIO_DATA.projects[0];
     return {
@@ -203,12 +212,13 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
 
   // AI Platform / Nayan / Projects query
   if (
-    lower.includes("nayan") ||
+    !asksAboutBlink &&
+    (lower.includes("nayan") ||
     lower.includes("project") ||
     lower.includes("dashboard") ||
     lower.includes("case study") ||
     lower.includes("ai work") ||
-    lower.includes("generic form")
+    lower.includes("generic form"))
   ) {
     const matched = PORTFOLIO_DATA.projects.filter((p) => {
       const hay = `${p.title} ${p.category} ${p.tagline} ${p.role} ${p.stack.join(" ")}`.toLowerCase();
@@ -250,6 +260,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
 
   // Experience / Career / Timeline / Leadership
   if (
+    asksAboutBlink ||
     lower.includes("experience") ||
     lower.includes("career") ||
     lower.includes("timeline") ||
@@ -265,10 +276,10 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
           name: "query_career_timeline",
           status: "completed",
           durationMs: 26,
-          summary: "Loaded Tata 1MG (SDE III), Nayan Technologies & True Web Solutions",
+          summary: "Loaded BlinkRx, Tata 1MG, Nayan Technologies & True Web Solutions",
         },
       ],
-      answer: `Abhishek has **7+ years** of progressive frontend & full-stack experience (since Jan 2018) with a B.Tech in CSE from **GGSIPU, Delhi**:\n\n- **Tata 1MG (03/2022 – Present, SDE III):** Leading **4 frontend developers**, shipping the Google Mapping Engine (NPM package), Redis + SSE notifications (**-20% order breaches**), custom AWS CI/CD, and a low-code Generic Form library (**+20% consistency**) [1][2].\n- **Nayan Technologies (12/2018 – 03/2022, SDE Web):** Built real-time AI road-event dashboards (**+20% daily users**), Node.js SaaS API (**1,000+ req/day**), React SEO revamp (**+25% SEO & traffic**), and AWS/GCP ops (**+20% Web Vitals**, 5-min CI/CD) [3][4].\n- **True Web Solutions (01/2018 – 12/2018):** Delivered responsive ERP/CRM UIs and cut **First Input Delay (FID) by 25%** [4].`,
+      answer: `Abhishek has **7+ years** of progressive frontend & full-stack experience (since Jan 2018) with a B.Tech in CSE from **GGSIPU, Delhi**:\n\n- **BlinkRx (BH) (06/2024 – Present, Senior Software Engineer):** Technical lead on the core web team for **blinkrx.com**, **blinkhealth.com** and the internal dashboards that support them, using Next.js, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD [5].\n- **Tata 1MG (03/2022 – 06/2024, SDE III):** Led **4 frontend developers**, shipping the Google Mapping Engine (NPM package), Redis + SSE notifications (**-20% order breaches**), custom AWS CI/CD, and a low-code Generic Form library (**+20% consistency**) [1][2].\n- **Nayan Technologies (12/2018 – 03/2022, SDE Web):** Built real-time AI road-event dashboards (**+20% daily users**), Node.js SaaS API (**1,000+ req/day**), React SEO revamp (**+25% SEO & traffic**), and AWS/GCP ops (**+20% Web Vitals**, 5-min CI/CD) [3][4].\n- **True Web Solutions (01/2018 – 12/2018):** Delivered responsive ERP/CRM UIs and cut **First Input Delay (FID) by 25%** [4].`,
       citations: [
         {
           id: "1",
@@ -290,6 +301,11 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
           source: PORTFOLIO_DATA.knowledgeChunks[3].source,
           snippet: PORTFOLIO_DATA.knowledgeChunks[3].content,
         },
+        {
+          id: "5",
+          source: PORTFOLIO_DATA.knowledgeChunks[4].source,
+          snippet: PORTFOLIO_DATA.knowledgeChunks[4].content,
+        },
       ],
       cards: [{ type: "timeline", items: PORTFOLIO_DATA.experience }],
       suggestions: [
@@ -309,7 +325,11 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
     lower.includes("gcp") ||
     lower.includes("react") ||
     lower.includes("tech") ||
-    lower.includes("vitals")
+    lower.includes("vitals") ||
+    lower.includes("python") ||
+    lower.includes("terraform") ||
+    lower.includes("kubernetes") ||
+    lower.includes("k8s")
   ) {
     return {
       mode: "local-rag",
@@ -321,12 +341,17 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
           summary: "Loaded React, Node.js, SSE/Redis, SEO & Cloud CI/CD skills",
         },
       ],
-      answer: `Abhishek combines deep frontend craft (**React, Redux Toolkit, ES6+, HTML5/CSS3, Angular**) with backend & cloud ownership (**Node.js, GraphQL, Redis, SSE, AWS, GCP, Nginx, PM2, New Relic, Docker, GitHub Actions**) [2][4].\n\nOn SEO & Web Performance specifically, he improved **Nayan's SEO score and traffic by 25%**, boosted **Core Web Vitals by 20%**, and cut **First Input Delay (FID) by 25%** [4].`,
+      answer: `Abhishek combines deep frontend craft (**React, Redux Toolkit, ES6+, HTML5/CSS3, Angular**) with backend & cloud ownership (**Node.js, GraphQL, Redis, SSE, AWS, GCP, Nginx, PM2, New Relic, Docker, GitHub Actions**) [2][4]. At **BlinkRx (BH)** his stack also includes **Python, Terraform and Kubernetes** [5].\n\nOn SEO & Web Performance specifically, he improved **Nayan's SEO score and traffic by 25%**, boosted **Core Web Vitals by 20%**, and cut **First Input Delay (FID) by 25%** [4].`,
       citations: [
         {
           id: "4",
           source: PORTFOLIO_DATA.knowledgeChunks[3].source,
           snippet: PORTFOLIO_DATA.knowledgeChunks[3].content,
+        },
+        {
+          id: "5",
+          source: PORTFOLIO_DATA.knowledgeChunks[4].source,
+          snippet: PORTFOLIO_DATA.knowledgeChunks[4].content,
         },
       ],
       cards: [{ type: "skills", groups: PORTFOLIO_DATA.skillGroups }],
@@ -346,10 +371,10 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
         name: "search_portfolio_index",
         status: "completed",
         durationMs: 31,
-        summary: "Synthesized SDE III profile across Tata 1MG, Nayan AI & True Web",
+        summary: "Synthesized profile across BlinkRx, Tata 1MG, Nayan AI & True Web",
       },
     ],
-    answer: `**${PORTFOLIO_DATA.identity.name}** is a **${PORTFOLIO_DATA.identity.title}** with **7+ years** of production web & AI platform experience (currently **SDE III at Tata 1MG** leading 4 frontend engineers, previously at **Nayan Technologies** building real-time AI dashboards) [1][3].\n\nNotable outcomes include **-20% order breaches** (Redis + SSE), **+20% daily users** on AI monitoring dashboards, **+25% SEO & traffic**, and **+20% UI consistency** via a low-code Generic Form library [1][2][3][4].`,
+    answer: `**${PORTFOLIO_DATA.identity.name}** is a **${PORTFOLIO_DATA.identity.title}** with **7+ years** of production web & AI platform experience (currently **Senior Software Engineer at BlinkRx (BH)** leading blinkrx.com and blinkhealth.com, previously **SDE III at Tata 1MG** and at **Nayan Technologies** building real-time AI dashboards) [1][3][5].\n\nNotable outcomes include **-20% order breaches** (Redis + SSE), **+20% daily users** on AI monitoring dashboards, **+25% SEO & traffic**, and **+20% UI consistency** via a low-code Generic Form library [1][2][3][4].`,
     citations: [
       {
         id: "1",
@@ -360,6 +385,11 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
         id: "3",
         source: PORTFOLIO_DATA.knowledgeChunks[2].source,
         snippet: PORTFOLIO_DATA.knowledgeChunks[2].content,
+      },
+      {
+        id: "5",
+        source: PORTFOLIO_DATA.knowledgeChunks[4].source,
+        snippet: PORTFOLIO_DATA.knowledgeChunks[4].content,
       },
     ],
     cards: [{ type: "projects", items: [PORTFOLIO_DATA.projects[0], PORTFOLIO_DATA.projects[2]] }],

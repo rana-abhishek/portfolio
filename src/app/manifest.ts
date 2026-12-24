@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Abhishek Rana — Senior AI Frontend Engineer",
     short_name: "Abhishek Rana",
     description:
-      "Abhishek Rana — Senior AI Frontend Engineer (SDE III at Tata 1MG). 7+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
+      "Abhishek Rana — Senior AI Frontend Engineer (Senior Software Engineer at BlinkRx). 7+ years building React, Next.js, real-time SSE + Redis, and AI web platforms.",
     start_url: "/",
     display: "standalone",
     background_color: "#f5f2ed",

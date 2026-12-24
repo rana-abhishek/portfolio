@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 const sectionHeading =
-  "font-mono text-xs uppercase tracking-[0.18em] text-[var(--rv-muted)] print:text-black border-b border-[var(--rv-rule)] pb-2 mb-5";
+  "font-mono text-xs uppercase tracking-[0.18em] text-[var(--rv-muted)] print:text-black border-b border-[var(--rv-rule)] pb-2 mb-5 break-after-avoid";
 // Print-only colour is intentionally fixed so paper output is legible in any theme.
 const muted = "text-[var(--rv-muted)] print:text-[#333]";
 
@@ -135,7 +135,7 @@ export default function ResumePage() {
                   <p className={`font-mono text-xs ${muted}`}>{job.period}</p>
                 </div>
                 <p className={`text-sm ${muted}`}>
-                  {job.company} · {job.location}
+                  {[job.company, job.location].filter(Boolean).join(" · ")}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed">{job.summary}</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed">
