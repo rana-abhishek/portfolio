@@ -72,12 +72,6 @@ export function Hero() {
             Ask AI Copilot →
           </a>
           <a
-            href="#ai-lab"
-            className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-5 py-2.5 font-mono text-xs text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
-          >
-            Run 60fps Streaming Lab
-          </a>
-          <a
             href="#contact"
             className="border border-[var(--rv-accent)]/40 bg-[var(--rv-paper)] px-5 py-2.5 font-mono text-xs text-[var(--rv-accent)] hover:bg-[var(--rv-wash)] transition"
           >

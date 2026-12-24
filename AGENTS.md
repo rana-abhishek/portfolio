@@ -41,7 +41,7 @@ Adapted from Karpathy's LLM coding guidelines (repo guardrails and Paperclip gat
   - Surfaces & text: `--rv-paper`, `--rv-surface`, `--rv-surface-alt`, `--rv-ink`, `--rv-muted`, `--rv-rule`, `--rv-wash`, `--rv-code-bg`, `--rv-code-ink`, `--rv-utility-height`
   - Accents: `--rv-accent`, `--rv-accent-soft`, `--rv-emerald`, `--rv-emerald-soft`, `--rv-amber`, `--rv-amber-soft`
 - **Shared Utility Classes:** `.rv-serif`, `.rv-kicker`, `.rv-callout`, `.streaming-cursor`, `.rv-no-print`
-- **UX Hygiene:** Preserve keyboard shortcuts (`Cmd+K`/`Ctrl+K`, `Escape`), `RAIL_NAV` section IDs in `src/components/PortfolioShell.tsx` (plus matching `#copilot` / `#ai-lab` DOM IDs in `AiCopilot.tsx` and `AiUxLab.tsx`), reduced-motion safety (`NeuralCanvas`), mobile clearance (`390px` viewport, bottom `--rv-utility-height`), and `@media print` CV styles.
+- **UX Hygiene:** Preserve keyboard shortcuts (`Cmd+K`/`Ctrl+K`, `Escape`), `RAIL_NAV` section IDs in `src/components/PortfolioShell.tsx` (plus the matching `#copilot` DOM ID in `AiCopilot.tsx`; the AI UX lab lives on its own `/lab` route, not on the home page), reduced-motion safety (`NeuralCanvas`), mobile clearance (`390px` viewport, bottom `--rv-utility-height`), and `@media print` CV styles.
 
 ### Folder Boundaries & Parallel Lanes
 Assign non-overlapping lanes (or isolated git worktrees) when running agents in parallel:

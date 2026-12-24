@@ -141,14 +141,14 @@ export function AiUxLab() {
   const currentTool = TOOL_SIMULATIONS[selectedTool];
 
   return (
-    <section id="ai-lab" className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8">
+    <section id="ai-lab" className="scroll-mt-8">
       <div className="mb-6">
         <div className="rv-kicker text-[var(--rv-accent)]">
-          02 • INTERACTIVE ENGINEERING BENCHMARK
+          INTERACTIVE ENGINEERING BENCHMARK
         </div>
-        <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
+        <h1 className="rv-serif mt-2 text-4xl sm:text-5xl text-[var(--rv-ink)]">
           AI Frontend UX Lab.
-        </h2>
+        </h1>
         <p className="mt-1.5 text-sm text-[var(--rv-muted)] max-w-2xl">
           Verify the client-side AI architecture firsthand: compare naive vs. RAF-batched streaming commits, inspect Zod-validated Generative UI payloads, and trace RAG citations.
         </p>

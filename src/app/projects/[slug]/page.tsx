@@ -100,7 +100,7 @@ export default async function ProjectCaseStudyPage({
           <Link href="/#copilot" className={linkClass} style={{ color: "var(--rv-accent)" }}>
             Ask the copilot
           </Link>
-          <Link href="/#ai-lab" className={linkClass} style={{ color: "var(--rv-accent)" }}>
+          <Link href="/lab" className={linkClass} style={{ color: "var(--rv-accent)" }}>
             AI lab
           </Link>
         </nav>

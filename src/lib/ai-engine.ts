@@ -173,7 +173,7 @@ export function buildLocalAiResponse(prompt: string, modeHint?: string): AiStrea
           summary: "Generated 4-stage real-time event architecture",
         },
       ],
-      answer: `Abhishek pairs production **Server-Sent Events (SSE) + Redis** experience at **Tata 1MG** with high-FPS React rendering patterns [1]:\n\n1. **Production SSE + Redis (Tata 1MG):** Built a real-time notification pipeline that cut order SLA breaches by **20%** and enabled **1-hour deliveries** [1].\n2. **Hyper-Local Geo & Mapping Engine:** Spearheaded Tata 1MG's Google Mapping Engine (React, AWS, custom NPM package) to define warehouse service zones [2].\n3. **60fps Token Streaming Pattern:** In the AI UX Lab below, you can test how coalescing SSE chunks with \`requestAnimationFrame\` avoids redundant React commits during high-speed LLM bursts.`,
+      answer: `Abhishek pairs production **Server-Sent Events (SSE) + Redis** experience at **Tata 1MG** with high-FPS React rendering patterns [1]:\n\n1. **Production SSE + Redis (Tata 1MG):** Built a real-time notification pipeline that cut order SLA breaches by **20%** and enabled **1-hour deliveries** [1].\n2. **Hyper-Local Geo & Mapping Engine:** Spearheaded Tata 1MG's Google Mapping Engine (React, AWS, custom NPM package) to define warehouse service zones [2].\n3. **60fps Token Streaming Pattern:** In the AI UX Lab (/lab), you can test how coalescing SSE chunks with \`requestAnimationFrame\` avoids redundant React commits during high-speed LLM bursts.`,
       citations: [
         {
           id: "1",
