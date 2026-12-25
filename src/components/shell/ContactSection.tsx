@@ -6,33 +6,8 @@ import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client
 import { trackEvent } from "@/lib/analytics";
 import { useShell } from "./ShellContext";
 
-const topicDrafts = {
-  project: {
-    label: "Build a Project",
-    blurb:
-      "Have an AI product, interactive web app, or frontend architecture challenge you want to bring to life? Tell me a bit about what you're building.",
-    draft:
-      "Hi Abhishek — I have a project idea I'd love to build together. Would you be open to a quick 20-minute chat this week to talk through scope and architecture?",
-  },
-  coffee: {
-    label: "Grab a Coffee",
-    blurb:
-      "In Gurugram / Delhi or up for a virtual coffee? I'm always happy to meet builders, trade notes on AI UX, or talk shop.",
-    draft:
-      "Hey Abhishek — would love to grab a coffee (virtual or around Gurugram/Delhi) and swap notes on AI interfaces, React, and frontend engineering.",
-  },
-  hiring: {
-    label: "Hiring / Role",
-    blurb:
-      "Looking for a Senior or Staff AI Frontend Engineer to lead frontend delivery? Let's connect.",
-    draft:
-      "Hi Abhishek — we're hiring for a Senior/Staff AI Frontend role and were impressed by your work on real-time SSE systems and AI dashboards. Are you free for an intro call?",
-  },
-};
-
 export function ContactSection() {
   const { copiedEmail, copyEmail } = useShell();
-  const [contactTopic, setContactTopic] = useState<"project" | "coffee" | "hiring">("project");
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
@@ -55,7 +30,6 @@ export function ContactSection() {
         body: JSON.stringify({
           name: contactName,
           email: contactEmail,
-          topic: contactTopic,
           message: contactMessage,
         }),
       });
@@ -69,7 +43,6 @@ export function ContactSection() {
           delivered: Boolean(data.delivered),
         });
         trackEvent("contact_submitted", {
-          topic: contactTopic,
           delivered: Boolean(data.delivered),
         });
       }
@@ -89,7 +62,7 @@ export function ContactSection() {
       <div className="lg:col-span-5 space-y-5">
         <div>
           <div className="rv-kicker text-[var(--rv-emerald)]">
-            05 • GET IN TOUCH
+            GET IN TOUCH
           </div>
           <h2 className="rv-serif mt-2 text-3xl sm:text-4xl text-[var(--rv-ink)]">
             Let&apos;s build something together.
@@ -179,40 +152,7 @@ export function ContactSection() {
           <span className="rv-kicker text-[var(--rv-accent)]">
             Start a Conversation
           </span>
-          <button
-            type="button"
-            onClick={() => setContactMessage(topicDrafts[contactTopic].draft)}
-            className="font-mono text-[11px] text-[var(--rv-accent)] hover:underline cursor-pointer"
-          >
-            <span aria-hidden="true">✦</span> Auto-draft message
-          </button>
         </div>
-
-        {/* Topic / Intent Pills */}
-        <div className="flex flex-wrap gap-2 mb-3">
-          {(["project", "coffee", "hiring"] as const).map((key) => (
-            <button
-              key={key}
-              type="button"
-              aria-pressed={contactTopic === key}
-              onClick={() => {
-                setContactTopic(key);
-                setContactResult(null);
-              }}
-              className={`border px-3 py-1.5 font-mono text-[11px] transition cursor-pointer ${
-                contactTopic === key
-                  ? "border-[var(--rv-accent)] bg-[var(--rv-accent)] text-[var(--rv-on-accent)]"
-                  : "border-[var(--rv-rule)] bg-[var(--rv-wash)] text-[var(--rv-ink)] hover:border-[var(--rv-accent)]"
-              }`}
-            >
-              {topicDrafts[key].label}
-            </button>
-          ))}
-        </div>
-
-        <p className="text-xs text-[var(--rv-muted)] mb-4">
-          {topicDrafts[contactTopic].blurb}
-        </p>
 
         {contactResult ? (
           <div data-clarity-mask="true" className="ph-no-capture rv-callout space-y-3">
@@ -296,7 +236,7 @@ export function ContactSection() {
                 required
                 value={contactMessage}
                 onChange={(e) => setContactMessage(e.target.value)}
-                placeholder={topicDrafts[contactTopic].draft}
+                placeholder="Say hello, or tell me what you're building"
                 className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
               />
             </div>
