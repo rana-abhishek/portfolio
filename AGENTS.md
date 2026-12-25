@@ -38,10 +38,10 @@ Adapted from Karpathy's LLM coding guidelines (repo guardrails and Paperclip gat
 ### Editorial Design System & Themes
 - **Fonts:** Self-hosted `localFont` files in `src/app/fonts/` exposed as `--font-playfair` (400 normal & italic), `--font-dm-sans` (one variable file, weights 400 to 600, upright), and `--font-dm-mono` (400). Do not swap in runtime Google Fonts fetches.
 - **Theme Tokens (`src/app/globals.css`):** Support both `[data-theme="paper"]` (default light) and `[data-theme="dark"]` using existing `--rv-*` custom properties:
-  - Surfaces & text: `--rv-paper`, `--rv-surface`, `--rv-surface-alt`, `--rv-ink`, `--rv-muted`, `--rv-rule`, `--rv-wash`, `--rv-code-bg`, `--rv-code-ink`, `--rv-utility-height`
+  - Surfaces & text: `--rv-paper`, `--rv-surface`, `--rv-surface-alt`, `--rv-ink`, `--rv-muted`, `--rv-rule`, `--rv-wash`, `--rv-code-bg`, `--rv-code-ink`
   - Accents: `--rv-accent`, `--rv-accent-soft`, `--rv-emerald`, `--rv-emerald-soft`, `--rv-amber`, `--rv-amber-soft`
 - **Shared Utility Classes:** `.rv-serif`, `.rv-kicker`, `.rv-callout`, `.streaming-cursor`, `.rv-no-print`
-- **UX Hygiene:** Preserve the `Escape` key for any remaining dialogs, `RAIL_NAV` section IDs (`overview`, `projects`, `experience`, `contact` — the home page has exactly these 4: overview, projects, experience, contact) in `src/components/PortfolioShell.tsx`, reduced-motion safety (`NeuralCanvas`), mobile clearance (`390px` viewport, bottom `--rv-utility-height`), and `@media print` CV styles.
+- **UX Hygiene:** Preserve the `Escape` key for any remaining dialogs, `RAIL_NAV` section IDs (`overview`, `projects`, `experience`, `contact` — the home page has exactly these 4: overview, projects, experience, contact) in `src/components/PortfolioShell.tsx`, reduced-motion safety, a usable `390px` mobile layout with no content hidden behind fixed elements, and `@media print` CV styles.
 
 ### Folder Boundaries & Parallel Lanes
 Assign non-overlapping lanes (or isolated git worktrees) when running agents in parallel:

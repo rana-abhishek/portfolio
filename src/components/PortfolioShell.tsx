@@ -7,7 +7,9 @@ import { RailActions } from "@/components/shell/RailActions";
 import { Hero } from "@/components/shell/Hero";
 import { ProjectsSection } from "@/components/shell/ProjectsSection";
 import { ContactSection } from "@/components/shell/ContactSection";
-import { UtilityBar } from "@/components/shell/UtilityBar";
+
+const footerLink =
+  "underline underline-offset-4 hover:text-[var(--rv-accent)]";
 
 export function PortfolioShell() {
   return (
@@ -36,10 +38,6 @@ export function PortfolioShell() {
               </a>
             </div>
 
-            <div className="hidden md:block rv-kicker">
-              AI Frontend / Real-Time SSE / Web Architecture
-            </div>
-
             <HeaderActions />
           </header>
 
@@ -49,7 +47,7 @@ export function PortfolioShell() {
           <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
             {/* Sticky Left Editorial Rail */}
             <aside className="rv-no-print hidden lg:block border-r border-[var(--rv-rule)] py-7 pr-6">
-              <div className="sticky top-7 flex max-h-[calc(100svh-var(--rv-utility-height)-2.5rem)] flex-col overflow-y-auto px-1">
+              <div className="sticky top-7 flex max-h-[calc(100svh-2.5rem)] flex-col overflow-y-auto px-1">
                 <div className="rv-kicker">Professional Profile</div>
                 <a
                   href="#overview"
@@ -76,13 +74,13 @@ export function PortfolioShell() {
 
               <ProjectsSection />
 
-              {/* 03 The Trajectory */}
+              {/* The Trajectory */}
               <section
                 id="experience"
                 className="py-12 border-t border-[var(--rv-rule)] scroll-mt-8"
               >
                 <div className="rv-kicker text-[var(--rv-accent)]">
-                  03 • EXPERIENCE &amp; PROGRESSION
+                  EXPERIENCE &amp; PROGRESSION
                 </div>
                 <h2 className="rv-serif mt-2 text-3xl text-[var(--rv-ink)]">
                   The trajectory.
@@ -183,23 +181,24 @@ export function PortfolioShell() {
 
               <ContactSection />
 
-              <footer className="border-t-2 border-[var(--rv-ink)] py-7 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-muted)]">
-                <span>
-                  Next.js App Router • React 19 •{" "}
-                  {PORTFOLIO_DATA.identity.name}
-                </span>
-                <span>
-                  <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
-                    Privacy
-                  </Link>{" "}
-                  • {PORTFOLIO_DATA.identity.resumeNote}
-                </span>
+              <footer className="border-t-2 border-[var(--rv-ink)] py-7 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-muted)]">
+                <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                  <Link href="/writing" className={footerLink}>Writing</Link>
+                  <Link href="/resume" className={footerLink}>Resume</Link>
+                  <Link href="/privacy" className={footerLink}>Privacy</Link>
+                  <a
+                    href={PORTFOLIO_DATA.identity.github}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className={footerLink}
+                  >
+                    GitHub
+                  </a>
+                </nav>
               </footer>
             </main>
           </div>
         </div>
-
-        <UtilityBar />
       </div>
     </ShellProvider>
   );

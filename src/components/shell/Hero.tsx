@@ -1,5 +1,4 @@
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { NeuralCanvas } from "@/components/NeuralCanvas";
 
 export function Hero() {
   const { hero } = PORTFOLIO_DATA;
@@ -7,20 +6,15 @@ export function Hero() {
   return (
     <section
       id="overview"
-      className="relative overflow-hidden border-b border-[var(--rv-rule)] pb-12 pt-2 scroll-mt-8"
+      className="border-b border-[var(--rv-rule)] pb-12 pt-2 scroll-mt-8"
     >
-      <NeuralCanvas />
-      <div className="relative">
-        <div className="inline-flex items-center gap-2 border border-[var(--rv-emerald)]/35 bg-[var(--rv-emerald-soft)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-emerald)]">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--rv-emerald)] animate-pulse" />
+      <div>
+        <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--rv-muted)]">
           {PORTFOLIO_DATA.identity.availability}
-        </div>
+        </p>
 
         <div className="mt-7 max-w-3xl">
-          <div className="rv-kicker text-[var(--rv-accent)] text-balance">
-            01 • {hero.badge}
-          </div>
-          <h1 className="rv-serif mt-3 text-[clamp(40px,5vw,64px)] leading-[1.12] text-[var(--rv-ink)]">
+          <h1 className="rv-serif text-[clamp(40px,5vw,64px)] leading-[1.12] text-[var(--rv-ink)]">
             <span className="block text-[var(--rv-accent)]">
               {PORTFOLIO_DATA.identity.name}
             </span>{" "}
