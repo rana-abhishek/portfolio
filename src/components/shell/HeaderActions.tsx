@@ -7,11 +7,11 @@ import { useShell } from "./ShellContext";
 export function HeaderActions() {
   const { theme, toggleTheme } = useShell();
   return (
-    <div className="rv-no-print flex items-center gap-2.5">
+    <div className="rv-no-print flex items-center gap-2 sm:gap-2.5">
       <Link
         href="/writing"
         onClick={() => trackEvent("writing_link_clicked", { placement: "masthead" })}
-        className="border border-[var(--rv-rule)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
+        className="border border-[var(--rv-rule)] px-2 sm:px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
       >
         Writing
       </Link>
@@ -19,7 +19,7 @@ export function HeaderActions() {
         type="button"
         onClick={toggleTheme}
         aria-label={theme === "paper" ? "Switch to dark theme" : "Switch to paper theme"}
-        className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition cursor-pointer"
+        className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2 sm:px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition cursor-pointer"
       >
         <span aria-hidden="true">{theme === "paper" ? "◐" : "☀"}</span>{" "}
         {theme === "paper" ? "Dark" : "Paper"}

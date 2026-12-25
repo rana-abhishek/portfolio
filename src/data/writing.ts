@@ -141,7 +141,7 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "paragraph",
-        text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. The Copilot that used to run on this site was designed so the structured, trustworthy parts of an answer (citations, tool traces, UI cards) never depended on a model. A model, when configured, only replaced the narrative text with its own answer.",
+        text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. The Copilot that used to run on this site was designed so the structured parts of an answer (citations, tool traces, UI cards) never depended on a model. A model, when configured, only replaced the narrative text with its own answer.",
       },
       {
         type: "callout",
@@ -206,7 +206,7 @@ if (gemini) {
       { type: "heading", text: "Why grounding stayed local" },
       {
         type: "paragraph",
-        text: "Citations and cards were built from the same typed data module that rendered the page (src/data/portfolio.ts). A live model never supplied the citation list: it only supplied narrative text. That is also why the portfolio data and the engine had to be edited together.",
+        text: "Citations and most cards were built from the same typed data module that rendered the page (src/data/portfolio.ts); the role-fit card's labels and notes were hardcoded in the engine. A live model never supplied the citation list: it only supplied narrative text. That is also why the portfolio data and the engine had to be edited together.",
       },
       {
         type: "callout",
