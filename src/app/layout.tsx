@@ -13,11 +13,7 @@ const playfair = localFont({
 });
 
 const dmSans = localFont({
-  src: [
-    { path: "./fonts/dm-sans-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/dm-sans-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/dm-sans-600.woff2", weight: "600", style: "normal" },
-  ],
+  src: [{ path: "./fonts/dm-sans-wght.woff2", weight: "400 600", style: "normal" }],
   variable: "--font-dm-sans",
   adjustFontFallback: "Arial",
   display: "swap",
