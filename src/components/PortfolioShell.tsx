@@ -25,7 +25,7 @@ export function PortfolioShell() {
 
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
           {/* Masthead */}
-          <header className="flex flex-wrap items-center justify-between gap-2 sm:gap-4 border-b-2 border-[var(--rv-ink)] py-7">
+          <header className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 border-b-2 border-[var(--rv-ink)] py-7">
             <div className="flex items-baseline gap-3">
               <a
                 href="#overview"
@@ -93,27 +93,27 @@ export function PortfolioShell() {
                       className="rounded-xl border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-xs text-[var(--rv-accent)]">
+                        <span className="font-mono text-xs text-[var(--rv-accent)] max-sm:text-[13px]">
                           {exp.era}
                         </span>
-                        <span className="font-mono text-xs text-[var(--rv-muted)]">
+                        <span className="font-mono text-xs text-[var(--rv-muted)] max-sm:text-[13px]">
                           {exp.period}
                         </span>
                       </div>
                       <h3 className="rv-serif mt-1.5 text-2xl text-[var(--rv-ink)]">
                         {exp.role}
                       </h3>
-                      <div className="text-xs text-[var(--rv-muted)] mt-0.5">
+                      <div className="text-xs text-[var(--rv-muted)] mt-0.5 max-sm:text-sm">
                         {[exp.company, exp.location].filter(Boolean).join(" • ")}
                       </div>
-                      <p className="mt-3 text-sm text-[var(--rv-muted)] leading-relaxed">
+                      <p className="mt-3 text-sm text-[var(--rv-muted)] leading-relaxed max-sm:text-[15px]">
                         {exp.summary}
                       </p>
                       <ul className="mt-3 space-y-1.5">
                         {exp.highlights.map((h) => (
                           <li
                             key={h}
-                            className="flex items-start gap-2 text-xs text-[var(--rv-ink)]"
+                            className="flex items-start gap-2 text-xs text-[var(--rv-ink)] max-sm:text-[15px] max-sm:leading-relaxed"
                           >
                             <span aria-hidden="true" className="text-[var(--rv-accent)] mt-0.5">•</span>
                             <span>{h}</span>
@@ -124,7 +124,7 @@ export function PortfolioShell() {
                         {exp.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="rounded border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-2 py-0.5 font-mono text-[11px] text-[var(--rv-muted)]"
+                            className="rounded border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-2 py-0.5 font-mono text-[11px] text-[var(--rv-muted)] max-sm:text-xs"
                           >
                             {tech}
                           </span>
@@ -143,17 +143,17 @@ export function PortfolioShell() {
                             <h3 className="rv-serif text-lg text-[var(--rv-ink)]">
                               {grp.group}
                             </h3>
-                            <p className="mt-0.5 text-xs text-[var(--rv-muted)]">
+                            <p className="mt-0.5 text-xs text-[var(--rv-muted)] max-sm:text-sm">
                               {grp.focus}
                             </p>
                             <ul className="mt-3 space-y-1.5">
                               {grp.skills.map((skill) => (
                                 <li
                                   key={skill.name}
-                                  className="flex items-baseline justify-between gap-3 text-xs text-[var(--rv-ink)]"
+                                  className="flex items-baseline justify-between gap-3 text-xs text-[var(--rv-ink)] max-sm:text-[15px] max-sm:leading-relaxed"
                                 >
                                   <span>{skill.name}</span>
-                                  <span className="font-mono text-[11px] text-[var(--rv-accent)] shrink-0">
+                                  <span className="font-mono text-[11px] text-[var(--rv-accent)] shrink-0 max-sm:text-xs">
                                     {skill.years}
                                   </span>
                                 </li>
@@ -171,7 +171,7 @@ export function PortfolioShell() {
                       <h3 className="rv-serif mt-1.5 text-xl text-[var(--rv-ink)]">
                         {PORTFOLIO_DATA.identity.education.degree}
                       </h3>
-                      <div className="mt-1 text-xs text-[var(--rv-muted)]">
+                      <div className="mt-1 text-xs text-[var(--rv-muted)] max-sm:text-sm">
                         {PORTFOLIO_DATA.identity.education.institution} •{" "}
                         {PORTFOLIO_DATA.identity.education.location}
                       </div>
@@ -181,7 +181,7 @@ export function PortfolioShell() {
 
               <ContactSection />
 
-              <footer className="border-t-2 border-[var(--rv-ink)] py-7 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-muted)]">
+              <footer className="border-t-2 border-[var(--rv-ink)] py-7 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-muted)] max-sm:text-xs">
                 <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
                   <Link href="/writing" className={footerLink}>Writing</Link>
                   <Link href="/resume" className={footerLink}>Resume</Link>
