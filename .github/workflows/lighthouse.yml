@@ -13,8 +13,9 @@ permissions:
   contents: read
 
 env:
-  # Report-only while "false": limits are reported but never fail the check.
-  LH_BLOCKING: "false"
+  # Blocking while "true": a failed limit fails the audit job. Set to "false" to
+  # go back to report-only (limits are reported but never fail the check).
+  LH_BLOCKING: "true"
   # Keeps PostHog and Clarity off so CI visits do not reach real analytics.
   NEXT_PUBLIC_VERCEL_ENV: preview
 
@@ -32,7 +33,7 @@ jobs:
       - name: Skip docs-only changes
         id: changes
         run: |
-          files=$(git diff --name-only HEAD^1 HEAD)
+          files=$(git diff --no-renames --name-only HEAD^1 HEAD)
           if echo "$files" | grep -qvE '\.md$|^\.agents/|^docs/'; then
             echo "site=true" >> "$GITHUB_OUTPUT"
           fi
@@ -75,6 +76,9 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # Pinned, locked install of the Lighthouse CI CLI (kept out of the root package.json).
+      - run: npm ci --prefix .github/lhci
+
       # Chrome only uses HTTP/2 over TLS, so audit through a local HTTPS + h2 proxy
       # in front of `next start` (lhci starts it on port 3000). Lighthouse then models
       # h2 multiplexing, as on the real deployment, instead of 6 HTTP/1.1 connections.
@@ -89,12 +93,14 @@ jobs:
       - name: Run Lighthouse (mobile, 5 runs)
         env:
           PAGE: ${{ matrix.path }}
-        run: npx -y @lhci/cli@0.15.1 collect --config=.github/lighthouserc.json --url="https://localhost:3443$PAGE"
+        run: .github/lhci/node_modules/.bin/lhci collect --config=.github/lighthouserc.json --url="https://localhost:3443$PAGE"
 
       - name: Summarize medians
         env:
           PAGE: ${{ matrix.path }}
         run: |
+          # Default bash has no pipefail, so without it `tee` would hide a node failure.
+          set -o pipefail
           node -e '
             const fs = require("fs");
             const runs = fs.readdirSync(".lighthouseci").filter((f) => /^lhr-.*\.json$/.test(f))
@@ -108,7 +114,14 @@ jobs:
 
       - name: Check limits
         continue-on-error: ${{ env.LH_BLOCKING != 'true' }}
-        run: npx -y @lhci/cli@0.15.1 assert --config=.github/lighthouserc.json
+        run: |
+          # An empty or partial collect must fail, not pass the assert.
+          count=$(find .lighthouseci -maxdepth 1 -name 'lhr-*.json' | wc -l)
+          if [ "$count" -ne 5 ]; then
+            echo "Expected 5 lhr-*.json files in .lighthouseci, found $count" >&2
+            exit 1
+          fi
+          .github/lhci/node_modules/.bin/lhci assert --config=.github/lighthouserc.json
 
   result:
     # The single check to mark as required once blocking is turned on.
