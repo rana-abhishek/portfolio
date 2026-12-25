@@ -148,10 +148,8 @@ export function ContactSection() {
 
       {/* 30-Second Quick Note / Coffee / Project Form */}
       <div className="lg:col-span-7 border border-[var(--rv-rule)] bg-[var(--rv-surface)] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <span className="rv-kicker text-[var(--rv-accent)]">
-            Start a Conversation
-          </span>
+        <div className="rv-kicker text-[var(--rv-accent)] mb-4">
+          Start a Conversation
         </div>
 
         {contactResult ? (

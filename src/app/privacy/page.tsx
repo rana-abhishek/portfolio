@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
           <h2 className={heading}>Contact form</h2>
           <p>
-            When you send a note, your name, message, chosen topic and email
+            When you send a note, your name, message and email
             address (if you give one) are sent to my inbox through Resend, an
             email service. I use them to read and answer your note. I keep notes
             for up to 12 months, unless we are still in touch.
