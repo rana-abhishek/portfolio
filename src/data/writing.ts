@@ -23,7 +23,7 @@ export const ARTICLES: Article[] = [
     slug: "60fps-llm-streaming-react-ring-buffers-raf",
     title: "Locked 60fps LLM Streaming in React: Ring Buffers & requestAnimationFrame Coalescing",
     description:
-      "Why per-token setState hurts while an LLM streams, and how buffering SSE chunks and flushing them once per frame keeps React commits predictable. Grounded in this portfolio's AI UX Lab and Copilot code.",
+      "Why per-token setState hurts while an LLM streams, and how buffering SSE chunks and flushing them once per frame keeps React commits predictable. Grounded in the code of this portfolio's retired AI UX Lab and Copilot.",
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-25",
     readingTimeMinutes: 6,
@@ -33,29 +33,34 @@ export const ARTICLES: Article[] = [
       {
         type: "callout",
         title: "Editor's note (December 2026)",
-        text: "The copilot and AI UX lab described here were retired from this site. The code is preserved at https://github.com/rana-abhishek/portfolio/tree/2ba7356cb201bd0fb4431b42120e932aaa53f241.",
+        text: "The Copilot and AI UX Lab described here were retired from this site. File paths in this article refer to the last commit that included them.",
+      },
+      {
+        type: "link",
+        text: "Browse the archived code on GitHub",
+        href: "https://github.com/rana-abhishek/portfolio/tree/2ba7356cb201bd0fb4431b42120e932aaa53f241",
       },
       {
         type: "paragraph",
         text: "LLM responses arrive as a burst of small chunks. If every chunk calls setState, React reconciles the whole message tree once per chunk, and at high token rates that work competes with scrolling and input. The fix is to decouple network ingestion from rendering: write chunks into a mutable buffer as they arrive, and commit to React at most once per frame.",
       },
-      { type: "heading", text: "What this site actually ships" },
+      { type: "heading", text: "What this site actually shipped" },
       {
         type: "paragraph",
-        text: "Being precise matters here, so this is what the code in this repository does today:",
+        text: "Being precise matters here, so this is what the code did before it was retired:",
       },
       {
         type: "list",
         items: [
-          "The live Copilot (src/components/AiCopilot.tsx) reads the SSE response with a ReadableStream reader, splits on blank lines, and calls setMessages for each token event. That is the naive baseline: one state update per event.",
-          "The route handler (src/app/api/chat/route.ts) already coalesces on the server: it streams the answer one word (plus its trailing space) per token event, 22ms apart.",
-          "The AI UX Lab (src/components/AiUxLab.tsx) is a controlled comparison. In 'naive' mode every word is committed immediately. In 'raf' mode words accumulate in a mutable string and are committed every fourth tick.",
+          "The Copilot (src/components/AiCopilot.tsx) read the SSE response with a ReadableStream reader, split on blank lines, and called setMessages for each token event. That is the naive baseline: one state update per event.",
+          "The route handler (src/app/api/chat/route.ts) already coalesced on the server: it streamed the answer one word (plus its trailing space) per token event, 22ms apart.",
+          "The AI UX Lab (src/components/AiUxLab.tsx) was a controlled comparison. In 'naive' mode every word was committed immediately. In 'raf' mode words accumulated in a mutable string and were committed every fourth tick.",
         ],
       },
       {
         type: "callout",
         title: "Honest caveat",
-        text: "The Lab's batching is driven by setInterval, not requestAnimationFrame, and its frame-time readout is a simulated display value, not a measurement from the Performance API. Treat the Lab as an illustration of commit counts, not as a benchmark. The article below shows the rAF version of the pattern so you can measure it in your own app.",
+        text: "The Lab's batching was driven by setInterval, not requestAnimationFrame, and its frame-time readout was a simulated display value, not a measurement from the Performance API. Treat the Lab code as an illustration of commit counts, not as a benchmark. The article below shows the rAF version of the pattern so you can measure it in your own app.",
       },
       { type: "heading", text: "The buffer" },
       {
@@ -100,7 +105,7 @@ export const ARTICLES: Article[] = [
       { type: "heading", text: "Keep finished markdown stable" },
       {
         type: "paragraph",
-        text: "Coalescing reduces how often you commit; memoization reduces what each commit costs. Only the trailing block of a streaming message changes, so completed blocks should not re-render. The Copilot's MarkdownText component marks only the last block with the streaming cursor class, which is the hook you would pair with React.memo on earlier blocks.",
+        text: "Coalescing reduces how often you commit; memoization reduces what each commit costs. Only the trailing block of a streaming message changes, so completed blocks should not re-render. The Copilot's MarkdownText component marked only the last block with the streaming cursor class, which is the hook you would pair with React.memo on earlier blocks.",
       },
       { type: "heading", text: "How to verify it yourself" },
       {
@@ -117,7 +122,7 @@ export const ARTICLES: Article[] = [
     slug: "zero-key-rag-portfolio-nextjs-16-genui-cards",
     title: "Zero-Key RAG Portfolios in Next.js 16: Grounded GenUI Cards Without an LLM API Key",
     description:
-      "How this portfolio's chat route builds grounded answers, citations and generative UI cards locally, and only upgrades the narrative when a Gemini or OpenAI key exists, all over one SSE contract.",
+      "How this portfolio's retired chat route built grounded answers, citations and generative UI cards locally, and only upgraded the narrative when a Gemini or OpenAI key existed, all over one SSE contract.",
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-25",
     readingTimeMinutes: 7,
@@ -127,24 +132,29 @@ export const ARTICLES: Article[] = [
       {
         type: "callout",
         title: "Editor's note (December 2026)",
-        text: "The copilot and AI UX lab described here were retired from this site. The code is preserved at https://github.com/rana-abhishek/portfolio/tree/2ba7356cb201bd0fb4431b42120e932aaa53f241.",
+        text: "The Copilot and AI UX Lab described here were retired from this site. File paths in this article refer to the last commit that included them.",
+      },
+      {
+        type: "link",
+        text: "Browse the archived code on GitHub",
+        href: "https://github.com/rana-abhishek/portfolio/tree/2ba7356cb201bd0fb4431b42120e932aaa53f241",
       },
       {
         type: "paragraph",
-        text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. This site's Copilot is designed so the structured, trustworthy parts of an answer (citations, tool traces, UI cards) never depend on a model. A model, when configured, only rewrites the narrative.",
+        text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. The Copilot that used to run on this site was designed so the structured, trustworthy parts of an answer (citations, tool traces, UI cards) never depended on a model. A model, when configured, only rewrote the narrative.",
       },
       { type: "heading", text: "The fallback chain" },
       {
         type: "paragraph",
-        text: "The POST handler in src/app/api/chat/route.ts runs this sequence:",
+        text: "The POST handler in src/app/api/chat/route.ts ran this sequence:",
       },
       {
         type: "list",
         items: [
-          "buildLocalAiResponse(prompt, mode) in src/lib/ai-engine.ts always runs first. It matches the prompt to a topic and returns an AiStreamPayload: tools used, an answer, citations, cards and follow-up suggestions, with mode 'local-rag'.",
-          "If GEMINI_API_KEY is set, tryLiveGeminiText() asks Gemini for text. On success the payload's answer is replaced and mode becomes 'gemini'.",
-          "Otherwise, if OPENAI_API_KEY is set, tryLiveOpenAiText() does the same and mode becomes 'openai'.",
-          "If neither returns text, the local answer is streamed as-is. No key is required and nothing is left empty.",
+          "buildLocalAiResponse(prompt, mode) in src/lib/ai-engine.ts always ran first. It matched the prompt to a topic and returned an AiStreamPayload: tools used, an answer, citations, cards and follow-up suggestions, with mode 'local-rag'.",
+          "If GEMINI_API_KEY was set, tryLiveGeminiText() asked Gemini for text. On success the payload's answer was replaced and mode became 'gemini'.",
+          "Otherwise, if OPENAI_API_KEY was set, tryLiveOpenAiText() did the same and mode became 'openai'.",
+          "If neither returned text, the local answer was streamed as-is. No key was required and nothing was left empty.",
         ],
       },
       {
@@ -168,7 +178,7 @@ if (gemini) {
       { type: "heading", text: "One typed payload" },
       {
         type: "paragraph",
-        text: "Because every path produces an AiStreamPayload, the client has a single contract. GenerativeCard is a discriminated union (projects, timeline, skills, role_fit, architecture), so the UI can switch on card.type and TypeScript checks every case.",
+        text: "Because every path produced an AiStreamPayload, the client had a single contract. GenerativeCard was a discriminated union (projects, timeline, skills, role_fit, architecture), so the UI could switch on card.type and let TypeScript narrow each case.",
       },
       {
         type: "code",
@@ -186,17 +196,17 @@ if (gemini) {
       { type: "heading", text: "The SSE event order" },
       {
         type: "paragraph",
-        text: "The handler emits named events from a ReadableStream: tool_start and tool_result for each tool, token events carrying the answer in small deltas, then citations, one ui_card event per card, and finally done with the mode and suggestions. The client parses frames by splitting on blank lines and dispatching on the event name.",
+        text: "The handler emitted named events from a ReadableStream: tool_start and tool_result for each tool, token events carrying the answer in small deltas, then citations, one ui_card event per card, and finally done with the mode and suggestions. The client parsed frames by splitting on blank lines and dispatching on the event name.",
       },
-      { type: "heading", text: "Why grounding stays local" },
+      { type: "heading", text: "Why grounding stayed local" },
       {
         type: "paragraph",
-        text: "Citations and cards are built from the same typed data module that renders the page (src/data/portfolio.ts). A live model never invents a citation because it never produces one: it only supplies narrative text. That is also why the portfolio data and the engine must be edited together.",
+        text: "Citations and cards were built from the same typed data module that renders the page (src/data/portfolio.ts). A live model never supplied the citation list: it only supplied narrative text. That is also why the portfolio data and the engine had to be edited together.",
       },
       {
         type: "callout",
         title: "Scope of 'RAG' here",
-        text: "Retrieval is keyword and topic matching over a small curated knowledge base, not vector search. That is the right size for a personal site, and it keeps the demo deterministic and free of keys. Swap the retrieval step for embeddings if your corpus grows.",
+        text: "Retrieval was keyword and topic matching over a small curated knowledge base, not vector search. That is the right size for a personal site, and it kept the local answers deterministic and free of keys. Swap the retrieval step for embeddings if your corpus grows.",
       },
     ],
   },

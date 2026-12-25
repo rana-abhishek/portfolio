@@ -1,11 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 import { useShell } from "./ShellContext";
 
 export function HeaderActions() {
   const { theme, toggleTheme } = useShell();
   return (
     <div className="rv-no-print flex items-center gap-2.5">
+      <Link
+        href="/writing"
+        onClick={() => trackEvent("writing_link_clicked", { placement: "masthead" })}
+        className="border border-[var(--rv-rule)] px-3 py-1.5 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
+      >
+        Writing
+      </Link>
       <button
         type="button"
         onClick={toggleTheme}
