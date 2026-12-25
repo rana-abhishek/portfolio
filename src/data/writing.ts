@@ -33,7 +33,7 @@ export const ARTICLES: Article[] = [
       {
         type: "callout",
         title: "Editor's note (December 2026)",
-        text: "The Copilot and AI UX Lab described here were retired from this site. File paths in this article refer to the last commit that included them.",
+        text: "The Copilot and AI UX Lab described here were retired from this site. File paths in this article refer to an archived commit that still included them.",
       },
       {
         type: "link",
@@ -53,7 +53,7 @@ export const ARTICLES: Article[] = [
         type: "list",
         items: [
           "The Copilot (src/components/AiCopilot.tsx) read the SSE response with a ReadableStream reader, split on blank lines, and called setMessages for each token event. That is the naive baseline: one state update per event.",
-          "The route handler (src/app/api/chat/route.ts) already coalesced on the server: it streamed the answer one word (plus its trailing space) per token event, 22ms apart.",
+          "The route handler (src/app/api/chat/route.ts) did not stream from the model: it waited for the complete answer, then replayed it one word (plus its trailing space) per token event, with a 22ms pause between events.",
           "The AI UX Lab (src/components/AiUxLab.tsx) was a controlled comparison. In 'naive' mode every word was committed immediately. In 'raf' mode words accumulated in a mutable string and were committed every fourth tick.",
         ],
       },
@@ -105,7 +105,7 @@ export const ARTICLES: Article[] = [
       { type: "heading", text: "Keep finished markdown stable" },
       {
         type: "paragraph",
-        text: "Coalescing reduces how often you commit; memoization reduces what each commit costs. Only the trailing block of a streaming message changes, so completed blocks should not re-render. The Copilot's MarkdownText component marked only the last block with the streaming cursor class, which is the hook you would pair with React.memo on earlier blocks.",
+        text: "Coalescing reduces how often you commit; memoization reduces what each commit costs. Only the trailing block of a streaming message changes, so completed blocks should not re-render. The Copilot's MarkdownText component marked only the last line with the streaming cursor class, which is the hook you would pair with React.memo on earlier blocks.",
       },
       { type: "heading", text: "How to verify it yourself" },
       {
@@ -132,7 +132,7 @@ export const ARTICLES: Article[] = [
       {
         type: "callout",
         title: "Editor's note (December 2026)",
-        text: "The Copilot and AI UX Lab described here were retired from this site. File paths in this article refer to the last commit that included them.",
+        text: "The Copilot and AI UX Lab described here were retired from this site. File paths in this article refer to an archived commit that still included them.",
       },
       {
         type: "link",
@@ -141,7 +141,12 @@ export const ARTICLES: Article[] = [
       },
       {
         type: "paragraph",
-        text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. The Copilot that used to run on this site was designed so the structured, trustworthy parts of an answer (citations, tool traces, UI cards) never depended on a model. A model, when configured, only rewrote the narrative.",
+        text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. The Copilot that used to run on this site was designed so the structured, trustworthy parts of an answer (citations, tool traces, UI cards) never depended on a model. A model, when configured, only replaced the narrative text with its own answer.",
+      },
+      {
+        type: "callout",
+        title: "Honest caveat",
+        text: "The tool traces were scripted, with fixed durations, and the role-fit score was a simple keyword heuristic with a high floor. Read them as an illustration of the UI contract, not as measurements.",
       },
       { type: "heading", text: "The fallback chain" },
       {
@@ -201,12 +206,12 @@ if (gemini) {
       { type: "heading", text: "Why grounding stayed local" },
       {
         type: "paragraph",
-        text: "Citations and cards were built from the same typed data module that renders the page (src/data/portfolio.ts). A live model never supplied the citation list: it only supplied narrative text. That is also why the portfolio data and the engine had to be edited together.",
+        text: "Citations and cards were built from the same typed data module that rendered the page (src/data/portfolio.ts). A live model never supplied the citation list: it only supplied narrative text. That is also why the portfolio data and the engine had to be edited together.",
       },
       {
         type: "callout",
         title: "Scope of 'RAG' here",
-        text: "Retrieval was keyword and topic matching over a small curated knowledge base, not vector search. That is the right size for a personal site, and it kept the local answers deterministic and free of keys. Swap the retrieval step for embeddings if your corpus grows.",
+        text: "Retrieval was keyword and topic matching that picked from a small curated knowledge base, not vector search. That is the right size for a personal site, and it kept the local answers deterministic and free of keys. Swap the retrieval step for embeddings if your corpus grows.",
       },
     ],
   },
