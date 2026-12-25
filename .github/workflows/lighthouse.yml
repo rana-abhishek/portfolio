@@ -75,10 +75,21 @@ jobs:
       - run: npm ci
       - run: npm run build
 
+      # Chrome only uses HTTP/2 over TLS, so audit through a local HTTPS + h2 proxy
+      # in front of `next start` (lhci starts it on port 3000). Lighthouse then models
+      # h2 multiplexing, as on the real deployment, instead of 6 HTTP/1.1 connections.
+      - name: Start HTTP/2 proxy
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj "/CN=localhost" \
+            -addext "subjectAltName=DNS:localhost,IP:127.0.0.1" \
+            -keyout "$RUNNER_TEMP/key.pem" -out "$RUNNER_TEMP/cert.pem"
+          node scripts/lighthouse-h2-proxy.mjs "$RUNNER_TEMP/key.pem" "$RUNNER_TEMP/cert.pem" 3443 3000 &
+          curl -sk --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null https://localhost:3443/
+
       - name: Run Lighthouse (mobile, 5 runs)
         env:
           PAGE: ${{ matrix.path }}
-        run: npx -y @lhci/cli@0.15.1 collect --config=.github/lighthouserc.json --url="http://localhost:3000$PAGE"
+        run: npx -y @lhci/cli@0.15.1 collect --config=.github/lighthouserc.json --url="https://localhost:3443$PAGE"
 
       - name: Summarize medians
         env:

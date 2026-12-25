@@ -4,7 +4,10 @@
       "startServerCommand": "npm start",
       "startServerReadyPattern": "Ready",
       "numberOfRuns": 5,
-      "settings": { "onlyCategories": ["performance", "accessibility", "best-practices", "seo"] }
+      "settings": {
+        "onlyCategories": ["performance", "accessibility", "best-practices", "seo"],
+        "chromeFlags": "--headless=new --ignore-certificate-errors"
+      }
     },
     "assert": {
       "assertMatrix": [

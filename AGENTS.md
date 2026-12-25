@@ -36,7 +36,7 @@ Adapted from Karpathy's LLM coding guidelines (repo guardrails and Paperclip gat
 - **Goal-Driven Execution:** Convert vague requests into verifiable criteria before editing (e.g., failing test → fix → pass when `test` exists; exact Node `22.x` CI output; `visual-qa` for UI/route/asset/header/analytics/runtime-dep changes; `code-reviewer` for all diffs).
 
 ### Editorial Design System & Themes
-- **Fonts:** Self-hosted `localFont` files in `src/app/fonts/` exposed as `--font-playfair` (400 normal & italic), `--font-dm-sans` (400, 500, 600), and `--font-dm-mono` (400). Do not swap in runtime Google Fonts fetches.
+- **Fonts:** Self-hosted `localFont` files in `src/app/fonts/` exposed as `--font-playfair` (400 normal & italic), `--font-dm-sans` (one variable file, weights 400 to 600, upright), and `--font-dm-mono` (400). Do not swap in runtime Google Fonts fetches.
 - **Theme Tokens (`src/app/globals.css`):** Support both `[data-theme="paper"]` (default light) and `[data-theme="dark"]` using existing `--rv-*` custom properties:
   - Surfaces & text: `--rv-paper`, `--rv-surface`, `--rv-surface-alt`, `--rv-ink`, `--rv-muted`, `--rv-rule`, `--rv-wash`, `--rv-code-bg`, `--rv-code-ink`, `--rv-utility-height`
   - Accents: `--rv-accent`, `--rv-accent-soft`, `--rv-emerald`, `--rv-emerald-soft`, `--rv-amber`, `--rv-amber-soft`
