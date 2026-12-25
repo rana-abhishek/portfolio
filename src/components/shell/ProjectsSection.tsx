@@ -24,10 +24,10 @@ export function ProjectsSection() {
           >
             <div>
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded border border-[var(--rv-accent)]/30 bg-[var(--rv-accent-soft)] px-2 py-0.5 font-mono text-[11px] text-[var(--rv-accent)]">
+                <span className="rounded border border-[var(--rv-accent)]/30 bg-[var(--rv-accent-soft)] px-2 py-0.5 font-mono text-[11px] text-[var(--rv-accent)] max-sm:text-xs">
                   {project.category}
                 </span>
-                <span className="font-mono text-xs text-[var(--rv-muted)]">
+                <span className="font-mono text-xs text-[var(--rv-muted)] max-sm:text-[13px]">
                   {project.timeframe}
                 </span>
               </div>
@@ -35,7 +35,7 @@ export function ProjectsSection() {
               <h3 className="rv-serif mt-3 text-xl text-[var(--rv-ink)]">
                 {project.title}
               </h3>
-              <p className="mt-2 text-sm text-[var(--rv-muted)] leading-relaxed">
+              <p className="mt-2 text-sm text-[var(--rv-muted)] leading-relaxed max-sm:text-[15px]">
                 {project.tagline}
               </p>
 
@@ -43,7 +43,7 @@ export function ProjectsSection() {
                 {project.impact.map((item) => (
                   <div
                     key={item}
-                    className="flex items-start gap-2 text-xs text-[var(--rv-ink)]"
+                    className="flex items-start gap-2 text-xs text-[var(--rv-ink)] max-sm:text-[15px] max-sm:leading-relaxed"
                   >
                     <span aria-hidden="true" className="text-[var(--rv-emerald)] mt-0.5">
                       ✓
@@ -60,14 +60,14 @@ export function ProjectsSection() {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-2 py-0.5 font-mono text-[10px] text-[var(--rv-muted)]"
+                    className="rounded border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-2 py-0.5 font-mono text-[10px] text-[var(--rv-muted)] max-sm:text-xs"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 text-xs font-medium">
+              <div className="flex items-center gap-3 text-xs font-medium max-sm:text-sm">
                 <Link
                   href={`/projects/${project.id}`}
                   className="text-[var(--rv-accent)] hover:underline underline-offset-4"

@@ -9,7 +9,7 @@ export function Hero() {
       id="overview"
       className="border-b border-[var(--rv-rule)] pb-12 pt-2 scroll-mt-8"
     >
-      <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--rv-muted)]">
+      <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--rv-muted)] max-sm:text-xs">
         {PORTFOLIO_DATA.identity.availability}
       </p>
 
@@ -28,11 +28,11 @@ export function Hero() {
       <div className="rv-no-print mt-7 flex flex-wrap items-center gap-3">
         <a
           href="#projects"
-          className="bg-[var(--rv-accent)] px-5 py-2.5 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition"
+          className="bg-[var(--rv-accent)] px-5 py-2.5 font-mono text-xs text-[var(--rv-on-accent)] max-sm:text-[13px] hover:opacity-90 transition"
         >
           See projects →
         </a>
-        <DownloadCvLink className="border border-[var(--rv-rule)] px-5 py-2.5 font-mono text-xs text-[var(--rv-ink)] hover:bg-[var(--rv-wash)] transition" />
+        <DownloadCvLink className="border border-[var(--rv-rule)] px-5 py-2.5 font-mono text-xs text-[var(--rv-ink)] max-sm:text-[13px] hover:bg-[var(--rv-wash)] transition" />
       </div>
 
       <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -45,7 +45,7 @@ export function Hero() {
             <div className="rv-serif mt-1.5 text-[30px] leading-tight text-[var(--rv-accent)]">
               {m.value}
             </div>
-            <div className="mt-1.5 text-xs text-[var(--rv-muted)] leading-relaxed">
+            <div className="mt-1.5 text-xs text-[var(--rv-muted)] leading-relaxed max-sm:text-sm">
               {m.detail}
             </div>
           </div>
