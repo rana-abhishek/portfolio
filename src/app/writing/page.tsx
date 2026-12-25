@@ -4,10 +4,13 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { getSortedArticles } from "@/data/writing";
 import { getSiteUrl } from "@/lib/site-url";
 
+const description =
+  "Engineering deep dives by Abhishek Rana on LLM streaming in React, grounded RAG and generative UI in Next.js.";
+const shareTitle = "Writing — Abhishek Rana";
+
 export const metadata: Metadata = {
   title: "Writing",
-  description:
-    "Engineering deep dives by Abhishek Rana on LLM streaming in React, grounded RAG and generative UI in Next.js.",
+  description,
   alternates: {
     canonical: "/writing",
     types: { "application/rss+xml": "/feed.xml" },
@@ -15,7 +18,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/writing",
-    title: "Writing — Abhishek Rana",
+    title: shareTitle,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description,
   },
 };
 
