@@ -17,14 +17,6 @@ export interface ProjectCaseStudy {
   architectureNodes: { step: string; detail: string }[];
 }
 
-export interface KnowledgeChunk {
-  id: string;
-  source: string;
-  section: string;
-  content: string;
-  tags: string[];
-}
-
 export const CLIENT_PORTFOLIO_DATA = {
   identity: {
     name: "Abhishek Rana",
@@ -148,47 +140,4 @@ export const CLIENT_PORTFOLIO_DATA = {
       ],
     },
   ] as ProjectCaseStudy[],
-
-  knowledgeChunks: [
-    {
-      id: "chunk-1",
-      source: "Tata 1MG: SSE + Redis Real-Time Notifications",
-      section: "Streaming & Alerting",
-      content:
-        "Abhishek built a real-time notification system at Tata 1MG using Redis and Server-Sent Events (SSE), decreasing order breaches by 20% and enabling 1-hour healthcare deliveries.",
-      tags: ["sse", "redis", "streaming", "real-time", "tata 1mg", "notifications"],
-    },
-    {
-      id: "chunk-2",
-      source: "Tata 1MG: Google Mapping Engine & Generic Form UI",
-      section: "Architecture & Leadership",
-      content:
-        "As SDE III leading 4 frontend developers, Abhishek spearheaded a Google Mapping Engine (React, AWS, NPM package) for warehouse service zones and built a low-code Generic Form UI library improving cross-app consistency by 20%.",
-      tags: ["leadership", "react", "maps", "npm", "design system", "generic form"],
-    },
-    {
-      id: "chunk-3",
-      source: "Nayan Technologies: AI Dashboards & Node.js SaaS API",
-      section: "AI Platform & Cloud Ops",
-      content:
-        "At Nayan Technologies (an AI platform for real-time road events), Abhishek created client & internal real-time AI performance dashboards (+20% daily users) and built a Node.js SaaS API serving 1,000+ AI requests/day.",
-      tags: ["ai", "dashboards", "nayan", "nodejs", "angular", "saas"],
-    },
-    {
-      id: "chunk-4",
-      source: "Nayan & True Web: SEO, Core Web Vitals & CI/CD",
-      section: "SEO & Web Performance",
-      content:
-        "Abhishek boosted Nayan's SEO score by 25% and traffic by 25% via a React revamp, improved Web Vitals by 20% (Nginx, SSL, New Relic, PM2 on AWS/GCP), cut deploys to 5 min via GitHub Actions, and reduced FID by 25% at True Web Solutions.",
-      tags: ["seo", "web vitals", "fid", "aws", "gcp", "github actions", "performance"],
-    },
-    {
-      id: "chunk-5",
-      source: "BlinkRx (BH): Core Web & Internal Dashboards",
-      section: "Current Role",
-      content:
-        "Since June 2024, Abhishek has been a Senior Software Engineer at BlinkRx (Blink Health) and technical lead on the core web team, leading the client-facing websites blinkrx.com and blinkhealth.com and the internal dashboards that support them. Stack: Next.js, React, Python, Terraform, AWS, Kubernetes, Docker and GitHub Actions CI/CD.",
-      tags: ["blinkrx", "blink health", "core web", "leadership", "dashboards", "current role"],
-    },
-  ] as KnowledgeChunk[],
 };

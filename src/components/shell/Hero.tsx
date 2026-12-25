@@ -39,12 +39,6 @@ export function Hero() {
             See projects →
           </a>
           <a
-            href="#copilot"
-            className="border border-[var(--rv-accent)]/40 bg-[var(--rv-paper)] px-5 py-2.5 font-mono text-xs text-[var(--rv-accent)] hover:bg-[var(--rv-wash)] transition"
-          >
-            Ask the copilot →
-          </a>
-          <a
             href="/resume.pdf"
             download="Abhishek-Rana-Resume.pdf"
             className="border border-[var(--rv-rule)] px-5 py-2.5 font-mono text-xs text-[var(--rv-ink)] hover:bg-[var(--rv-wash)] transition"

@@ -9,7 +9,7 @@ describe("sitemap", () => {
   const base = getSiteUrl();
 
   it("lists static pages", () => {
-    for (const path of ["", "/lab", "/resume", "/writing", "/privacy"]) {
+    for (const path of ["", "/resume", "/writing", "/privacy"]) {
       expect(urls).toContain(`${base}${path}`);
     }
   });

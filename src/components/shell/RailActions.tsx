@@ -5,7 +5,7 @@ import { trackEvent } from "@/lib/analytics";
 import { useShell } from "./ShellContext";
 
 export function RailActions() {
-  const { copiedEmail, copyEmail, triggerCopilotPrompt } = useShell();
+  const { copiedEmail, copyEmail } = useShell();
   return (
     <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-1.5 text-xs">
@@ -33,16 +33,6 @@ export function RailActions() {
           {copiedEmail ? "Copied" : "Email"}
         </button>
       </div>
-
-      <button
-        type="button"
-        onClick={() =>
-          triggerCopilotPrompt("Summarize Abhishek's 8+ years career trajectory")
-        }
-        className="w-full border border-[var(--rv-accent)]/35 bg-[var(--rv-wash)] px-3 py-2 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer"
-      >
-        <span aria-hidden="true">✦</span> 30-sec AI Briefing
-      </button>
 
       <a
         href="/resume.pdf"

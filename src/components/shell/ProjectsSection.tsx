@@ -3,10 +3,8 @@
 import { useState } from "react";
 import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
 import { trackEvent } from "@/lib/analytics";
-import { useShell } from "./ShellContext";
 
 export function ProjectsSection() {
-  const { triggerCopilotPrompt } = useShell();
   const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [expandedProject, setExpandedProject] = useState<string | null>(
     PORTFOLIO_DATA.projects[0].id,
@@ -170,17 +168,6 @@ export function ProjectsSection() {
                     className="text-[var(--rv-muted)] hover:text-[var(--rv-ink)] cursor-pointer"
                   >
                     {isOpen ? "Hide architecture" : "Architecture"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      triggerCopilotPrompt(
-                        `Explain the architecture and tradeoffs of ${project.title}`
-                      )
-                    }
-                    className="text-[var(--rv-accent)] hover:underline cursor-pointer"
-                  >
-                    Ask AI →
                   </button>
                 </div>
               </div>

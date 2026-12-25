@@ -25,11 +25,16 @@ export const ARTICLES: Article[] = [
     description:
       "Why per-token setState hurts while an LLM streams, and how buffering SSE chunks and flushing them once per frame keeps React commits predictable. Grounded in this portfolio's AI UX Lab and Copilot code.",
     publishedAt: "2026-12-23",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-25",
     readingTimeMinutes: 6,
     tags: ["React", "Streaming", "SSE", "Performance"],
     relatedProjectId: "tata-1mg-sse-notifications",
     blocks: [
+      {
+        type: "callout",
+        title: "Editor's note (December 2026)",
+        text: "The copilot and AI UX lab described here were retired from this site. The code is preserved at https://github.com/rana-abhishek/portfolio/tree/2ba7356cb201bd0fb4431b42120e932aaa53f241.",
+      },
       {
         type: "paragraph",
         text: "LLM responses arrive as a burst of small chunks. If every chunk calls setState, React reconciles the whole message tree once per chunk, and at high token rates that work competes with scrolling and input. The fix is to decouple network ingestion from rendering: write chunks into a mutable buffer as they arrive, and commit to React at most once per frame.",
@@ -106,11 +111,6 @@ export const ARTICLES: Article[] = [
           "Only then quote a number, and quote it with your device, throttling, and token rate.",
         ],
       },
-      {
-        type: "paragraph",
-        text: "You can see the commit-count difference between the two strategies in the AI UX Lab at /lab.",
-      },
-      { type: "link", text: "Try the streaming comparison in the AI UX Lab", href: "/lab" },
     ],
   },
   {
@@ -119,11 +119,16 @@ export const ARTICLES: Article[] = [
     description:
       "How this portfolio's chat route builds grounded answers, citations and generative UI cards locally, and only upgrades the narrative when a Gemini or OpenAI key exists, all over one SSE contract.",
     publishedAt: "2026-12-23",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-25",
     readingTimeMinutes: 7,
     tags: ["Next.js 16", "RAG", "Generative UI", "SSE"],
     relatedProjectId: "nayan-ai-dashboards",
     blocks: [
+      {
+        type: "callout",
+        title: "Editor's note (December 2026)",
+        text: "The copilot and AI UX lab described here were retired from this site. The code is preserved at https://github.com/rana-abhishek/portfolio/tree/2ba7356cb201bd0fb4431b42120e932aaa53f241.",
+      },
       {
         type: "paragraph",
         text: "A portfolio demo that breaks when an API key is missing, rate-limited or leaked is a poor demo. This site's Copilot is designed so the structured, trustworthy parts of an answer (citations, tool traces, UI cards) never depend on a model. A model, when configured, only rewrites the narrative.",
@@ -193,11 +198,6 @@ if (gemini) {
         title: "Scope of 'RAG' here",
         text: "Retrieval is keyword and topic matching over a small curated knowledge base, not vector search. That is the right size for a personal site, and it keeps the demo deterministic and free of keys. Swap the retrieval step for embeddings if your corpus grows.",
       },
-      {
-        type: "paragraph",
-        text: "Ask the Copilot about streaming, projects or a job description fit to see the tool trace, citations and cards arrive in order.",
-      },
-      { type: "link", text: "Open the live Copilot", href: "/#copilot" },
     ],
   },
 ];

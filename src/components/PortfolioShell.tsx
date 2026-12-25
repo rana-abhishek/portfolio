@@ -5,11 +5,9 @@ import { HeaderActions } from "@/components/shell/HeaderActions";
 import { MobileSectionNav, RailSectionNav } from "@/components/shell/SectionNav";
 import { RailActions } from "@/components/shell/RailActions";
 import { Hero } from "@/components/shell/Hero";
-import { CopilotSlot } from "@/components/shell/CopilotSlot";
 import { ProjectsSection } from "@/components/shell/ProjectsSection";
 import { ContactSection } from "@/components/shell/ContactSection";
 import { UtilityBar } from "@/components/shell/UtilityBar";
-import { CommandPalette } from "@/components/shell/CommandPalette";
 
 export function PortfolioShell() {
   return (
@@ -183,20 +181,14 @@ export function PortfolioShell() {
                 </div>
               </section>
 
-              <CopilotSlot />
-
               <ContactSection />
 
               <footer className="border-t-2 border-[var(--rv-ink)] py-7 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[var(--rv-muted)]">
                 <span>
-                  Next.js App Router • React 19 • SSE Generative UI •{" "}
+                  Next.js App Router • React 19 •{" "}
                   {PORTFOLIO_DATA.identity.name}
                 </span>
                 <span>
-                  <Link href="/lab" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
-                    AI UX lab
-                  </Link>{" "}
-                  •{" "}
                   <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
                     Privacy
                   </Link>{" "}
@@ -208,7 +200,6 @@ export function PortfolioShell() {
         </div>
 
         <UtilityBar />
-        <CommandPalette />
       </div>
     </ShellProvider>
   );

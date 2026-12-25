@@ -8,7 +8,6 @@ import { applyTheme, readDocumentTheme, type Theme } from "@/lib/theme";
 
 const NAV = [
   { label: "Projects", href: "/#projects", match: "/projects" },
-  { label: "Lab", href: "/lab", match: "/lab" },
   { label: "Writing", href: "/writing", match: "/writing" },
   { label: "Contact", href: "/#contact", match: null },
 ] as const;

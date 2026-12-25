@@ -84,18 +84,6 @@ export default function WritingIndexPage() {
           this site.
         </p>
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-          <Link
-            href="/lab"
-            className="text-[var(--rv-accent)] underline underline-offset-4"
-          >
-            AI UX Lab
-          </Link>
-          <Link
-            href="/#copilot"
-            className="text-[var(--rv-accent)] underline underline-offset-4"
-          >
-            Live Copilot
-          </Link>
           <a
             href="/feed.xml"
             className="text-[var(--rv-accent)] underline underline-offset-4"

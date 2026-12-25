@@ -48,6 +48,15 @@ const nextConfig: NextConfig = {
     },
   },
   skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        source: "/lab",
+        destination: "/writing/60fps-llm-streaming-react-ring-buffers-raf",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
