@@ -32,10 +32,6 @@ export function RailActions() {
           {copiedEmail ? "Copied" : "Email"}
         </button>
       </div>
-
-      <span role="status" aria-live="polite" className="sr-only">
-        {copiedEmail ? "Email copied to clipboard" : ""}
-      </span>
     </div>
   );
 }
