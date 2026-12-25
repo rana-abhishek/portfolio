@@ -47,7 +47,7 @@ export function ShellProvider({ children }: { children: ReactNode }) {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         }
       },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0.05 },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
     );
     for (const item of RAIL_NAV) {
       const el = document.getElementById(item.id);
