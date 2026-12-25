@@ -100,7 +100,7 @@ export const PORTFOLIO_DATA = {
     {
       id: "exp-true-web",
       period: "01/2018 – 12/2018",
-      era: "True Web Solutions • Foundations",
+      era: "True Web Solutions • ERP & CRM Web Interfaces",
       role: "Front-end Developer",
       company: "True Web Solutions — ERP & CRM Solutions",
       location: "Delhi, India",
