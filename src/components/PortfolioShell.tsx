@@ -25,14 +25,14 @@ export function PortfolioShell() {
 
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
           {/* Masthead */}
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[var(--rv-ink)] py-7">
+          <header className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-4 border-b-2 border-[var(--rv-ink)] py-7">
             <div className="flex items-baseline gap-3">
               <a
                 href="#overview"
                 className="text-[23px] font-semibold tracking-tight text-[var(--rv-ink)]"
               >
                 {PORTFOLIO_DATA.identity.monogram}
-                <span className="rv-serif ml-2.5 text-[17px] text-[var(--rv-muted)]">
+                <span className="rv-serif ml-1.5 text-[14px] sm:ml-2.5 sm:text-[17px] text-[var(--rv-muted)]">
                   / The AI Frontend Review
                 </span>
               </a>

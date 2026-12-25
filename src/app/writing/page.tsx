@@ -89,8 +89,8 @@ export default function WritingIndexPage() {
         </nav>
         <h1 className="rv-serif mt-3 text-4xl sm:text-5xl">Writing.</h1>
         <p className="mt-3 max-w-xl text-[var(--rv-muted)]">
-          Deep dives on AI frontend engineering, grounded in the code running on
-          this site.
+          Deep dives on AI frontend engineering, grounded in code built
+          for this site.
         </p>
         <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
           <a
