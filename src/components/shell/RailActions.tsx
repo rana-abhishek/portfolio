@@ -1,7 +1,6 @@
 "use client";
 
 import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
-import { trackEvent } from "@/lib/analytics";
 import { useShell } from "./ShellContext";
 
 export function RailActions() {
@@ -33,15 +32,6 @@ export function RailActions() {
           {copiedEmail ? "Copied" : "Email"}
         </button>
       </div>
-
-      <a
-        href="/resume.pdf"
-        download="Abhishek-Rana-Resume.pdf"
-        onClick={() => trackEvent("resume_downloaded", { source: "profile_rail" })}
-        className="block w-full text-center py-1.5 text-[13px] text-[var(--rv-muted)] hover:text-[var(--rv-accent)] underline underline-offset-4 transition"
-      >
-        Download CV (PDF) ↓
-      </a>
     </div>
   );
 }

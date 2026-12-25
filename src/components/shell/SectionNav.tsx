@@ -20,7 +20,7 @@ export function MobileSectionNav() {
               : "border-[var(--rv-rule)] text-[var(--rv-muted)]"
           }`}
         >
-          {item.num} {item.label}
+          {item.label}
         </a>
       ))}
     </nav>
@@ -41,20 +41,13 @@ export function RailSectionNav() {
             key={item.id}
             href={`#${item.id}`}
             aria-current={isActive ? "location" : undefined}
-            className="grid grid-cols-[24px_1fr] items-baseline gap-2 leading-snug transition"
+            className={`leading-snug transition ${
+              isActive
+                ? "font-medium text-[var(--rv-accent)]"
+                : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
+            }`}
           >
-            <span className="font-mono text-[11px] text-[var(--rv-accent)]">
-              {item.num}
-            </span>
-            <span
-              className={
-                isActive
-                  ? "font-medium text-[var(--rv-accent)]"
-                  : "text-[var(--rv-muted)] hover:text-[var(--rv-ink)]"
-              }
-            >
-              {item.label}
-            </span>
+            {item.label}
           </a>
         );
       })}

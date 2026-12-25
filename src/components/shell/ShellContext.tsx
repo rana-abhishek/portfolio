@@ -81,5 +81,12 @@ export function ShellProvider({ children }: { children: ReactNode }) {
     [theme, toggleTheme, activeSection, copiedEmail, copyEmail],
   );
 
-  return <ShellContext.Provider value={value}>{children}</ShellContext.Provider>;
+  return (
+    <ShellContext.Provider value={value}>
+      {children}
+      <span role="status" aria-live="polite" className="sr-only">
+        {copiedEmail ? "Email copied to clipboard" : ""}
+      </span>
+    </ShellContext.Provider>
+  );
 }

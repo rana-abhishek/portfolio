@@ -18,7 +18,6 @@
   --rv-wash: #e9edf6;
   --rv-code-bg: #111827;
   --rv-code-ink: #e2e8f0;
-  --rv-utility-height: calc(2.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 [data-theme="dark"] {
@@ -38,7 +37,6 @@
   --rv-wash: #181c24;
   --rv-code-bg: #0b0d12;
   --rv-code-ink: #e2e8f0;
-  --rv-utility-height: calc(2.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 @theme inline {
@@ -64,14 +62,12 @@
 
 html {
   scroll-padding-top: 28px;
-  scroll-padding-bottom: var(--rv-utility-height);
 }
 
 body {
   background: var(--rv-paper);
   color: var(--rv-ink);
   font: 400 16px/1.7 var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  padding-bottom: var(--rv-utility-height);
   text-rendering: optimizeLegibility;
   overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
