@@ -8,13 +8,13 @@ export function MobileSectionNav() {
   return (
     <nav
       aria-label="Mobile section index"
-      className="lg:hidden rv-no-scrollbar flex gap-2 overflow-x-auto border-b border-[var(--rv-rule)] px-1 py-3 text-xs"
+      className="lg:hidden rv-no-scrollbar flex gap-2 overflow-x-auto border-b border-[var(--rv-rule)] px-1 py-3 text-xs max-sm:gap-1.5 max-sm:px-0"
     >
       {RAIL_NAV.map((item) => (
         <a
           key={item.id}
           href={`#${item.id}`}
-          className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[11px] transition ${
+          className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[11px] transition max-sm:px-2 max-sm:text-[13px] ${
             activeSection === item.id
               ? "border-[var(--rv-accent)] bg-[var(--rv-wash)] text-[var(--rv-accent)]"
               : "border-[var(--rv-rule)] text-[var(--rv-muted)]"

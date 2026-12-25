@@ -1,6 +1,6 @@
 export const RAIL_NAV = [
   { label: "Overview", id: "overview" },
-  { label: "What the arc produced.", id: "projects" },
-  { label: "The trajectory.", id: "experience" },
-  { label: "Let's build together.", id: "contact" },
+  { label: "Projects", id: "projects" },
+  { label: "Experience", id: "experience" },
+  { label: "Contact", id: "contact" },
 ];

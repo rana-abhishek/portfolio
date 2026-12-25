@@ -67,7 +67,7 @@ export function ContactSection() {
           <h2 className="rv-serif mt-2 text-3xl sm:text-4xl text-[var(--rv-ink)]">
             Let&apos;s build something together.
           </h2>
-          <p className="mt-3 text-sm text-[var(--rv-muted)] leading-relaxed">
+          <p className="mt-3 text-sm text-[var(--rv-muted)] leading-relaxed max-sm:text-[15px]">
             Have a product you want to build, a frontend challenge you&apos;d like to talk through, or simply want to grab a coffee? Reaching out takes 30 seconds—pick whatever channel is easiest for you.
           </p>
         </div>
@@ -79,7 +79,7 @@ export function ContactSection() {
               <a
                 href={`mailto:${PORTFOLIO_DATA.identity.email}?subject=${encodeURIComponent("Let's connect — Portfolio")}`}
                 onClick={() => trackEvent("contact_channel_clicked", { channel: "email" })}
-                className="text-sm font-medium text-[var(--rv-ink)] hover:text-[var(--rv-accent)] underline underline-offset-4"
+                className="text-sm font-medium text-[var(--rv-ink)] max-sm:text-[15px] hover:text-[var(--rv-accent)] underline underline-offset-4"
               >
                 {PORTFOLIO_DATA.identity.email}
               </a>
@@ -87,7 +87,7 @@ export function ContactSection() {
             <button
               type="button"
               onClick={() => copyEmail(PORTFOLIO_DATA.identity.email, "contact_section")}
-              className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer shrink-0"
+              className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] max-sm:text-[13px] text-[var(--rv-accent)] hover:border-[var(--rv-accent)] transition cursor-pointer shrink-0"
             >
               {copiedEmail ? "Copied" : "Copy"}
             </button>
@@ -99,7 +99,7 @@ export function ContactSection() {
               <a
                 href="tel:+918130186161"
                 onClick={() => trackEvent("contact_channel_clicked", { channel: "phone" })}
-                className="text-sm font-medium text-[var(--rv-ink)] hover:text-[var(--rv-accent)]"
+                className="text-sm font-medium text-[var(--rv-ink)] max-sm:text-[15px] hover:text-[var(--rv-accent)]"
               >
                 {PORTFOLIO_DATA.identity.phone}
               </a>
@@ -109,16 +109,16 @@ export function ContactSection() {
               target="_blank"
               rel="noreferrer"
               onClick={() => trackEvent("contact_channel_clicked", { channel: "whatsapp" })}
-              className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-emerald)] hover:border-[var(--rv-emerald)] transition shrink-0"
+              className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] max-sm:text-[13px] text-[var(--rv-emerald)] hover:border-[var(--rv-emerald)] transition shrink-0"
             >
               WhatsApp ↗
             </a>
           </div>
 
-          <div className="flex items-center justify-between py-3 gap-3">
+          <div className="flex items-center justify-between py-3 gap-3 max-sm:flex-wrap">
             <div>
               <div className="rv-kicker">Profiles</div>
-              <div className="text-sm text-[var(--rv-muted)]">
+              <div className="text-sm text-[var(--rv-muted)] max-sm:text-[15px]">
                 Connect on LinkedIn or browse code on GitHub
               </div>
             </div>
@@ -128,7 +128,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="me noopener noreferrer"
                 onClick={() => trackEvent("contact_channel_clicked", { channel: "linkedin" })}
-                className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
+                className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] max-sm:text-[13px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
               >
                 LinkedIn ↗
               </a>
@@ -137,7 +137,7 @@ export function ContactSection() {
                 target="_blank"
                 rel="me noopener noreferrer"
                 onClick={() => trackEvent("contact_channel_clicked", { channel: "github" })}
-                className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
+                className="border border-[var(--rv-rule)] bg-[var(--rv-wash)] px-2.5 py-1 font-mono text-[11px] max-sm:text-[13px] text-[var(--rv-ink)] hover:border-[var(--rv-accent)] transition"
               >
                 GitHub ↗
               </a>
@@ -154,10 +154,10 @@ export function ContactSection() {
 
         {contactResult ? (
           <div data-clarity-mask="true" className="ph-no-capture rv-callout space-y-3">
-            <div className="font-mono text-xs text-[var(--rv-emerald)]">
+            <div className="font-mono text-xs text-[var(--rv-emerald)] max-sm:text-[13px]">
               <span aria-hidden="true">✓</span> {contactResult.confirmation}
             </div>
-            <p className="text-xs text-[var(--rv-muted)]">
+            <p className="text-xs text-[var(--rv-muted)] max-sm:text-sm">
               {contactResult.delivered
                 ? "Delivered directly to Abhishek's inbox. You can also open your email app or send a quick WhatsApp message."
                 : "To deliver it straight from your inbox right now, click below—or send a quick WhatsApp message."}
@@ -170,7 +170,7 @@ export function ContactSection() {
                   onClick={() => {
                     window.location.href = contactResult.mailtoUrl;
                   }}
-                  className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] hover:opacity-90 transition cursor-pointer"
+                  className="bg-[var(--rv-accent)] px-4 py-2 font-mono text-xs text-[var(--rv-on-accent)] max-sm:text-[13px] hover:opacity-90 transition cursor-pointer"
                 >
                   Open in Email App ↗
                 </button>
@@ -181,7 +181,7 @@ export function ContactSection() {
                   setContactResult(null);
                   setContactMessage("");
                 }}
-                className="border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3 py-2 font-mono text-xs text-[var(--rv-ink)] hover:border-[var(--rv-accent)] cursor-pointer"
+                className="border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3 py-2 font-mono text-xs text-[var(--rv-ink)] max-sm:text-[13px] hover:border-[var(--rv-accent)] cursor-pointer"
               >
                 Write Another Note
               </button>
@@ -203,7 +203,7 @@ export function ContactSection() {
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
+                  className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] max-sm:text-base placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
                 />
               </div>
               <div>
@@ -218,7 +218,7 @@ export function ContactSection() {
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
                   placeholder="Your email (optional)"
-                  className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
+                  className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2 text-sm text-[var(--rv-ink)] max-sm:text-base placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
                 />
               </div>
             </div>
@@ -235,18 +235,18 @@ export function ContactSection() {
                 value={contactMessage}
                 onChange={(e) => setContactMessage(e.target.value)}
                 placeholder="Say hello, or tell me what you're building"
-                className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
+                className="w-full border border-[var(--rv-rule)] bg-[var(--rv-paper)] px-3.5 py-2.5 text-sm text-[var(--rv-ink)] max-sm:text-base placeholder:text-[var(--rv-muted)] focus:border-[var(--rv-accent)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[var(--rv-accent)]/35"
               />
             </div>
 
             {contactError && (
-              <div className="font-mono text-xs text-[var(--rv-amber)]">
+              <div className="font-mono text-xs text-[var(--rv-amber)] max-sm:text-[13px]">
                 {contactError}
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <span className="font-mono text-[10px] text-[var(--rv-muted)]">
+              <span className="font-mono text-[10px] text-[var(--rv-muted)] max-sm:text-xs">
                 Typically replies within 24 hours •{" "}
                 <Link href="/privacy" className="underline underline-offset-4 hover:text-[var(--rv-accent)]">
                   Privacy
@@ -255,7 +255,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={contactSending}
-                className="bg-[var(--rv-ink)] px-5 py-2.5 font-mono text-xs text-[var(--rv-paper)] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
+                className="bg-[var(--rv-ink)] px-5 py-2.5 font-mono text-xs text-[var(--rv-paper)] max-sm:text-[13px] hover:opacity-90 disabled:opacity-50 transition cursor-pointer"
               >
                 {contactSending ? "Preparing..." : "Send Note →"}
               </button>

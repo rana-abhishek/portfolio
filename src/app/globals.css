@@ -88,6 +88,12 @@ body {
   color: var(--rv-muted);
 }
 
+@media (max-width: 639px) {
+  .rv-kicker {
+    font-size: 12px;
+  }
+}
+
 .rv-callout {
   background: var(--rv-wash);
   border-left: 2px solid var(--rv-accent);
