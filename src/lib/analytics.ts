@@ -8,10 +8,7 @@ type QueuedEvent = {
 };
 
 const MAX_QUEUED_EVENTS = 50;
-const CLARITY_UPGRADE_EVENTS = new Set([
-  "contact_submitted",
-  "copilot_prompt_submitted",
-]);
+const CLARITY_UPGRADE_EVENTS = new Set(["contact_submitted"]);
 
 let posthogClient: PostHog | null = null;
 let posthogInitPromise: Promise<void> | null = null;

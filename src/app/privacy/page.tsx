@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 const description =
-  "What abhishekrana.dev collects when you visit, use the contact form or ask the copilot, and which services process it.";
+  "What abhishekrana.dev collects when you visit, use the contact form, and which services process it.";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -61,15 +61,6 @@ export default function PrivacyPage() {
             for up to 12 months, unless we are still in touch.
           </p>
 
-          <h2 className={heading}>AI copilot</h2>
-          <p>
-            Questions you ask the copilot are sent to this site&apos;s server and
-            on to Google Gemini, an AI service, which handles them under its own
-            terms. If Gemini is not available, the answer is built from my
-            portfolio content alone. Please do not enter confidential
-            information, including in job descriptions you paste.
-          </p>
-
           <h2 className={heading}>Analytics</h2>
           <p>
             I use two services to see which parts of the site are useful and to
@@ -102,10 +93,9 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            I set the site up not to send your name, email address, message or
-            copilot conversation to these services. In Clarity replays, the forms
-            you type in, the copilot conversation and the contact confirmation
-            are masked.
+            I set the site up not to send your name, email address or message to
+            these services. In Clarity replays, the forms you type in and the
+            contact confirmation are masked.
           </p>
           <p>
             Some content blockers stop these services, but not always, because

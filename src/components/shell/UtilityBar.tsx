@@ -1,12 +1,11 @@
 "use client";
 
 import { CLIENT_PORTFOLIO_DATA as PORTFOLIO_DATA } from "@/data/portfolio-client";
-import { trackEvent } from "@/lib/analytics";
 import { RAIL_NAV } from "./nav";
 import { useShell } from "./ShellContext";
 
 export function UtilityBar() {
-  const { activeSection, setCmdOpen, copiedEmail } = useShell();
+  const { activeSection, copiedEmail } = useShell();
   const activeNavItem =
     RAIL_NAV.find((item) => item.id === activeSection) || RAIL_NAV[0];
   return (
@@ -23,25 +22,12 @@ export function UtilityBar() {
             </span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="hidden sm:inline text-[var(--rv-emerald)]">
-              SSE + GenUI: Ready
-            </span>
             <a
               href="#contact"
               className="text-[var(--rv-ink)] hover:text-[var(--rv-accent)] hover:underline"
             >
               Get in Touch
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                setCmdOpen(true);
-                trackEvent("command_palette_opened", { source: "utility_bar" });
-              }}
-              className="text-[var(--rv-accent)] hover:underline cursor-pointer"
-            >
-              ⌘K Ask AI
-            </button>
           </div>
         </div>
       </div>

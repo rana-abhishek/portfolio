@@ -17,12 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${siteUrl}/lab`,
-      lastModified: HOME_LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${siteUrl}/resume`,
       lastModified: HOME_LAST_MODIFIED,
       changeFrequency: "monthly",

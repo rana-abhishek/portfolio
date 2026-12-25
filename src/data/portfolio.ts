@@ -1,11 +1,11 @@
 /**
- * Full portfolio data & AI Copilot knowledge base for Abhishek Rana (server-side).
+ * Full portfolio data for Abhishek Rana (server-side).
  * Client components must import from "@/data/portfolio-client" so experience,
  * skills and hero copy stay out of the browser bundle.
  */
 import { CLIENT_PORTFOLIO_DATA } from "@/data/portfolio-client";
 
-export type { ProjectCaseStudy, KnowledgeChunk } from "@/data/portfolio-client";
+export type { ProjectCaseStudy } from "@/data/portfolio-client";
 
 export interface HeroMetric {
   label: string;
