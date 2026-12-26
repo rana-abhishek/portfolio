@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { TrackedExternalLink } from "@/components/site/TrackedExternalLink";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -128,6 +130,33 @@ export default async function ProjectCaseStudyPage({
             <p className="rv-kicker mt-4">
               {project.role} · {project.timeframe}
             </p>
+            {project.disclaimer && (
+              <p className="rv-callout mt-5 text-sm font-medium">
+                {project.disclaimer}
+              </p>
+            )}
+            {project.links && (
+              <ul className="mt-5 flex flex-wrap gap-3">
+                {project.links.map((link, i) => (
+                  <li key={link.href}>
+                    <TrackedExternalLink
+                      href={link.href}
+                      event={link.event}
+                      slug={project.id}
+                      className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rv-accent)] ${
+                        i === 0
+                          ? "border-[var(--rv-accent)] bg-[var(--rv-accent)] text-[var(--rv-paper)]"
+                          : "border-[var(--rv-rule)] text-[var(--rv-accent)]"
+                      }`}
+                    >
+                      {link.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                      <span aria-hidden="true">&nbsp;↗</span>
+                    </TrackedExternalLink>
+                  </li>
+                ))}
+              </ul>
+            )}
           </header>
 
           <section aria-labelledby="problem" className="mb-8">
@@ -143,6 +172,53 @@ export default async function ProjectCaseStudyPage({
             </h2>
             <p className="leading-relaxed">{project.solution}</p>
           </section>
+
+          {project.sections?.map((section) => (
+            <section
+              key={section.id}
+              aria-labelledby={section.id}
+              className="mb-8"
+            >
+              <h2 id={section.id} className="rv-kicker mb-2">
+                {section.title}
+              </h2>
+              {section.paragraphs.map((text) => (
+                <p key={text} className="mb-3 leading-relaxed">
+                  {text}
+                </p>
+              ))}
+              {section.bullets && (
+                <ul className="list-disc space-y-1.5 pl-5 leading-relaxed">
+                  {section.bullets.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+
+          {project.screenshots && (
+            <section aria-labelledby="screenshots" className="mb-8">
+              <h2 id="screenshots" className="rv-kicker mb-3">
+                Screenshots (sample data)
+              </h2>
+              <ul className="grid items-start gap-4 sm:grid-cols-[2fr_1fr]">
+                {project.screenshots.map((shot) => (
+                  <li key={shot.src}>
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      sizes="(min-width: 768px) 480px, 90vw"
+                      className="h-auto w-full rounded-lg border"
+                      style={{ borderColor: "var(--rv-rule)" }}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <section aria-labelledby="impact" className="mb-8 rv-callout">
             <h2 id="impact" className="rv-kicker mb-2">
