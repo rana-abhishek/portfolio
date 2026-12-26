@@ -6,7 +6,13 @@
 export interface ProjectCaseStudy {
   id: string;
   title: string;
-  category: "Real-Time SSE & Geo" | "AI Platform UX" | "Design Systems & Infra" | "SEO & Web Perf";
+  group: "demo" | "work";
+  category:
+    | "Real-Time SSE & Geo"
+    | "AI Platform UX"
+    | "Design Systems & Infra"
+    | "SEO & Web Perf"
+    | "Booking System";
   role: string;
   timeframe: string;
   tagline: string;
@@ -15,7 +21,19 @@ export interface ProjectCaseStudy {
   impact: string[];
   stack: string[];
   architectureNodes: { step: string; detail: string }[];
+  /** Plain label shown on demo projects so nobody mistakes them for client work. */
+  disclaimer?: string;
+  /** Extra prose sections, rendered after the solution. */
+  sections?: { id: string; title: string; paragraphs: string[]; bullets?: string[] }[];
+  screenshots?: { src: string; alt: string; width: number; height: number }[];
+  /** Outbound links; `event` is the analytics event name (no personal data). */
+  links?: { label: string; href: string; event: string }[];
 }
+
+export const PROJECT_GROUPS = [
+  { id: "demo", title: "Client-ready demos" },
+  { id: "work", title: "Work experience" },
+] as const;
 
 export const CLIENT_PORTFOLIO_DATA = {
   identity: {
@@ -40,8 +58,95 @@ export const CLIENT_PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "clinic-booking-demo",
+      group: "demo",
+      title: "Clinic Booking: online appointments with no double bookings",
+      category: "Booking System",
+      role: "Design and full-stack build (personal project)",
+      timeframe: "Dec 2026",
+      tagline:
+        "A booking site and front-desk dashboard for a small, fictional clinic, built to show what I would deliver to a real clinic.",
+      disclaimer: "Personal demo project: a fictional clinic with simulated messages.",
+      problem:
+        "A small clinic often takes bookings by phone. Two people can be promised the same slot, patients forget and do not turn up, and the front desk spends the day on the phone and rewriting a paper diary.",
+      solution:
+        "Patients book online in four short steps and get an instant confirmation. The front desk gets a five-screen dashboard. The database itself refuses to hold two bookings for the same doctor at the same time.",
+      impact: [
+        "Booking in four steps: service, doctor, day and time, with instant confirmation.",
+        "A second booking for a taken slot is rejected by Postgres, proven by a test against a real database.",
+        "Reminder messages are written for every booking, so the clinic can see what patients would receive.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Postgres", "Tailwind CSS", "Vitest", "Vercel"],
+      architectureNodes: [
+        { step: "1. Booking form", detail: "Patient picks service, doctor, day and time; the server rebuilds the slot list and never trusts the browser" },
+        { step: "2. Server action", detail: "Validates input and inserts the appointment as a time range" },
+        { step: "3. Postgres constraint", detail: "An exclusion constraint on doctor and time range decides who wins a contested slot" },
+        { step: "4. Reminder log", detail: "Booking, reminder, reschedule and cancel messages are written in the same transaction (nothing is sent)" },
+      ],
+      sections: [
+        {
+          id: "booking-flow",
+          title: "Patient booking flow",
+          paragraphs: [
+            "A patient chooses a service, a doctor, a day and a time, and the booking is confirmed straight away. No symptoms or medical details are asked for.",
+            "Patients can reschedule or cancel from their appointments page until 2 hours before the visit. After that the page asks them to call the clinic.",
+          ],
+        },
+        {
+          id: "double-booking",
+          title: "Double-booking protection",
+          paragraphs: [
+            "The check is not a look-before-you-insert in the app, because two people can pass that check at the same moment. Instead a Postgres exclusion constraint rejects any second active appointment that overlaps the same doctor's time.",
+            "If two people go for the last slot, one gets it and the other is told it was just taken and picks another. A test runs this race against a real Postgres database.",
+          ],
+        },
+        {
+          id: "admin",
+          title: "Front-desk dashboard",
+          paragraphs: ["Five screens, each re-checking the admin role on the server:"],
+          bullets: [
+            "Today: one column per doctor with status counts; mark visits completed, no-show or cancelled.",
+            "Calendar: day view for all doctors or one, and a week view per doctor.",
+            "Appointments: search, reschedule, cancel, and add walk-in or phone bookings.",
+            "Doctors and hours: services, weekly hours and days off.",
+            "Reminder log: every simulated message with when it would go out.",
+          ],
+        },
+        {
+          id: "reset",
+          title: "Reset demo",
+          paragraphs: [
+            "A Reset demo button (with a confirm step) puts the sample clinic back as it was, and the same reset runs every night. All names, numbers and emails are made-up sample data.",
+          ],
+        },
+        {
+          id: "real-client",
+          title: "What a real client version adds",
+          paragraphs: ["The demo deliberately stops short of three things a real clinic needs:"],
+          bullets: [
+            "Real WhatsApp/SMS and email messages instead of a simulated log.",
+            "Secure login with real one-time codes instead of the shared demo code.",
+            "Online payments instead of pay at the clinic.",
+          ],
+        },
+      ],
+      screenshots: [
+        { src: "/case-studies/clinic-booking-demo/book-desktop.png", alt: "Book an appointment page on a desktop screen, showing the four steps (service, doctor, day, time) and a list of services with prices.", width: 1440, height: 900 },
+        { src: "/case-studies/clinic-booking-demo/book-phone.png", alt: "The same booking page on a phone, with the step rail, a list of services and a Confirm booking button fixed to the bottom.", width: 390, height: 844 },
+        { src: "/case-studies/clinic-booking-demo/admin-today-desktop.png", alt: "Front-desk Today screen on a desktop, with tabs for the five admin screens, status counts and one column for each of four doctors.", width: 1440, height: 900 },
+        { src: "/case-studies/clinic-booking-demo/admin-today-phone.png", alt: "The front-desk Today screen on a phone.", width: 390, height: 844 },
+        { src: "/case-studies/clinic-booking-demo/admin-reminders-desktop.png", alt: "Reminder log on a desktop, listing simulated messages with their send time, kind and channel.", width: 1440, height: 900 },
+        { src: "/case-studies/clinic-booking-demo/admin-reminders-phone.png", alt: "The reminder log on a phone.", width: 390, height: 844 },
+      ],
+      links: [
+        { label: "Try the live demo", href: "https://clinic.abhishekrana.dev", event: "demo_link_clicked" },
+        { label: "View code on GitHub", href: "https://github.com/rana-abhishek/clinic-booking", event: "demo_code_clicked" },
+      ],
+    },
+    {
       id: "tata-1mg-sse-notifications",
       title: "Real-Time Order & Warehouse Alerting (SSE + Redis)",
+      group: "work",
       category: "Real-Time SSE & Geo",
       role: "Software Development Engineer III — Tata 1MG",
       timeframe: "2022 – 2024",
@@ -67,6 +172,7 @@ export const CLIENT_PORTFOLIO_DATA = {
     {
       id: "tata-1mg-mapping-engine",
       title: "Google Mapping Engine & Warehouse Service Zones",
+      group: "work",
       category: "Real-Time SSE & Geo",
       role: "SDE III (Lead of 4 Frontend Engineers) — Tata 1MG",
       timeframe: "2022 – 2024",
@@ -92,6 +198,7 @@ export const CLIENT_PORTFOLIO_DATA = {
     {
       id: "nayan-ai-dashboards",
       title: "Nayan AI — Real-Time Road Event Dashboards & SaaS API",
+      group: "work",
       category: "AI Platform UX",
       role: "Software Development Engineer, Web — Nayan Technologies",
       timeframe: "2018 – 2022",
@@ -117,6 +224,7 @@ export const CLIENT_PORTFOLIO_DATA = {
     {
       id: "tata-1mg-generic-form-and-seo",
       title: "Low-Code Generic Form Library & React SEO Revamp",
+      group: "work",
       category: "Design Systems & Infra",
       role: "SDE III (Tata 1MG) & SDE Web (Nayan Technologies)",
       timeframe: "2019 – 2024",
