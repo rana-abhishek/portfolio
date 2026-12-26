@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img" aria-label="Portfolio work summary, 2026-12-23" font-family="system-ui,sans-serif" font-size="13" fill="#0b0b0b">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img" aria-label="Portfolio work summary, 2026-12-26" font-family="system-ui,sans-serif" font-size="13" fill="#0b0b0b">
 <rect width="640" height="240" rx="8" fill="#fcfcfb"/>
 <text x="24" y="36" font-size="18" font-weight="600">Portfolio work summary</text>
-<text x="24" y="58" fill="#52514e">As of 2026-12-23</text>
-<text x="24" y="96" font-size="15">43 of 49 Paperclip issues done · 26 pull requests merged · 3 open</text>
-<text x="24" y="136">Paperclip</text><rect x="170" y="122" width="275" height="18" rx="4" fill="#2a78d6"/><text x="453" y="136">11 merged, 3 open</text>
-<text x="24" y="170">Outside Paperclip</text><rect x="170" y="156" width="300" height="18" rx="4" fill="#1baf7a"/><text x="478" y="170">12 merged, 0 open</text>
-<text x="24" y="204">Bots</text><rect x="170" y="190" width="75" height="18" rx="4" fill="#eda100"/><text x="253" y="204">3 merged, 0 open</text>
+<text x="24" y="58" fill="#52514e">As of 2026-12-26</text>
+<text x="24" y="96" font-size="15">169 of 192 Paperclip issues done · 55 pull requests merged · 1 open</text>
+<text x="24" y="136">Paperclip</text><rect x="170" y="122" width="300" height="18" rx="4" fill="#2a78d6"/><text x="478" y="136">28 merged, 0 open</text>
+<text x="24" y="170">Outside Paperclip</text><rect x="170" y="156" width="257" height="18" rx="4" fill="#1baf7a"/><text x="435" y="170">24 merged, 1 open</text>
+<text x="24" y="204">Bots</text><rect x="170" y="190" width="32" height="18" rx="4" fill="#eda100"/><text x="210" y="204">3 merged, 0 open</text>
 <text x="24" y="228" font-size="11" fill="#52514e">“Paperclip” = the pull request cites a Paperclip issue.</text>
 </svg>
