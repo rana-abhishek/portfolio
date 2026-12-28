@@ -12,7 +12,8 @@ export interface ProjectCaseStudy {
     | "AI Platform UX"
     | "Design Systems & Infra"
     | "SEO & Web Perf"
-    | "Booking System";
+    | "Booking System"
+    | "Online Store";
   role: string;
   timeframe: string;
   tagline: string;
@@ -141,6 +142,83 @@ export const CLIENT_PORTFOLIO_DATA = {
       links: [
         { label: "Try the live demo", href: "https://clinic.abhishekrana.dev", event: "demo_link_clicked" },
         { label: "View code on GitHub", href: "https://github.com/rana-abhishek/clinic-booking", event: "demo_code_clicked" },
+      ],
+    },
+    {
+      id: "kairi-lane-store-demo",
+      group: "demo",
+      title: "Kairi Lane: an online store a small food brand can run without a developer",
+      category: "Online Store",
+      role: "Design and full-stack build (personal project)",
+      timeframe: "Dec 2026",
+      tagline:
+        "A full online shop and admin site for a fictional Indian food brand, built to show what I would deliver to a real direct-to-consumer brand.",
+      disclaimer:
+        "Personal demo project: a fictional brand with simulated payments. Nothing is sold and no messages are sent.",
+      problem:
+        "A small direct-to-consumer food brand needs its own online shop, and its team needs to run it day to day (products, prices, orders, discount codes) without calling a developer.",
+      solution:
+        "Shoppers get a complete store, from browsing to tracking an order. The team gets a private admin site where product and price changes go live without a deploy. Prices, totals and stock are always decided on the server.",
+      impact: [
+        "Shoppers can browse, search, filter, build a gift box, apply discount codes and check out with simulated UPI, card, netbanking or cash on delivery.",
+        "The team manages products, photos, orders, discount codes and settings from an admin site, with no deploy needed.",
+        "Real-database tests cover two shoppers racing for the last jar, and prices that ignore edits made in the browser.",
+      ],
+      stack: ["Next.js", "React", "TypeScript", "Postgres", "Supabase", "Tailwind CSS", "Vitest", "Vercel"],
+      architectureNodes: [
+        { step: "1. Store pages", detail: "Catalogue pages read the database on each request, so admin changes show straight away" },
+        { step: "2. Cart and checkout", detail: "The browser sends only a size and a quantity; the server works out prices, discount and delivery" },
+        { step: "3. Order transaction", detail: "One transaction locks the stock rows, reprices, checks stock and places the order, or fails as a whole" },
+        { step: "4. Admin site", detail: "Every page and action re-checks the owner or admin role on the server" },
+      ],
+      sections: [
+        {
+          id: "shopper",
+          title: "What a shopper can do",
+          paragraphs: ["The whole journey works on phones and laptops:"],
+          bullets: [
+            "Browse, search and filter by category, spice level and price.",
+            "Create an account and use the cart, a build-your-own gift box and discount codes.",
+            "Check the delivery date for their PIN code.",
+            "Check out with simulated UPI, card, netbanking or cash on delivery, and see what a declined payment looks like.",
+            "Track an order, find one again, or cancel it while it is still being placed.",
+          ],
+        },
+        {
+          id: "team",
+          title: "What the team can do",
+          paragraphs: ["A private admin site with owner and admin roles lets the team:"],
+          bullets: [
+            "Manage products with photo upload and categories. Changes go live without a deploy.",
+            "Manage orders and their status changes, and discount codes.",
+            "Manage the team and the store settings (owner only).",
+            "Press Restore original store to put the sample shop back as it was.",
+          ],
+        },
+        {
+          id: "built",
+          title: "How it is built",
+          paragraphs: [
+            "Next.js on Vercel and Postgres on Supabase (Mumbai). Tests run against a real database, including two shoppers racing for the last jar and prices that ignore edits made in the browser.",
+            "Card details and UPI IDs are never stored. Analytics are privacy-safe and carry no personal data. A daily job keeps the free database awake.",
+          ],
+        },
+        {
+          id: "real-client",
+          title: "What this demo is, and is not",
+          paragraphs: [
+            "The brand, products, prices and orders are all fictional. Payment is simulated, no messages are sent, and search engines are blocked. A real brand would get its own copy with a real payment provider.",
+          ],
+        },
+      ],
+      screenshots: [
+        { src: "/case-studies/kairi-lane-store-demo/home-desktop.webp", alt: "Kairi Lane home page on a desktop screen: a demo-store banner, the shop navigation, and a hero photo of a raw green mango with the headline Picked green, for pickles worth the wait.", width: 1440, height: 900 },
+        { src: "/case-studies/kairi-lane-store-demo/product-desktop.webp", alt: "Raw Mango Pickle product page with a jar illustration, pack sizes of 300 g, 500 g and 1 kg with prices, a quantity stepper, an Add to cart button and a PIN code delivery date check.", width: 1440, height: 900 },
+        { src: "/case-studies/kairi-lane-store-demo/gift-box-desktop.webp", alt: "Build a gift box page with a choice of a box of 3 or 4 jars, a list of pickles to pick from, and a panel showing the box with empty slots to fill.", width: 1440, height: 900 },
+      ],
+      links: [
+        { label: "Try the live demo", href: "https://store.abhishekrana.dev", event: "demo_link_clicked" },
+        { label: "View code on GitHub", href: "https://github.com/rana-abhishek/d2c-store", event: "demo_code_clicked" },
       ],
     },
     {
