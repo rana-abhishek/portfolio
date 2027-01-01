@@ -3,7 +3,7 @@ import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { getSortedArticles } from "@/data/writing";
 import { getSiteUrl } from "@/lib/site-url";
 
-const HOME_LAST_MODIFIED = "2026-12-21";
+const HOME_LAST_MODIFIED = "2026-12-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/privacy`,
-      lastModified: "2026-12-24",
+      lastModified: "2026-12-25",
       changeFrequency: "yearly",
       priority: 0.2,
     },
